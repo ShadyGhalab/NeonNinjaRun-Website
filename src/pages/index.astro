@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/mini-demo.css';
 
 const base = import.meta.env.BASE_URL;
 const appStoreUrl = "https://apps.apple.com/us/app/neon-ninja-run/id6766583123";
@@ -111,6 +112,25 @@ const premium = [
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="section parry-lab" id="mini-demo" aria-labelledby="parry-title">
+    <div class="parry-copy"><p class="eyebrow">Reflex lab</p><h2 id="parry-title">Catch the perfect parry.</h2><p>Wait for the strike cue, then press Parry during the opening. Play five timed rounds, or choose untimed practice to advance the cue yourself.</p><p class="parry-disclaimer">A simplified browser timing exercise inspired by Kira, not the native combat engine. No account or saved scores.</p></div>
+    <div class="parry-stage">
+      <div class="parry-hud"><strong data-parry-round>Round 1 / 5</strong><span data-parry-score>0 / 5 parries</span></div>
+      <label class="parry-mode"><input type="checkbox" data-practice checked /> Untimed practice</label>
+      <div class="parry-arena" data-state="idle"><span class="parry-symbol" aria-hidden="true">◇</span><strong data-parry-cue>Ready?</strong></div>
+      <div class="parry-actions"><button type="button" data-start>Start round</button><button type="button" data-beat disabled>Advance beat</button><button type="button" data-parry disabled>Parry</button></div>
+      <p role="status" aria-live="polite" data-parry-status>Choose a mode and start.</p>
+      <button type="button" class="parry-reset" data-reset>Restart</button>
+      <noscript><p>Enable JavaScript to play the optional reflex lab.</p></noscript>
+    </div>
+    <script is:inline src={base + "mini-demo.js"}></script>
+  </section>
+
+  <section class="section combat-motion" aria-labelledby="combat-motion-title">
+    <div><p class="eyebrow">Development footage</p><h2 id="combat-motion-title">See Kira in motion.</h2><p>A short combat capture from the native app repository, shown as a development preview. It is not a verified current App Store trailer.</p><p class="parry-disclaimer">Playback is optional; the written combat and gameplay explanations above are available without video.</p></div>
+    <video controls playsinline preload="none" aria-label="Kira development combat footage" poster={base + "images/neon-city.png"}><source src={base + "media/combat-development-preview.mp4"} type="video/mp4" />Your browser does not support video playback.</video>
   </section>
 
   <section class="section mode-section" id="modes">
