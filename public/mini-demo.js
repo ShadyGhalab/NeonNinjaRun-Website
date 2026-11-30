@@ -2,7 +2,7 @@
 const recap=document.createElement('p');get('result-time').after(recap);
 function cancel(){if(timer!==null)clearTimeout(timer);timer=null;}
 function show(s,cue,message){state=s;arena.dataset.state=s;get('parry-cue').textContent=cue;symbol.textContent={idle:'◇',wait:'◆',open:'✦',hit:'✓',miss:'×',done:'★'}[s];get('parry-round').textContent=round===5?'Training complete':'Round '+(round+1)+' / 5';get('parry-score').textContent=score+' / 5 parries';get('parry-status').textContent=message;get('start').disabled=!['idle','hit','miss'].includes(s)||round===5;get('beat').disabled=!(s==='wait'&&get('practice').checked);get('parry').disabled=!['wait','open'].includes(s);get('practice').disabled=!(s==='idle'&&round===0);get('difficulty').disabled=get('practice').checked||!(s==='idle'&&round===0);get('result').hidden=s!=='done';if(s==='done'){get('result-score').textContent=score+' of 5 successful parries';recap.textContent='Round results: '+outcomes.map((hit,i)=>(i+1)+': '+(hit?'Parry':'Miss')).join(' · ');get('result-time').textContent=reactionTimes.length?'Average successful response: '+Math.round(reactionTimes.reduce((a,b)=>a+b,0)/reactionTimes.length)+' ms · fastest: '+Math.round(Math.min(...reactionTimes))+' ms (browser estimates).':get('practice').checked?'Untimed practice — no reaction time measured.':'No timed parries completed.';}}
-function finish(hit,message,at=performance.now()){cancel();outcomes.push(hit);if(hit){score++;if(state==='open'&&!get('practice').checked)reactionTimes.push(Math.max(0,at-openedAt));}round++;if(round===5){show('done','Training complete',message+' Final score: '+score+' / 5.');get('reset').focus();}else{show(hit?'hit':'miss',hit?'Parry!':'Try again',message+' Start the next round.');get('start').focus();}}
+function finish(hit,message,at=performance.now()){cancel();outcomes.push(hit);if(hit){score++;if(state==='open'&&!get('practice').checked)reactionTimes.push(Math.max(0,at-openedAt));}round++;if(round===5){const mode=get('practice').checked?'practice':get('difficulty').value;personalRecords.record(Object.hasOwn(windows,mode)?mode:'practice',score,reactionTimes.length?Math.round(Math.min(...reactionTimes)):0);show('done','Training complete',message+' Final score: '+score+' / 5.');get('reset').focus();}else{show(hit?'hit':'miss',hit?'Parry!':'Try again',message+' Start the next round.');get('start').focus();}}
 function open(){if(state!=='wait')return;show('open','PARRY NOW','Strike cue! Press Parry.');if(!get('practice').checked){const duration=windows[get('difficulty').value]||windows.standard;openedAt=performance.now();deadline=openedAt+duration;timer=setTimeout(()=>{if(state==='open')finish(false,'The opening passed.');},duration);}}
 get('start').addEventListener('click',()=>{if(round>=5||!['idle','hit','miss'].includes(state))return;cancel();setOpponent();show('wait','WAIT','Watch for the strike cue.');if(get('practice').checked)get('beat').focus();else{get('parry').focus();timer=setTimeout(open,700+Math.floor(Math.random()*601));}});
 get('beat').addEventListener('click',()=>{if(get('practice').checked&&state==='wait'){open();get('parry').focus();}});
@@ -10,6 +10,94 @@ get('parry').addEventListener('click',()=>{if(state==='wait'){finish(false,'Too 
 get('reset').addEventListener('click',()=>{cancel();round=0;score=0;reactionTimes=[];outcomes=[];setOpponent();show('idle','Ready?','Choose a mode and start.');get('start').focus();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!get('practice').checked&&['wait','open'].includes(state)){cancel();show('idle','Ready?','Round paused while the page was hidden. Start again.');}});
 get('practice').addEventListener('change',()=>show('idle','Ready?','Choose a mode and start.'));show('idle','Ready?','Choose a mode and start.');
+
+/* Personal demo records. Fixed, anonymous numeric summaries only. */
+function makeDemoRecords(mount){
+ const rules={"practice":{"label":"Untimed practice","single":"run","plural":"runs","min":0,"max":5,"direction":"max","metric":"/5 parries","detail":"","detailMax":1400},"relaxed":{"label":"Relaxed timed","single":"run","plural":"runs","min":0,"max":5,"direction":"max","metric":"/5 parries","detail":" ms fastest successful parry","detailMax":1400},"standard":{"label":"Standard timed","single":"run","plural":"runs","min":0,"max":5,"direction":"max","metric":"/5 parries","detail":" ms fastest successful parry","detailMax":1400},"expert":{"label":"Expert timed","single":"run","plural":"runs","min":0,"max":5,"direction":"max","metric":"/5 parries","detail":" ms fastest successful parry","detailMax":1400}};
+ const storageKey="kira.web-demo.records.v1";
+ const persistent=true;
+ let records=Object.create(null), saving=false;
+ const panel=document.createElement('section'), heading=document.createElement('h3'), note=document.createElement('p'), summary=document.createElement('p'), feedback=document.createElement('p'), clear=document.createElement('button');
+ panel.className='demo-personal-records';panel.style.marginTop='1.25rem';panel.style.padding='1rem';panel.style.border='1px solid currentColor';panel.style.borderRadius='12px';
+ heading.textContent='Your browser milestones';heading.style.marginTop='0';
+ note.textContent=persistent?'Records stay in this page unless you choose to save them in this browser. No account, uploads or native rewards.':'Records are only kept in this open page. No browser storage or native rewards.';
+ summary.setAttribute('aria-live','polite');feedback.setAttribute('role','status');
+ clear.type='button';clear.textContent=persistent?'Clear records and turn off saving':'Clear page records';
+ const save=document.createElement('button');save.type='button';save.textContent='Save records on this device';
+ panel.append(heading,note,summary);
+ if(persistent)panel.append(save);
+ panel.append(clear,feedback);mount.append(panel);
+ const bounded=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+ function clean(value){
+  const next=Object.create(null);
+  if(!value||typeof value!=='object'||Array.isArray(value))return next;
+  for(const name of Object.keys(rules)){
+   const v=value[name], rule=rules[name];
+   if(Array.isArray(v)&&v.length===3&&bounded(v[0],1,1000000)&&bounded(v[1],rule.min,rule.max)&&bounded(v[2],0,rule.detailMax))next[name]=v.slice();
+  }
+  return next;
+ }
+ function load(){
+  try{
+   const raw=window.localStorage.getItem(storageKey);
+   if(!raw)return null;
+   const data=JSON.parse(raw);
+   return data?.version===1&&data.optIn===true?clean(data.records):null;
+  }catch{return null;}
+ }
+ function write(){
+  try{window.localStorage.setItem(storageKey,JSON.stringify({version:1,optIn:true,records}));return true;}catch{return false;}
+ }
+ function render(){
+  const entries=Object.keys(rules).filter(name=>records[name]);
+  summary.replaceChildren();
+  if(!entries.length){summary.textContent='Complete a challenge to see your progress here.';}
+  else{
+   for(const name of entries){
+    const rule=rules[name], [count,best,detail]=records[name], line=document.createElement('span');
+    line.style.display='block';
+    let text=rule.label+': '+count+' '+(count===1?rule.single:rule.plural);
+    if(rule.metric)text+=' · best '+best+rule.metric+(rule.detail?' ('+detail+rule.detail+')':'');
+    if(count>=10)text+=' · 10-completion milestone';else if(count>=3)text+=' · 3-completion milestone';
+    line.textContent=text;summary.append(line);
+   }
+  }
+  save.hidden=saving;clear.disabled=!entries.length&&!saving&&!persistent;
+  note.textContent=persistent?(saving?'Saving enabled: these anonymous records are stored in this browser until you clear them.':'Records stay in this page unless you choose to save them in this browser. No account, uploads or native rewards.'):'Records are only kept in this open page. No browser storage or native rewards.';
+ }
+ function record(name,best=0,detail=0){
+  if(!Object.hasOwn(rules,name))return;
+  const rule=rules[name];
+  if(!bounded(best,rule.min,rule.max)||!bounded(detail,0,rule.detailMax))return;
+  if(saving&&load()===null){saving=false;feedback.textContent='Saved records are no longer available. Continuing in this page only.';}
+  const old=records[name], improved=!old||(rule.direction==='min'?best<old[1]:best>old[1])||(best===old[1]&&detail<old[2]);
+  records[name]=[Math.min(1000000,(old?.[0]||0)+1),improved?best:old[1],improved?detail:old[2]];
+  if(saving&&!write()){saving=false;feedback.textContent='Could not save this result. It remains in this page; a previous saved copy may still exist.';}
+  else if(improved&&rule.metric)feedback.textContent=old?'New personal best for '+rule.label+'!':'First personal best for '+rule.label+'!';
+  else feedback.textContent='';
+  render();
+ }
+ if(persistent){
+  const loaded=load();if(loaded!==null){records=loaded;saving=true;}
+  save.addEventListener('click',()=>{saving=write();feedback.textContent=saving?'Saving enabled on this device.':'Browser storage is unavailable. Records stay in this page.';render();});
+  window.addEventListener('storage',event=>{
+   if(event.key!==storageKey&&event.key!==null)return;
+   if(!saving)return;
+   const loaded=load();
+   if(loaded===null){saving=false;records=Object.create(null);feedback.textContent='Saved records were cleared in another tab.';}
+   else records=loaded;
+   render();
+  });
+ }
+ clear.addEventListener('click',()=>{
+  let removed=true;
+  if(persistent){try{window.localStorage.removeItem(storageKey);}catch{removed=false;}}
+  saving=false;records=Object.create(null);feedback.textContent=removed?'Records cleared.':'Page records cleared; browser storage could not be cleared. Use your browser site-data settings.';render();
+ });
+ render();return {record};
+}
+
+const personalRecords=makeDemoRecords(root);
 /* Explicit, local challenge sharing. Never publish automatically. */
 {
  const button=document.createElement('button'), feedback=document.createElement('p'), fallback=document.createElement('textarea');
