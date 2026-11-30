@@ -84,3 +84,9 @@
 .download-related h3{grid-column:1/-1;font-size:1.15rem;margin:0}
 .download-related a{min-height:80px;padding:.85rem 1rem}
 @media(max-width:480px){.download-path-grid,.download-related{grid-template-columns:minmax(0,1fr)}.download-paths .download-path-card{min-height:88px}}
+
+
+/* Read the completed result before choosing a replay or native app. */
+.parry-result .demo-replay-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .85rem;margin:.5rem .35rem 0 0;border:1px solid #65f7ff;border-radius:8px;background:#101d35;color:#e7f7ff;font:700 .88rem/1.35 system-ui;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.parry-result .demo-replay-button:focus-visible,.parry-result :is(h3,h4)[tabindex="-1"]:focus-visible{outline:3px solid #65f7ff;outline-offset:3px}
+@media(max-width:480px){.parry-result .demo-replay-button{width:100%;margin-right:0}}
