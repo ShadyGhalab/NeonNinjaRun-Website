@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL;
-const appStoreUrl = "https://apps.apple.com/us/app/neon-ninja-run/id6766583123";
+const appStoreUrl = "https://apps.apple.com/app/id6766583123";
 
 const highlights = [
   ["Parry combat", "Tap at the edge of danger to counter enemies and keep the combo alive."],
-  ["Distinct chapters", "Run through storm, crystal, city, blossom, and endgame neon arenas."],
+  ["Distinct chapters", "Explore Neon City, Frozen Tundra, Storm Nexus, Sakura Gardens, Ancient Ruins, Quantum Core, Void Abyss and Nexus Prime."],
   ["Visible progression", "Earn upgrades, cosmetics, titles, trails, sound packs, and rewards."],
   ["Game Center", "Chase leaderboards, achievements, and cleaner runs across every mode."],
   ["Offline-friendly", "Play core runs anywhere, with online features when available."],
@@ -14,40 +14,15 @@ const highlights = [
 ];
 
 const chapters = [
-  {
-    name: "Crystal Caverns",
-    image: "neon-city.png",
-    kicker: "Combo finishers, bright hazards",
-    text: "A high-impact showcase of Kira's slash-ready moments, glowing pickups, and sharp timing windows."
-  },
-  {
-    name: "Neon City",
-    image: "storm-nexus.png",
-    kicker: "Rain, signs, rooftop pressure",
-    text: "Electric surges, city signs, and combo pressure turn every lane change into a quick decision."
-  },
-  {
-    name: "Spirit Rapids",
-    image: "frozen-tundra.png",
-    kicker: "Storm flow, jumps, power-ups",
-    text: "Keep your route clean through weather, hazards, and collectible paths built for momentum."
-  },
-  {
-    name: "Volcanic Depths",
-    image: "sakura-gardens.png",
-    kicker: "Heat, bosses, heavy danger",
-    text: "A heavier chapter mood with boss pressure, harder reads, and fewer quiet seconds."
-  },
-  {
-    name: "Nexus Prime",
-    image: "nexus-prime.png",
-    kicker: "Final light, speed, finishers",
-    text: "The run becomes a spectacle of light, enemies, powers, and decisive late-run moments."
-  }
+  {name: "Neon City", image: "neon-city.png", kicker: "City streets", text: "Read attack warnings, time your jumps and parries, and keep moving."},
+  {name: "Storm Nexus", image: "storm-nexus.png", kicker: "Storm hazards", text: "Watch for changing hazards and react with precise movement."},
+  {name: "Frozen Tundra", image: "frozen-tundra.png", kicker: "Frozen arena", text: "Keep your momentum while navigating enemies and dangerous terrain."},
+  {name: "Sakura Gardens", image: "sakura-gardens.png", kicker: "Blossom world", text: "Master clean attacks, counters and the chapter's rhythm."},
+  {name: "Nexus Prime", image: "nexus-prime.png", kicker: "Endgame challenge", text: "Put your timing, movement and combat mastery to the test."}
 ];
 
 const modes = [
-  ["Story", "Clear chapters, unlock lore, and push Kira deeper into the neon world."],
+  ["Story", "Follow the story through eight named worlds. Chapter mode includes three hearts, brief protection after a hit, and boss checkpoints for faster retries."],
   ["Quick Play", "Start fast with your current upgrades, cosmetics, and best reflexes."],
   ["Time Attack", "Race short courses and sharpen clean execution."],
   ["Survival", "Stay alive through escalating pressure and enemy waves."],
@@ -65,7 +40,7 @@ const premium = [
 ---
 
 <BaseLayout
-  title="Neon Ninja Run — Fast Action Arcade Runner"
+  title="KIRA: Golden Shadow — Fast Action Arcade Runner"
   description="Dash as Kira through neon worlds, parry enemies, defeat bosses, unlock premium cosmetics, and chase Game Center leaderboards in a fast landscape arcade runner."
   image="images/neon-city.png"
 >
@@ -75,9 +50,9 @@ const premium = [
     </picture>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
-      <p class="eyebrow">Available on the App Store</p>
-      <h1>Neon Ninja Run</h1>
-      <p class="hero-copy">Dash as Kira through neon worlds, parry enemies at the last second, defeat bosses, and unlock premium skins, trails, kill effects, titles, and sound packs.</p>
+      <p class="eyebrow">Formerly Neon Ninja Run · iPhone and iPad</p>
+      <h1>KIRA: Golden Shadow</h1>
+      <p class="hero-copy">Run, jump, compress, strike and parry as Kira through neon worlds. Master bosses and unlock skills, skins, trails, titles and sound packs. Your progress and purchases carry over from Neon Ninja Run.</p>
       <div class="hero-actions">
         <a class="store-badge" href={appStoreUrl} target="_blank" rel="noopener">
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
@@ -98,7 +73,7 @@ const premium = [
         <p class="eyebrow">Why play</p>
         <h2>Fast runs with real combat decisions.</h2>
       </div>
-      <p>Neon Ninja Run is built for quick sessions, but every run still has a point: better timing, cleaner routes, richer rewards, and sharper mastery.</p>
+      <p>KIRA: Golden Shadow is built for quick sessions, but every run still has a point: better timing, cleaner routes, richer rewards, and sharper mastery.</p>
     </div>
     <div class="feature-strip feature-strip--dense">
       {highlights.map(([title, text]) => (
@@ -113,12 +88,12 @@ const premium = [
   <section class="section chapter-showcase" id="chapters">
     <div class="section-heading">
       <p class="eyebrow">Gameplay worlds</p>
-      <h2>Every chapter should feel like a different run.</h2>
+      <h2>Explore Kira’s worlds.</h2>
     </div>
     <div class="chapter-grid">
       {chapters.map((chapter, index) => (
         <article class={`chapter-card chapter-card--${index + 1}`}>
-          <img src={`${base}images/${chapter.image}`} alt={`${chapter.name} gameplay screenshot`} loading={index > 1 ? "lazy" : "eager"} />
+          <img src={`${base}images/${chapter.image}`} alt={`${chapter.name} gameplay screenshot`} decoding="async" loading={index > 1 ? "lazy" : "eager"} />
           <div>
             <p>{chapter.kicker}</p>
             <h3>{chapter.name}</h3>
