@@ -57,7 +57,7 @@ function makeDemoRecords(mount){
     const rule=rules[name], [count,best,detail]=records[name], line=document.createElement('span');
     line.style.display='block';
     let text=rule.label+': '+count+' '+(count===1?rule.single:rule.plural);
-    if(rule.metric)text+=' · best '+best+rule.metric+(rule.detail?' ('+detail+rule.detail+')':'');
+    if(rule.metric)text+=' · best '+best+rule.metric+(rule.detail&&best>0?' ('+detail+rule.detail+')':'');
     if(count>=10)text+=' · 10-completion milestone';else if(count>=3)text+=' · 3-completion milestone';
     line.textContent=text;summary.append(line);
    }
