@@ -119,12 +119,12 @@ const premium = [
     <div class="parry-copy"><p class="eyebrow">Reflex lab</p><h2 id="parry-title">Catch the perfect parry.</h2><p>Wait for the strike cue, then press Parry during the opening. Play five timed rounds, or choose untimed practice to advance the cue yourself.</p><p class="parry-disclaimer">A simplified browser timing exercise inspired by Kira, not the native combat engine. No account or saved scores.</p></div>
     <div class="parry-stage">
       <div class="parry-hud"><strong data-parry-round>Round 1 / 5</strong><span data-parry-score>0 / 5 parries</span></div>
-      <label class="parry-mode"><input type="checkbox" data-practice checked /> Untimed practice</label>
+      <label class="parry-mode"><input type="checkbox" data-practice checked /> Untimed practice</label><label class="parry-difficulty">Timed challenge <select data-difficulty disabled><option value="relaxed">Relaxed · 1.4 seconds</option><option value="standard" selected>Standard · 0.9 seconds</option><option value="expert">Expert · 0.55 seconds</option></select></label>
       <div class="parry-arena" data-state="idle"><span class="parry-symbol" aria-hidden="true">◇</span><strong data-parry-cue>Ready?</strong></div>
       <div class="parry-actions"><button type="button" data-start>Start round</button><button type="button" data-beat disabled>Advance beat</button><button type="button" data-parry disabled>Parry</button></div>
       <p role="status" aria-live="polite" data-parry-status>Choose a mode and start.</p>
       <button type="button" class="parry-reset" data-reset>Restart</button>
-      <noscript><p>Enable JavaScript to play the optional reflex lab.</p></noscript>
+      <div class="parry-result" data-result hidden><h3>Training complete</h3><p data-result-score></p><p data-result-time></p><p>Put your timing to the test in Kira’s full adventure.</p><a href={appStoreUrl}>Get Neon Ninja Run on the App Store</a></div><noscript><p>Enable JavaScript to play the optional reflex lab.</p></noscript>
     </div>
     <script is:inline src={base + "mini-demo.js"}></script>
   </section>
@@ -197,4 +197,5 @@ const premium = [
       </a>
     </div>
   </section>
+<dialog class="kira-shot-viewer" id="kira-shot-viewer" aria-labelledby="kira-shot-title"><div class="kira-shot-header"><h2 id="kira-shot-title">Chapter screenshot</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="kira-shot-stage"><img data-shot-image src={`${base}images/${chapters[0].image}`} alt="Sakura Gardens gameplay screenshot" loading="lazy" decoding="async" /></div><p data-shot-caption></p><div class="kira-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original href={`${base}images/${chapters[0].image}`}>Open original image</a></div></dialog>
 </BaseLayout>
