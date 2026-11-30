@@ -9,5 +9,27 @@ get('beat').addEventListener('click',()=>{if(get('practice').checked&&state==='w
 get('parry').addEventListener('click',()=>{if(state==='wait'){finish(false,'Too early!');return}if(state==='open'){const at=performance.now(),hit=get('practice').checked||at<=deadline;finish(hit,hit?'Perfect parry!':'Too late!',at);}});
 get('reset').addEventListener('click',()=>{cancel();round=0;score=0;reactionTimes=[];outcomes=[];setOpponent();show('idle','Ready?','Choose a mode and start.');get('start').focus();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!get('practice').checked&&['wait','open'].includes(state)){cancel();show('idle','Ready?','Round paused while the page was hidden. Start again.');}});
-get('practice').addEventListener('change',()=>show('idle','Ready?','Choose a mode and start.'));show('idle','Ready?','Choose a mode and start.');})();
+get('practice').addEventListener('change',()=>show('idle','Ready?','Choose a mode and start.'));show('idle','Ready?','Choose a mode and start.');
+/* Explicit, local challenge sharing. Never publish automatically. */
+{
+ const button=document.createElement('button'), feedback=document.createElement('p'), fallback=document.createElement('textarea');
+ button.type='button';button.textContent="Share parry result";button.className="";
+ feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+ fallback.readOnly=true;fallback.rows=4;fallback.hidden=true;fallback.setAttribute('aria-label',"Parry challenge text");
+ fallback.style.width='100%';fallback.style.boxSizing='border-box';
+ get('result').append(button,feedback,fallback);
+ let busy=false;
+ button.addEventListener('click',async()=>{
+   if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
+   try{
+     let text=(()=>'I scored '+score+'/5 parries in the Neon Ninja Run browser challenge ('+(get('practice').checked?'untimed practice':get('difficulty').value+' timed mode')+'). Can you match it? Browser exercise, not a native game score.')();
+     const url=new URL(window.location.href);url.search='';url.hash="#mini-demo";text+='\n'+url.href;
+     if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
+     try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
+     catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}
+   }catch{feedback.textContent='Sharing is unavailable. Please try again.';}
+   finally{busy=false;}
+ });
+}
+})();
 (()=>{'use strict';const dialog=document.getElementById('kira-shot-viewer'),links=[...document.querySelectorAll('.chapter-capture')];if(!dialog||typeof dialog.showModal!=='function'||!links.length)return;const get=n=>dialog.querySelector('[data-shot-'+n+']'),image=get('image'),caption=get('caption'),previous=get('prev'),next=get('next'),close=get('close');let index=0,opener=null;function show(i){index=Math.max(0,Math.min(links.length-1,i));const link=links[index],thumb=link.querySelector('img');image.src=link.href;image.alt=thumb?.alt||link.getAttribute('aria-label')||'Chapter screenshot';caption.textContent=image.alt;get('count').textContent=(index+1)+' / '+links.length;get('original').href=link.href;previous.disabled=index===0;next.disabled=index===links.length-1;}links.forEach((link,i)=>link.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();opener=link;show(i);if(!dialog.open)dialog.showModal();close.focus();}));previous.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));close.addEventListener('click',()=>dialog.close());dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}});dialog.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus();opener=null;});})();
