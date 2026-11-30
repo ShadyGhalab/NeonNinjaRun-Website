@@ -17,3 +17,6 @@
 @media(prefers-reduced-motion:no-preference){.parry-arena[data-state=open] .parry-opponent img{transform:scale(1.05)}.parry-arena[data-state=hit] .parry-opponent img{transform:translateX(6px)}}
 @media(prefers-reduced-motion:reduce){.parry-opponent img,.parry-arena{transition:none;transform:none}}
 @media(max-width:480px){.parry-arena{min-height:220px;padding:.65rem}.parry-opponent{width:min(100%,155px)}}
+
+/* Mobile action layout and readable product previews. */
+.parry-lab>*{min-width:0}.parry-actions>*{flex:1 1 120px}.hero-actions .store-badge{min-height:44px}.hero-actions a:focus-visible{outline:3px solid #ffe24b;outline-offset:4px}@media(max-width:480px){.hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}.hero-actions>a{justify-content:center;max-width:100%}.parry-arena{min-height:245px}.parry-opponent{width:min(100%,180px)}.parry-stage{padding:.75rem}.parry-mode{overflow-wrap:anywhere}}
