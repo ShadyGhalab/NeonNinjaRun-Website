@@ -20,3 +20,15 @@
 
 /* Mobile action layout and readable product previews. */
 .parry-lab>*{min-width:0}.parry-actions>*{flex:1 1 120px}.hero-actions .store-badge{min-height:44px}.hero-actions a:focus-visible{outline:3px solid #ffe24b;outline-offset:4px}@media(max-width:480px){.hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}.hero-actions>a{justify-content:center;max-width:100%}.parry-arena{min-height:245px}.parry-opponent{width:min(100%,180px)}.parry-stage{padding:.75rem}.parry-mode{overflow-wrap:anywhere}}
+
+
+/* Two cinematic chapter plates, preserving the complete gameplay frame. */
+.chapter-showcase .chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem)}
+.chapter-showcase .chapter-card{position:relative;min-width:0;overflow:hidden;border:1px solid #65f7ff66;border-radius:12px;background:linear-gradient(160deg,#11273b,#0a1021);box-shadow:0 12px 0 #050810,0 24px 60px #0006}
+.chapter-showcase .chapter-card--1{border-color:#ff8fbe88;background:linear-gradient(160deg,#39243e,#111325)}
+.chapter-showcase .chapter-capture{display:block;position:relative;padding:.6rem;background:#060913;border-bottom:1px solid #65f7ff55}
+.chapter-showcase .chapter-capture img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:6px;max-height:none}
+.chapter-showcase .chapter-card>div{padding:clamp(1rem,2vw,1.5rem);min-width:0}.chapter-showcase .chapter-card>div p{color:#65f7ff;letter-spacing:.1em}.chapter-showcase .chapter-card--1>div p{color:#ffb1d5}.chapter-showcase .chapter-card>div h3{color:#f4f8ff}.chapter-showcase .chapter-card>div span{color:#dbe7f6}
+.chapter-showcase .chapter-capture:focus-visible{outline:3px solid #ffe24b;outline-offset:-4px}
+.combat-motion video{max-height:560px;border:1px solid #65f7ff88;box-shadow:0 0 0 6px #101c30,0 18px 40px #0007}
+@media(max-width:760px){.chapter-showcase .chapter-grid{grid-template-columns:minmax(0,1fr)}.combat-motion video{max-height:none}}
