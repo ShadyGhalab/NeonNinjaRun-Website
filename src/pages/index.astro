@@ -15,34 +15,16 @@ const highlights = [
 
 const chapters = [
   {
-    name: "Crystal Caverns",
-    image: "neon-city.png",
-    kicker: "Combo finishers, bright hazards",
-    text: "A high-impact showcase of Kira's slash-ready moments, glowing pickups, and sharp timing windows."
+    name: "Sakura Gardens",
+    image: "repository-preview/sakura-gardens.png",
+    kicker: "Chapter preview",
+    text: "Explore a blossom-filled chapter and master the timing of Kira's run."
   },
   {
-    name: "Neon City",
-    image: "storm-nexus.png",
-    kicker: "Rain, signs, rooftop pressure",
-    text: "Electric surges, city signs, and combo pressure turn every lane change into a quick decision."
-  },
-  {
-    name: "Spirit Rapids",
-    image: "frozen-tundra.png",
-    kicker: "Storm flow, jumps, power-ups",
-    text: "Keep your route clean through weather, hazards, and collectible paths built for momentum."
-  },
-  {
-    name: "Volcanic Depths",
-    image: "sakura-gardens.png",
-    kicker: "Heat, bosses, heavy danger",
-    text: "A heavier chapter mood with boss pressure, harder reads, and fewer quiet seconds."
-  },
-  {
-    name: "Nexus Prime",
-    image: "nexus-prime.png",
-    kicker: "Final light, speed, finishers",
-    text: "The run becomes a spectacle of light, enemies, powers, and decisive late-run moments."
+    name: "Frozen Tundra",
+    image: "repository-preview/frozen-tundra.png",
+    kicker: "Chapter preview",
+    text: "Discover a contrasting icy chapter with its own scenery and challenges."
   }
 ];
 
@@ -113,8 +95,9 @@ const premium = [
   <section class="section chapter-showcase" id="chapters">
     <div class="section-heading">
       <p class="eyebrow">Gameplay worlds</p>
-      <h2>Every chapter should feel like a different run.</h2>
+      <h2>Explore Kira’s contrasting gameplay worlds.</h2>
     </div>
+    <p>Preview captures from the app repository. Story chapters also include Neon City, Storm Nexus, Ancient Ruins, Quantum Core, Void Abyss and Nexus Prime.</p>
     <div class="chapter-grid">
       {chapters.map((chapter, index) => (
         <article class={`chapter-card chapter-card--${index + 1}`}>
