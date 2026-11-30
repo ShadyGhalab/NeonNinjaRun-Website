@@ -19,7 +19,7 @@ npm run build
 
 ## GitHub Pages
 
-The workflow at `.github/workflows/deploy-neon-site.yml` builds this folder and publishes the `dist` output to GitHub Pages.
+The workflow at `.github/workflows/deploy-neon-site.yml` builds and publishes `dist` to GitHub Pages only after manual dispatch on the default branch. Ordinary pushes and pull requests start no repository-defined CI. Build and preview locally before manually running **Publish Neon Ninja Run manually** from Actions. Manual hosted publishing can still consume Actions minutes. Hosting and DNS are unchanged.
 
 In GitHub, enable:
 
