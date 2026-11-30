@@ -59,6 +59,7 @@ const premium = [
     <div class="hero-content">
       <p class="eyebrow">Available on the App Store</p>
       <h1>Neon Ninja Run</h1>
+      <p class="hero-tagline">Dash. Parry. Master the neon.</p>
       <p class="hero-copy">Dash as Kira through neon worlds, parry enemies at the last second, defeat bosses, and unlock premium skins, trails, kill effects, titles, and sound packs.</p>
       <div class="hero-actions">
         <a class="store-badge" href={appStoreUrl} target="_blank" rel="noopener">
@@ -95,15 +96,15 @@ const premium = [
   <section class="section chapter-showcase" id="chapters">
     <div class="section-heading">
       <p class="eyebrow">Gameplay worlds</p>
-      <h2>Explore Kira’s contrasting gameplay worlds.</h2>
+      <h2>Two worlds. Two very different atmospheres.</h2>
     </div>
-    <p>Preview captures from the app repository. Story chapters also include Neon City, Storm Nexus, Ancient Ruins, Quantum Core, Void Abyss and Nexus Prime.</p>
+    <p class="chapter-intro">Explore two gameplay captures from the app repository. Select either capture for the full image. These development previews may differ from the current App Store build. Story chapters also include Neon City, Storm Nexus, Ancient Ruins, Quantum Core, Void Abyss and Nexus Prime.</p>
     <div class="chapter-grid">
       {chapters.map((chapter, index) => (
         <article class={`chapter-card chapter-card--${index + 1}`}>
-          <img src={`${base}images/${chapter.image}`} alt={`${chapter.name} gameplay screenshot`} loading={index > 1 ? "lazy" : "eager"} />
+          <a class="chapter-capture" href={`${base}images/${chapter.image}`} aria-label={`Open ${chapter.name} screenshot`}><img src={`${base}images/${chapter.image}`} alt={`${chapter.name} gameplay screenshot`} loading="lazy" decoding="async" /></a>
           <div>
-            <p>{chapter.kicker}</p>
+            <p>{String(index + 1).padStart(2, "0")} / {chapter.kicker}</p>
             <h3>{chapter.name}</h3>
             <span>{chapter.text}</span>
           </div>
