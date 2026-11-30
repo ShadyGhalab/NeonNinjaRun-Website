@@ -688,3 +688,6 @@ html.website-nav-measured{scroll-padding-top:var(--website-nav-offset)}
  .site-nav.website-menu-ready .nav-links a:not(.nav-cta){min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;align-items:center;padding:.5rem .65rem}
 }
 @media(max-width:360px){.site-nav.website-menu-ready .nav-links:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+
+/* Avoid unnecessary backdrop compositing on narrow screens while retaining contrast. */
+@media(max-width:900px){.site-nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#060711}}
