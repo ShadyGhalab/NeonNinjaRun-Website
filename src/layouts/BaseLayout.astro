@@ -33,8 +33,7 @@ const appStoreUrl = "https://apps.apple.com/us/app/neon-ninja-run/id6766583123";
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Neon Ninja Run" />
     <meta property="og:image" content={shareImageUrl} />
-    <meta property="og:image:width" content="2868" />
-    <meta property="og:image:height" content="1320" />
+    {image === "images/neon-city.png" && <><meta property="og:image:width" content="2868" /><meta property="og:image:height" content="1320" /><meta property="og:image:alt" content="Neon Ninja Run neon city artwork" /><meta name="twitter:image:alt" content="Neon Ninja Run neon city artwork" /></>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
