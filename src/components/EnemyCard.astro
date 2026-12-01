@@ -1,0 +1,29 @@
+---
+interface Props {
+  anchor: string;
+  name: string;
+  role: string;
+  roleLabel: string;
+  movement: string;
+  movementLabel: string;
+  description: string;
+  chapterText: string;
+  chapterIds: string;
+  searchText: string;
+  imageUrl: string;
+  imageLabel: string;
+  lesson: string;
+  practiceUrl: string;
+}
+const { anchor,name,role,roleLabel,movement,movementLabel,description,chapterText,chapterIds,searchText,imageUrl,imageLabel,lesson,practiceUrl } = Astro.props;
+---
+<article id={anchor} class="kira-enemy-card" data-enemy-card data-role={role} data-movement={movement} data-chapters={chapterIds} data-search={searchText}>
+  <a class="kira-enemy-art" href={imageUrl} aria-label={imageLabel}><img src={imageUrl} alt={imageLabel} loading="lazy" decoding="async" /></a>
+  <div class="kira-enemy-copy">
+    <div class="kira-enemy-tags"><span>{roleLabel}</span><span>{movementLabel}</span></div>
+    <h3>{name}</h3>
+    <p>{description}</p>
+    <p class="kira-enemy-chapters">{chapterText}</p>
+    <div class="kira-enemy-tip"><strong>Role lesson</strong><p>{lesson}</p><a href={practiceUrl}>Practice a related decision</a></div>
+  </div>
+</article>
