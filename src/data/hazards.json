@@ -1,0 +1,962 @@
+{
+  "source": {
+    "obstacleDefinition": "18e2413f4dc8d9353ae0a6feac212f2ca29f7bec",
+    "spawnPools": "50489d0fd84a53dcdbb4b55a6987a9e9f430fa31"
+  },
+  "hazards": [
+    {
+      "id": "energy-barrier",
+      "name": "Energy Barrier",
+      "hint": "Jump or attack",
+      "rarity": "common",
+      "action": "jump",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/energy-barrier.png",
+      "sha": "904c83ad55a59f4f1ce5a0e2d504c0dcda99fd9e",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/energy_barrier.imageset/energy_barrier.png"
+    },
+    {
+      "id": "plasma-ceiling",
+      "name": "Plasma Ceiling",
+      "hint": "Slide under",
+      "rarity": "uncommon",
+      "action": "slide",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "conditional": true,
+      "image": "images/hazards/plasma-ceiling.png",
+      "sha": "a3823b5c47f5a37456093359ace69578a1460226",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/plasma_ceiling.imageset/plasma_ceiling.png"
+    },
+    {
+      "id": "void-rift",
+      "name": "Void Rift",
+      "hint": "Jump across",
+      "rarity": "common",
+      "action": "jump",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/void-rift.png",
+      "sha": "7f872aff2121d2d923cb1078c9fa0e988f9cd010",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/void_rift_arc1.imageset/void_rift_arc1.png"
+    },
+    {
+      "id": "crystal-formation",
+      "name": "Crystal Formation",
+      "hint": "Lane change or attack",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        17,
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/crystal-formation.png",
+      "sha": "6d97911573c85a4df11430fe904f6b650bef7a1a",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/crystal_formation.imageset/crystal_formation.png"
+    },
+    {
+      "id": "spirit-barrier",
+      "name": "Spirit Barrier",
+      "hint": "Spirit attack or jump",
+      "rarity": "uncommon",
+      "action": "jump",
+      "chapters": [
+        5,
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/spirit-barrier.png",
+      "sha": "65ebb66dea87ac772955514400600fc212d4b527",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/spirit_barrier.imageset/spirit_barrier.png"
+    },
+    {
+      "id": "corruption-crystal",
+      "name": "Corruption Crystal",
+      "hint": "Destroy or jump",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        3,
+        13,
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/corruption-crystal.png",
+      "sha": "5c05c9067ff3a4607b49d43ec788148d4ec85ae0",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/corruption_crystal.imageset/corruption_crystal.png"
+    },
+    {
+      "id": "phase-rift",
+      "name": "Phase Rift",
+      "hint": "Beam attack or lane change",
+      "rarity": "rare",
+      "action": "lane",
+      "chapters": [
+        7,
+        12,
+        18,
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/phase-rift.png",
+      "sha": "923517776a48218185c31b39ddc33cc14c34594f",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/phase_rift.imageset/phase_rift.png"
+    },
+    {
+      "id": "echo-sentinel",
+      "name": "Echo Sentinel",
+      "hint": "Heavy attack or evade",
+      "rarity": "rare",
+      "action": "lane",
+      "chapters": [
+        11,
+        19,
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/echo-sentinel.png",
+      "sha": "67ce617b516d6737d87ca91a89f3fe27282b49ec",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/echo_sentinel.imageset/echo_sentinel.png"
+    },
+    {
+      "id": "vine-trap",
+      "name": "Vine Trap",
+      "hint": "Attack to cut",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        1
+      ],
+      "conditional": false,
+      "image": "images/hazards/vine-trap.png",
+      "sha": "edb5be41c7c23e4dff61f852f0a6f5c6300a7502",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/vine_trap.imageset/vine_trap.png"
+    },
+    {
+      "id": "mushroom-bounce",
+      "name": "Bouncy Mushroom",
+      "hint": "Use bounce or attack",
+      "rarity": "uncommon",
+      "action": "jump",
+      "chapters": [
+        1
+      ],
+      "conditional": false,
+      "image": "images/hazards/mushroom-bounce.png",
+      "sha": "95c44ab61c2c03447a261d2b144436064316d560",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/bounce_mushroom.imageset/bounce_mushroom.png"
+    },
+    {
+      "id": "falling-stalactite",
+      "name": "Falling Stalactite",
+      "hint": "Avoid shadow zone",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        2
+      ],
+      "conditional": false,
+      "image": "images/hazards/falling-stalactite.png",
+      "sha": "2422de812cf17694ffae7f5441d9078902030b13",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/falling_stalactite.imageset/falling_stalactite.png"
+    },
+    {
+      "id": "crystal-spike",
+      "name": "Crystal Spike",
+      "hint": "Jump or lane change",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        2
+      ],
+      "conditional": false,
+      "image": "images/hazards/crystal-spike.png",
+      "sha": "44bad6d224c60f3864f282dbd6c4d3ec9d02214d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/crystal_spike.imageset/crystal_spike.png"
+    },
+    {
+      "id": "buried-spike",
+      "name": "Buried Spike",
+      "hint": "Jump to clear",
+      "rarity": "uncommon",
+      "action": "jump",
+      "chapters": [
+        2
+      ],
+      "conditional": false,
+      "image": "images/hazards/buried-spike.png",
+      "sha": "47724eb43864775d8a1513d1b35c474a89c1d807",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/BuriedSpike.imageset/BuriedSpike.png"
+    },
+    {
+      "id": "corruption-pool",
+      "name": "Corruption Pool",
+      "hint": "Jump over",
+      "rarity": "uncommon",
+      "action": "jump",
+      "chapters": [
+        3
+      ],
+      "conditional": false,
+      "image": "images/hazards/corruption-pool.png",
+      "sha": "32553dc39e4740297c1e5a7457c1a25ecf85f478",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/corruption_pool.imageset/corruption_pool.png"
+    },
+    {
+      "id": "poison-spore",
+      "name": "Poison Spore",
+      "hint": "Destroy or avoid",
+      "rarity": "rare",
+      "action": "lane",
+      "chapters": [
+        3
+      ],
+      "conditional": false,
+      "image": "images/hazards/poison-spore.png",
+      "sha": "fcee73fd4c70b388c611935e02907f1e1e6e5830",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/poison_spore.imageset/poison_spore.png"
+    },
+    {
+      "id": "river-boulder",
+      "name": "River Boulder",
+      "hint": "Jump over or break the rock",
+      "rarity": "common",
+      "action": "jump",
+      "chapters": [
+        4
+      ],
+      "conditional": false,
+      "image": "images/hazards/river-boulder.png",
+      "sha": "19e943bdd21df1be926a5fb25cf2f28b1fa3cb46",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/river_boulder.imageset/river_boulder.png"
+    },
+    {
+      "id": "spirit-whirlpool",
+      "name": "Spirit Whirlpool",
+      "hint": "Jump over or attack",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        4
+      ],
+      "conditional": false,
+      "image": "images/hazards/spirit-whirlpool.png",
+      "sha": "81a0f8ce030093287b5967e2a64456eba79b4fc2",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/spirit_whirlpool.imageset/spirit_whirlpool.png"
+    },
+    {
+      "id": "light-pillar",
+      "name": "Light Pillar",
+      "hint": "Spirit attack to pass",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        5
+      ],
+      "conditional": false,
+      "image": "images/hazards/light-pillar.png",
+      "sha": "491e635a0f2980a459ef47ba2599d3c99cfabc8b",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/light_pillar.imageset/light_pillar.png"
+    },
+    {
+      "id": "blessing-gate",
+      "name": "Blessing Gate",
+      "hint": "Pass through",
+      "rarity": "rare",
+      "action": "jump",
+      "chapters": [
+        5
+      ],
+      "conditional": false,
+      "image": "images/hazards/blessing-gate.png",
+      "sha": "0cf4593ac75674864c47f23cca47cc92a2fd3d66",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/blessing_gate.imageset/blessing_gate.png"
+    },
+    {
+      "id": "neon-sign",
+      "name": "Neon Sign",
+      "hint": "Slide under",
+      "rarity": "common",
+      "action": "slide",
+      "chapters": [
+        6
+      ],
+      "conditional": false,
+      "image": "images/hazards/neon-sign.png",
+      "sha": "3d3b0dfc93a5ce005557f9cb2765684bbcc9b132",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/neon_sign.imageset/neon_sign.png"
+    },
+    {
+      "id": "traffic-drone",
+      "name": "Traffic Drone",
+      "hint": "Jump or attack",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        6
+      ],
+      "conditional": false,
+      "image": "images/hazards/traffic-drone.png",
+      "sha": "aff7c6ae8e4c5795b7829b23ebc10fbff52089b7",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/traffic_drone.imageset/traffic_drone.png"
+    },
+    {
+      "id": "glitch-block",
+      "name": "Glitch Block",
+      "hint": "Wait for phase-out",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        7
+      ],
+      "conditional": false,
+      "image": "images/hazards/glitch-block.png",
+      "sha": "30950e85bd9fb083aa549beefa5b31c6705bb91e",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/glitch_block.imageset/glitch_block.png"
+    },
+    {
+      "id": "data-corruption",
+      "name": "Data Corruption",
+      "hint": "Destroy quickly",
+      "rarity": "rare",
+      "action": "lane",
+      "chapters": [
+        7
+      ],
+      "conditional": false,
+      "image": "images/hazards/data-corruption.png",
+      "sha": "bf7c06955b323f9d9d2e6c3e3dce45a420517e7e",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/data_corruption.imageset/data_corruption.png"
+    },
+    {
+      "id": "lava-pillar",
+      "name": "Lava Pillar",
+      "hint": "Wait for cooldown",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        8
+      ],
+      "conditional": false,
+      "image": "images/hazards/lava-pillar.png",
+      "sha": "7a78ff80849e941461a9d6c6c7bfac80e6def0b2",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/lava_pillar.imageset/lava_pillar.png"
+    },
+    {
+      "id": "magma-floor",
+      "name": "Magma Floor",
+      "hint": "Jump to safe zones",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        8
+      ],
+      "conditional": false,
+      "image": "images/hazards/magma-floor.png",
+      "sha": "e025753c14df1dd81d130edebfe50c10d174fd1f",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/magma_floor.imageset/magma_floor.png"
+    },
+    {
+      "id": "ice-platform",
+      "name": "Ice Platform",
+      "hint": "Move quickly",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        9
+      ],
+      "conditional": false,
+      "image": "images/hazards/ice-platform.png",
+      "sha": "ccd8a4cd7f1c052e9d9f9d339e67fb853b6f5656",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/ice_platform.imageset/ice_platform.png"
+    },
+    {
+      "id": "icicle-drop",
+      "name": "Icicle Drop",
+      "hint": "Watch for warnings",
+      "rarity": "uncommon",
+      "action": "slide",
+      "chapters": [
+        9
+      ],
+      "conditional": false,
+      "image": "images/hazards/icicle-drop.png",
+      "sha": "3d81dc9e4746264149725666cae010899b7688a3",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/icicle_drop.imageset/icicle_drop.png"
+    },
+    {
+      "id": "bamboo-barrier",
+      "name": "Bamboo Barrier",
+      "hint": "Slice to pass",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        10
+      ],
+      "conditional": false,
+      "image": "images/hazards/bamboo-barrier.png",
+      "sha": "9f213c716c1a741cf9482f66f98e9c07d717a66d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/bamboo_barrier.imageset/bamboo_barrier.png"
+    },
+    {
+      "id": "koi-pond",
+      "name": "Koi Pond",
+      "hint": "Jump across",
+      "rarity": "uncommon",
+      "action": "jump",
+      "chapters": [
+        10
+      ],
+      "conditional": false,
+      "image": "images/hazards/koi-pond.png",
+      "sha": "7ec3be811deb3ada8befe60ac312b3d6c18ca6a8",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/koi_pond.imageset/koi_pond.png"
+    },
+    {
+      "id": "holo-turret",
+      "name": "Holo Turret",
+      "hint": "Attack or time lasers",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        11
+      ],
+      "conditional": false,
+      "image": "images/hazards/holo-turret.png",
+      "sha": "21ee494bc183ddb26d9d648dfbf7d23d2240fdff",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/holo_turret.imageset/holo_turret.png"
+    },
+    {
+      "id": "ancient-gear",
+      "name": "Ancient Gear",
+      "hint": "Heavy attack or time it",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        11
+      ],
+      "conditional": false,
+      "image": "images/hazards/ancient-gear.png",
+      "sha": "cf872e87e2c5bf0db030ba72c512d7fd119ff36b",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/ancient_gear.imageset/ancient_gear.png"
+    },
+    {
+      "id": "shadow-hand",
+      "name": "Shadow Hand",
+      "hint": "Attack or jump",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        12
+      ],
+      "conditional": false,
+      "image": "images/hazards/shadow-hand.png",
+      "sha": "dd73bec35d2af8261a7e0dd660c7f1e137e22cdf",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/shadow_hand.imageset/shadow_hand.png"
+    },
+    {
+      "id": "void-teleporter",
+      "name": "Void Teleporter",
+      "hint": "Destroy or avoid",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        12
+      ],
+      "conditional": false,
+      "image": "images/hazards/void-teleporter.png",
+      "sha": "d6f6b32a38f1e33596ce0b294b4d9517cfd7cd98",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/void_teleporter.imageset/void_teleporter.png"
+    },
+    {
+      "id": "acid-pool",
+      "name": "Acid Pool",
+      "hint": "Jump over",
+      "rarity": "common",
+      "action": "jump",
+      "chapters": [
+        13
+      ],
+      "conditional": false,
+      "image": "images/hazards/acid-pool.png",
+      "sha": "89be8cc4d62eb3e6865f4952ef910926c3a18728",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/acid_pool.imageset/acid_pool.png"
+    },
+    {
+      "id": "bio-tentacle",
+      "name": "Bio Tentacle",
+      "hint": "Attack or jump",
+      "rarity": "uncommon",
+      "action": "jump",
+      "chapters": [
+        13
+      ],
+      "conditional": false,
+      "image": "images/hazards/bio-tentacle.png",
+      "sha": "d1eadada103b469036b110e3a31873baede1207a",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/bio_tentacle.imageset/bio_tentacle.png"
+    },
+    {
+      "id": "tidal-wave",
+      "name": "Tidal Wave",
+      "hint": "Jump high",
+      "rarity": "common",
+      "action": "jump",
+      "chapters": [
+        14
+      ],
+      "conditional": false,
+      "image": "images/hazards/tidal-wave.png",
+      "sha": "98242d7b8f0657a8cfe09d1c7b2e2f4e660dc3ad",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/tidal_wave.imageset/tidal_wave.png"
+    },
+    {
+      "id": "sand-pit",
+      "name": "Sand Pit",
+      "hint": "Jump over",
+      "rarity": "uncommon",
+      "action": "jump",
+      "chapters": [
+        14
+      ],
+      "conditional": false,
+      "image": "images/hazards/sand-pit.png",
+      "sha": "99716bfc5a079fe9ca8daca7e2feef5b6530f790",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/sand_pit.imageset/sand_pit.png"
+    },
+    {
+      "id": "lightning-strike",
+      "name": "Lightning Strike",
+      "hint": "Watch for warnings",
+      "rarity": "common",
+      "action": "lane",
+      "chapters": [
+        15
+      ],
+      "conditional": false,
+      "image": "images/hazards/lightning-strike.png",
+      "sha": "9fc1b7b0066fc3cba28c3a99c105752e8e988741",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/lightning_strike.imageset/lightning_strike.png"
+    },
+    {
+      "id": "wind-gust",
+      "name": "Wind Gust",
+      "hint": "Lean into it",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        15
+      ],
+      "conditional": false,
+      "image": "images/hazards/wind-gust.png",
+      "sha": "cdb257baf61e838e086410f2c3b45bea7a1a609d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/wind_gust.imageset/wind_gust.png"
+    },
+    {
+      "id": "petal-storm",
+      "name": "Petal Storm",
+      "hint": "Slide under",
+      "rarity": "common",
+      "action": "slide",
+      "chapters": [
+        16
+      ],
+      "conditional": false,
+      "image": "images/hazards/petal-storm.png",
+      "sha": "8f3d1ac95d8a9af7da456c931290abd208bc7a29",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/petal_storm.imageset/petal_storm.png"
+    },
+    {
+      "id": "sand-trap",
+      "name": "Sand Trap",
+      "hint": "Jump over",
+      "rarity": "common",
+      "action": "jump",
+      "chapters": [
+        17
+      ],
+      "conditional": false,
+      "image": "images/hazards/sand-trap.png",
+      "sha": "b37437be4456c06805add9fed51ee5c22a31ba29",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/sand_trap.imageset/sand_trap.png"
+    },
+    {
+      "id": "samurai-statue",
+      "name": "Samurai Statue",
+      "hint": "Time the blade",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        16
+      ],
+      "conditional": false,
+      "image": "images/hazards/samurai-statue.png",
+      "sha": "7966ec30b16ffcb5c24c89e0207a7d1ec2887eec",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/samurai_statue_idle.imageset/samurai_statue_idle.png"
+    },
+    {
+      "id": "boulder-roll",
+      "name": "Rolling Boulder",
+      "hint": "Jump or lane change",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        17
+      ],
+      "conditional": false,
+      "image": "images/hazards/boulder-roll.png",
+      "sha": "fff7ffc8afc560428093cd2e7f0afcf2545b2188",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/boulder_roll.imageset/boulder_roll.png"
+    },
+    {
+      "id": "time-loop",
+      "name": "Time Loop",
+      "hint": "Attack to break",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        18
+      ],
+      "conditional": false,
+      "image": "images/hazards/time-loop.png",
+      "sha": "14e5ce67eb54bf44b11557b5fb23a4ba13e2bf14",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/time_loop.imageset/time_loop.png"
+    },
+    {
+      "id": "probability-wall",
+      "name": "Probability Wall",
+      "hint": "Wait for phase-out",
+      "rarity": "rare",
+      "action": "lane",
+      "chapters": [
+        18
+      ],
+      "conditional": false,
+      "image": "images/hazards/probability-wall.png",
+      "sha": "17779adfdd3dced9b35b8fd85ae3922e7a5dc62f",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/probability_wall.imageset/probability_wall.png"
+    },
+    {
+      "id": "void-black-hole",
+      "name": "Black Hole",
+      "hint": "Heavy attack or avoid",
+      "rarity": "rare",
+      "action": "lane",
+      "chapters": [
+        19
+      ],
+      "conditional": false,
+      "image": "images/hazards/void-black-hole.png",
+      "sha": "1006c3dbd96c38a27147acf9cdbc3d8afc38d19a",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/void_black_hole.imageset/void_black_hole.png"
+    },
+    {
+      "id": "asteroid-field",
+      "name": "Asteroid Field",
+      "hint": "Weave through",
+      "rarity": "uncommon",
+      "action": "lane",
+      "chapters": [
+        19
+      ],
+      "conditional": false,
+      "image": "images/hazards/asteroid-field.png",
+      "sha": "1062630ebacc638b596b18d75d59d40e159b6f1d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/asteroid_field.imageset/asteroid_field.png"
+    },
+    {
+      "id": "nexus-beam",
+      "name": "Nexus Beam",
+      "hint": "Heavy attack or dodge",
+      "rarity": "rare",
+      "action": "lane",
+      "chapters": [
+        20
+      ],
+      "conditional": false,
+      "image": "images/hazards/nexus-beam.png",
+      "sha": "ab13ffd3904f7b78a032405427cffef63cb87c94",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Obstacles/nexus_beam.imageset/nexus_beam.png"
+    }
+  ],
+  "pools": [
+    {
+      "chapter": 1,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "vine-trap",
+        "mushroom-bounce"
+      ]
+    },
+    {
+      "chapter": 2,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "falling-stalactite",
+        "crystal-spike",
+        "buried-spike"
+      ]
+    },
+    {
+      "chapter": 3,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "corruption-crystal",
+        "corruption-pool",
+        "poison-spore"
+      ]
+    },
+    {
+      "chapter": 4,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "river-boulder",
+        "spirit-whirlpool"
+      ]
+    },
+    {
+      "chapter": 5,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "spirit-barrier",
+        "light-pillar",
+        "blessing-gate"
+      ]
+    },
+    {
+      "chapter": 6,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "neon-sign",
+        "traffic-drone"
+      ]
+    },
+    {
+      "chapter": 7,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "phase-rift",
+        "glitch-block",
+        "data-corruption"
+      ]
+    },
+    {
+      "chapter": 8,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "lava-pillar",
+        "magma-floor"
+      ]
+    },
+    {
+      "chapter": 9,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "ice-platform",
+        "icicle-drop"
+      ]
+    },
+    {
+      "chapter": 10,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "bamboo-barrier",
+        "koi-pond"
+      ]
+    },
+    {
+      "chapter": 11,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "echo-sentinel",
+        "holo-turret",
+        "ancient-gear"
+      ]
+    },
+    {
+      "chapter": 12,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "phase-rift",
+        "shadow-hand",
+        "void-teleporter"
+      ]
+    },
+    {
+      "chapter": 13,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "corruption-crystal",
+        "acid-pool",
+        "bio-tentacle"
+      ]
+    },
+    {
+      "chapter": 14,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "tidal-wave",
+        "sand-pit"
+      ]
+    },
+    {
+      "chapter": 15,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "lightning-strike",
+        "wind-gust"
+      ]
+    },
+    {
+      "chapter": 16,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "petal-storm",
+        "samurai-statue"
+      ]
+    },
+    {
+      "chapter": 17,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "sand-trap",
+        "boulder-roll"
+      ]
+    },
+    {
+      "chapter": 18,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "phase-rift",
+        "time-loop",
+        "probability-wall"
+      ]
+    },
+    {
+      "chapter": 19,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "echo-sentinel",
+        "void-black-hole",
+        "asteroid-field"
+      ]
+    },
+    {
+      "chapter": 20,
+      "ids": [
+        "energy-barrier",
+        "void-rift",
+        "crystal-formation",
+        "spirit-barrier",
+        "corruption-crystal",
+        "phase-rift",
+        "echo-sentinel",
+        "nexus-beam"
+      ]
+    }
+  ]
+}
