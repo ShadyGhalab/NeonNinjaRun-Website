@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Awakening Grove",
+    "image": "repository-preview/awakening-grove.png",
+    "text": "The opening forest chapter introduces movement and timing."
+  },
+  {
+    "id": 2,
+    "name": "Crystal Caverns",
+    "image": "repository-preview/crystal-caverns-early.png",
+    "text": "Explore a cavern from an earlier native art-direction sample.",
+    "early": true
+  },
+  {
+    "id": 6,
+    "name": "Neon City",
+    "image": "repository-preview/neon-city-early.png",
+    "text": "A look at the neon streets in an earlier native art-direction sample.",
+    "early": true
+  },
+  {
+    "id": 8,
+    "name": "Volcanic Depths",
+    "image": "repository-preview/volcanic-depths.png",
+    "text": "A molten world deep beneath the city."
+  },
+  {
+    "id": 9,
+    "name": "Frozen Tundra",
+    "image": "repository-preview/frozen-tundra.png",
+    "text": "An icy landscape with its own dangers and challenges."
+  },
+  {
+    "id": 14,
+    "name": "Sunset Beach",
+    "image": "repository-preview/sunset-beach.png",
+    "text": "A coastal world caught between daylight and twilight."
+  },
+  {
+    "id": 16,
+    "name": "Sakura Gardens",
+    "image": "repository-preview/sakura-gardens.png",
+    "text": "A blossom-filled chapter with distinctive opponents."
+  },
+  {
+    "id": 20,
+    "name": "Nexus Prime",
+    "image": "repository-preview/nexus-prime.png",
+    "text": "The closing world of Kira’s campaign."
+  }
+]

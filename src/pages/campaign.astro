@@ -2,16 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import game from '../data/game.json';
 const base = import.meta.env.BASE_URL;
-const captures = {1:"awakening-grove.png",8:"volcanic-depths.png",9:"frozen-tundra.png",14:"sunset-beach.png",16:"sakura-gardens.png",20:"nexus-prime.png"};
-const previewFor = (id: number) => captures[id as keyof typeof captures];
+import captures from "../data/captures.json";
+const previewFor = (id: number) => captures.find(capture => capture.id === id);
 ---
 <BaseLayout title="KIRA: Golden Shadow Campaign — 20 Chapters and Bosses" description="Explore all 20 KIRA: Golden Shadow story chapters across four arcs, the first two free chapters, development gameplay screenshots, and optional boss previews.">
   <section class="legal-hero kira-guide-hero">
     <p class="eyebrow">Campaign directory</p><h1>Twenty chapters. Four worlds of discovery.</h1><p>From Awakening Grove to Nexus Prime, follow Kira's story through four arcs. The first two chapters are free; later chapters require Full Game or eligible previous access, and progression through play.</p>
-    <div class="kira-links"><a class="button" href={game.appStoreUrl}>Start with two free chapters</a><a class="button button--ghost" href={base + "guide/"}>Learn the controls</a></div>
+    <div class="kira-links"><a class="button" href={game.appStoreUrl}>Start with two free chapters</a><a class="button button--ghost" href={base + "guide/"}>Learn the controls</a><a href={base+"media/#worlds"}>View all world captures</a></div>
   </section>
   <div class="kira-guide-body kira-directory">
     <nav class="kira-guide-nav" aria-label="Campaign arcs">{game.campaign.arcs.map((arc,i) => <a href={`#arc-${i+1}`}>Arc {i+1}: {arc.name}</a>)}</nav>
+    <nav class="kira-roadmap" aria-label="Campaign chapter roadmap">{game.campaign.arcs.map((arc,i)=><div class="kira-roadmap-arc"><a class="kira-roadmap-label" href={"#arc-"+(i+1)}>Arc {i+1} · {arc.name}</a><div class="kira-roadmap-nodes">{arc.chapters.map(chapter=><a href={"#chapter-"+chapter.id} class:list={["kira-roadmap-node",{"kira-roadmap-free":chapter.id<=game.campaign.freeChapters}]} aria-label={"Chapter "+chapter.id+": "+chapter.name+(chapter.id<=game.campaign.freeChapters?", free chapter":"")}><span>{String(chapter.id).padStart(2,"0")}</span>{chapter.id<=game.campaign.freeChapters&&<small>Free</small>}</a>)}</div></div>)}</nav>
     <div class="kira-directory-filter" data-campaign-filter hidden>
       <div><label for="campaign-search">Find a chapter by name or number</label><input id="campaign-search" type="search" placeholder="e.g. Frozen or 9" autocomplete="off" /></div>
       <label class="kira-filter-option"><input id="campaign-free" type="checkbox" /> Free chapters only</label>
@@ -26,8 +27,8 @@ const previewFor = (id: number) => captures[id as keyof typeof captures];
         <div class="kira-directory-grid">
           {arc.chapters.map(chapter => (
             <article id={`chapter-${chapter.id}`} class="kira-directory-card" data-campaign-chapter data-search={chapter.name+" "+arc.name} data-chapter-number={chapter.id} data-free={String(chapter.id <= game.campaign.freeChapters)}>
-              {previewFor(chapter.id) && <a class="kira-directory-image" href={base+"images/repository-preview/"+previewFor(chapter.id)} aria-label={`Open ${chapter.name} development capture`}><img src={base+"images/repository-preview/"+previewFor(chapter.id)} alt={`${chapter.name} native development capture`} loading="lazy" decoding="async" /></a>}
-              <div><p class="eyebrow">Chapter {String(chapter.id).padStart(2,"0")}{chapter.id <= game.campaign.freeChapters ? " · Free" : ""}</p><h3>{chapter.name}</h3><p>{chapter.description}</p>
+              {previewFor(chapter.id) && <a class="kira-directory-image" href={base+"images/"+previewFor(chapter.id)?.image} aria-label={`Open ${chapter.name} development capture`}><img src={base+"images/"+previewFor(chapter.id)?.image} alt={`${chapter.name} native development capture`} loading="lazy" decoding="async" /></a>}
+              <div>{previewFor(chapter.id)?.early && <p class="kira-preview-note">Earlier native art-direction sample</p>}<p class="eyebrow">Chapter {String(chapter.id).padStart(2,"0")}{chapter.id <= game.campaign.freeChapters ? " · Free" : ""}</p><h3>{chapter.name}</h3><p>{chapter.description}</p>{previewFor(chapter.id) && <a class="kira-world-gallery-link" href={base+"media/#capture-chapter-"+chapter.id}>Open in gallery</a>}
               <details><summary>Chapter details (spoilers)</summary><dl><dt>Chapter mechanic</dt><dd>{chapter.mechanic}</dd><dt>Boss listed in chapter model</dt><dd>{chapter.boss || "No named boss"}</dd></dl></details></div>
             </article>
           ))}

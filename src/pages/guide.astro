@@ -23,12 +23,34 @@ const settings = [
     <div class="kira-links"><a class="button" href={game.appStoreUrl}>Play free on the App Store</a><a class="button button--ghost" href={base + "#mini-demo"}>Try the browser parry lab</a></div>
   </section>
   <div class="kira-guide-body">
-    <nav class="kira-guide-nav" aria-label="Guide sections"><a href="#start">Start playing</a><a href="#controls">Combat basics</a><a href="#parry-practice">Parry practice</a><a href="#accessibility">Accessibility</a><a href="#guide-faq">FAQ</a></nav>
+    <nav class="kira-guide-nav" aria-label="Guide sections"><a href="#start">Start playing</a><a href="#controls">Combat basics</a><a href="#parry-practice">Parry practice</a><a href="#accessibility">Accessibility</a><a href="#guide-faq">FAQ</a><a href={base+"training/"}>Combat academy</a><a href={base+"media/"}>Media gallery</a><a href={base+"modes/"}>Play modes</a></nav>
     <section id="start" class="kira-guide-section"><p class="eyebrow">01 / Start</p><h2>Begin with two free chapters.</h2><p>Start in Awakening Grove and Crystal Caverns. The full story contains {game.campaign.totalChapters} chapters. Full Game is a one-time purchase, with additional chapters, skills and rewards still earned by playing.</p><div class="kira-links"><a class="button button--ghost" href={base + "campaign/"}>Explore the campaign</a><a href={base + "#full-game"}>See purchase details</a></div></section>
     <section id="controls" class="kira-guide-section"><p class="eyebrow">02 / Combat</p><h2>Learn the rhythm of a fight.</h2><div class="kira-guide-grid">{controls.map(([title, copy]) => <article><h3>{title}</h3><p>{copy}</p></article>)}</div><p>Control layouts and mechanics may vary by app version and chapter. Follow the in-game tutorial for your current setup.</p><div class="kira-links"><a class="button button--ghost" href={base + "combat/#clips"}>See all combat clips</a><a href={base + "#progression"}>Learn about mastery</a></div></section>
-    <section id="parry-practice" class="kira-guide-section"><p class="eyebrow">Combat practice</p><h2>How to practice parry timing</h2><p>Learn to distinguish the warning from the opening. In the browser parry lab, begin with untimed practice and advance the strike cue yourself. Once the sequence feels familiar, switch to a timed challenge and wait until the arena signals that the opening has started. Pressing early counts as a miss in this exercise.</p><p>In the native game, read the enemy's attack warning and choose the appropriate movement or counter. Do not assume that every attack can be handled with the same response. Browser reaction times and scores are separate from the native campaign.</p><div class="kira-links"><a class="button button--ghost" href={base + "#mini-demo"}>Practice parry timing in the browser</a><a href={base + "#combat"}>See the combat examples</a></div></section>
+    <section id="parry-practice" class="kira-guide-section"><p class="eyebrow">Combat practice</p><h2>How to practice parry timing</h2><p>Learn to distinguish the warning from the opening. In the browser parry lab, begin with untimed practice and advance the strike cue yourself. Once the sequence feels familiar, switch to a timed challenge and wait until the arena signals that the opening has started. Pressing early counts as a miss in this exercise.</p><p>In the native game, read the enemy's attack warning and choose the appropriate movement or counter. Do not assume that every attack can be handled with the same response. Browser reaction times and scores are separate from the native campaign.</p><div class="kira-links"><a class="button button--ghost" href={base + "#mini-demo"}>Practice parry timing in the browser</a><a href={base + "#combat"}>See the combat examples</a><a href={base+"training/"}>Try six untimed combat questions</a></div></section>
     <section id="accessibility" class="kira-guide-section"><p class="eyebrow">03 / Settings</p><h2>Adjust the way you play.</h2><p>The inspected native code includes these options in Settings. Check your installed version for the controls available to you.</p><div class="kira-guide-grid">{settings.map(([title, copy]) => <article><h3>{title}</h3><p>{copy}</p></article>)}</div><p>These controls are not a certification of full VoiceOver or other assistive-technology support. Please tell support about any accessibility barriers you encounter.</p><div class="kira-links"><a href={base + "support/"}>Send accessibility feedback</a></div></section>
-    <section id="guide-faq" class="kira-guide-section"><p class="eyebrow">04 / Common questions</p><h2>Frequently asked questions.</h2><div class="kira-faq-list">{faq.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>
+    <section id="guide-faq" class="kira-guide-section"><p class="eyebrow">04 / Common questions</p><h2>Frequently asked questions.</h2><div class="kira-faq-search" data-faq-search hidden><label for="faq-search">Search questions and answers</label><input id="faq-search" type="search" placeholder="e.g. purchases or iCloud" autocomplete="off" /><p data-faq-count role="status" aria-live="polite"></p></div><div class="kira-faq-list">{faq.map(item => <details data-faq-item><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div><p data-faq-empty hidden>No matching questions. Try a different keyword or <a href={base+"support/"}>contact support</a>.</p></section>
 <section class="kira-guide-section"><h2>Parry timing practice for KIRA: Golden Shadow</h2><p>Learn to read enemy warnings, choose a response and practice parry timing with a simple browser exercise.</p><p><a href="/parry-timing-guide/">Read the guide in English</a> · <a href="/de/parry-timing-guide/" lang="de" hreflang="de">Auf Deutsch lesen</a></p></section>
   </div>
+  <script>
+    const panel = document.querySelector<HTMLElement>("[data-faq-search]");
+    const input = document.querySelector<HTMLInputElement>("#faq-search");
+    const count = document.querySelector<HTMLElement>("[data-faq-count]");
+    const empty = document.querySelector<HTMLElement>("[data-faq-empty]");
+    const items = [...document.querySelectorAll<HTMLElement>("[data-faq-item]")];
+    if(panel && input && count && empty && items.length) {
+      function filter() {
+        const query = input!.value.trim().toLowerCase();
+        let visible = 0;
+        for(const item of items) {
+          item.hidden = !(item.textContent || "").toLowerCase().includes(query);
+          if(!item.hidden) visible++;
+        }
+        count!.textContent = visible+" of "+items.length+" questions shown.";
+        empty!.hidden = visible !== 0;
+      }
+      panel.hidden = false;
+      input.addEventListener("input",filter);
+      filter();
+    }
+  </script>
 </BaseLayout>

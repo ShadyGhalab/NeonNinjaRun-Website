@@ -1,0 +1,32 @@
+[
+  {
+    "id": "three-hearts",
+    "title": "Three hearts",
+    "image": "three-hearts.png",
+    "text": "Story chapters allow three hearts rather than assuming a single hit ends every normal chapter run."
+  },
+  {
+    "id": "hit-recovery",
+    "title": "Recovery window",
+    "image": "hit-recovery.png",
+    "text": "A brief recovery window follows a hit in chapter mode. Challenge modifiers may use different rules."
+  },
+  {
+    "id": "boss-checkpoint",
+    "title": "Boss checkpoint",
+    "image": "boss-checkpoint.png",
+    "text": "A boss checkpoint lets you retry the encounter rather than starting the entire chapter again."
+  },
+  {
+    "id": "compact-checkpoint",
+    "title": "Compact checkpoint presentation",
+    "image": "compact-checkpoint.png",
+    "text": "An alternative checkpoint presentation from the native development captures. Actual interface varies by version and device."
+  },
+  {
+    "id": "retry-boss",
+    "title": "Return to the boss",
+    "image": "retry-boss.png",
+    "text": "A native boss retry preview. Checkpoint victories can advance the story; full chapter clears record mastery results."
+  }
+]

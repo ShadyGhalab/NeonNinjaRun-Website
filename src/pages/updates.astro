@@ -2,16 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import game from '../data/game.json';
 const base = import.meta.env.BASE_URL;
+const formatDate = (date: string) => new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"));
 ---
 <BaseLayout title={`KIRA: Golden Shadow Updates — Version ${game.release.version}`} description="See recent KIRA: Golden Shadow updates, including combat improvements, iPad support and the Golden Shadow rebrand.">
   <section class="legal-hero kira-guide-hero">
     <p class="eyebrow">Release history</p><h1>Kira keeps evolving.</h1>
-    <p>Current App Store release: {game.release.version}, published <time datetime={game.release.date}>November 20, 2026</time>. Listing checked <time datetime={game.release.verifiedOn}>December 1, 2026</time>.</p>
+    <p>Current App Store release: {game.release.version}, published <time datetime={game.release.date}>{formatDate(game.release.date)}</time>. Listing checked <time datetime={game.release.verifiedOn}>{formatDate(game.release.verifiedOn)}</time>.</p>
     <div class="kira-links"><a class="button" href={game.appStoreUrl}>Get the latest version</a><a class="button button--ghost" href={base}>Explore the game</a></div>
   </section>
   <div class="kira-guide-body">
     <section class="kira-guide-section" aria-labelledby="release-title"><h2 id="release-title">Recent releases.</h2>
-      <ol class="kira-release-history">{game.releaseHistory.map((release, i) => <li><div class="kira-release-number"><strong>{release.version}</strong>{i===0 && <span>Latest verified</span>}{release.date && <time datetime={release.date}>{release.date}</time>}</div><div><h3>{release.title}</h3><p>{release.summary}</p></div></li>)}</ol>
+      <ol class="kira-release-history">{game.releaseHistory.map((release, i) => <li id={"version-"+release.version.replace(/\./g,"-")}><div class="kira-release-number"><strong>{release.version}</strong>{i===0 && <span>Latest verified</span>}{release.date && <time datetime={release.date}>{formatDate(release.date)}</time>}</div><div><h3>{release.title}</h3><p>{release.summary}</p></div></li>)}</ol>
       <p>For the latest availability, pricing and full release notes, check the <a href={game.appStoreUrl}>App Store listing</a>.</p>
     </section>
   </div>

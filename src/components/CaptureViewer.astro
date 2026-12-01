@@ -1,0 +1,5 @@
+---
+interface Props { firstImage: string; }
+const { firstImage } = Astro.props;
+---
+<dialog class="kira-shot-viewer" id="kira-shot-viewer" aria-labelledby="kira-shot-title"><div class="kira-shot-header"><h2 id="kira-shot-title">Gameplay capture</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="kira-shot-stage"><img data-shot-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async" /></div><p data-shot-caption></p><div class="kira-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original href={firstImage}>Open original image</a></div></dialog>

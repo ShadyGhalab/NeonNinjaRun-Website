@@ -1,0 +1,68 @@
+[
+  {
+    "clip": "dodge-the-shot",
+    "question": "A ranged enemy signals an incoming shot. What should you prioritize?",
+    "choices": [
+      "Move clear of the incoming shot",
+      "Ignore the warning",
+      "Always stand still"
+    ],
+    "answer": 0,
+    "explanation": "Read the warning and move out of danger. The appropriate response depends on the encounter."
+  },
+  {
+    "clip": "break-the-guard",
+    "question": "An opponent is guarding. What is the better approach?",
+    "choices": [
+      "Keep attacking without observing",
+      "Recognize the guard and look for an opening",
+      "Assume every attack will connect"
+    ],
+    "answer": 1,
+    "explanation": "Recognize a guarded opponent and look for the opportunity to respond."
+  },
+  {
+    "clip": "jump-the-slam",
+    "question": "A ground-attack warning appears. Which response should you consider?",
+    "choices": [
+      "Stop paying attention to the cue",
+      "Attack without checking your position",
+      "Time your movement to avoid the ground attack"
+    ],
+    "answer": 2,
+    "explanation": "Watch the ground-attack cue and time your movement. Follow the in-game controls and tutorial."
+  },
+  {
+    "clip": "parry-counter",
+    "question": "You want to practice a counter. What should guide your timing?",
+    "choices": [
+      "The enemy’s committed attack and opening",
+      "The number of times you tap",
+      "A fixed rhythm for every enemy"
+    ],
+    "answer": 0,
+    "explanation": "Wait for the opening and respond when the enemy commits. Not every attack uses the same response."
+  },
+  {
+    "clip": "timed-hazards",
+    "question": "The environment has timed hazards. What should you watch?",
+    "choices": [
+      "Only your score",
+      "Both environmental timing and enemy warnings",
+      "Only the background art"
+    ],
+    "answer": 1,
+    "explanation": "Environmental timing matters as well as enemy attack warnings."
+  },
+  {
+    "clip": "boss-rhythm",
+    "question": "A boss encounter is difficult. What is a useful practice strategy?",
+    "choices": [
+      "Repeat the same response without reading the boss",
+      "Assume every move has the same timing",
+      "Observe attack patterns and look for safe openings"
+    ],
+    "answer": 2,
+    "explanation": "Recognize the boss’s attack patterns and choose an appropriate moment to respond."
+  }
+]

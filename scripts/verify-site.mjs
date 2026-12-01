@@ -11,9 +11,14 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/"];
 const assets = [
   "images/kira-app-icon.png",
+  "images/repository-preview/crystal-caverns-early.png",
+  "images/repository-preview/neon-city-early.png",
+  "training.js",
+  "images/repository-preview/compact-checkpoint.png",
+  "images/repository-preview/retry-boss.png",
   "images/kira-preview-poster.jpg",
   "images/repository-preview/awakening-grove.png",
   "images/repository-preview/volcanic-depths.png",
@@ -51,7 +56,22 @@ const campaignPage = read("src/pages/campaign.astro");
 const combatPage = read("src/pages/combat.astro");
 check(campaignPage.includes("game.campaign.arcs.map") && campaignPage.includes("<details>"), "Campaign directory uses native metadata and hides spoilers");
 check(!/<video[^>]*\bautoplay\b/i.test(combatPage) && /<video[^>]*preload="none"/.test(combatPage), "Combat clips require deliberate playback");
-check(home.indexOf('id="kira-shot-viewer"') >= 0 && home.lastIndexOf('src={base + "mini-demo.js"}') > home.indexOf('id="kira-shot-viewer"'), "Gallery script is loaded after dialog markup");
+const viewer = read("src/components/CaptureViewer.astro");
+const media = read("src/pages/media.astro");
+const training = read("src/pages/training.astro");
+const captures = JSON.parse(read("src/data/captures.json"));
+const scenarios = JSON.parse(read("src/data/training.json"));
+check(viewer.includes('id="kira-shot-viewer"') && home.includes("<CaptureViewer") && home.lastIndexOf("mini-demo.js") > home.indexOf("<CaptureViewer") && media.includes("<CaptureViewer") && media.lastIndexOf("mini-demo.js") > media.indexOf("<CaptureViewer"),"Shared gallery dialog loads before script");
+check(captures.length === 8 && new Set(captures.map(c=>c.id)).size === captures.length && captures.every(c=>chapters.some(ch=>ch.id===c.id&&ch.name===c.name) && existsSync(resolve(root,"public/images",c.image))),"Eight native chapter previews match campaign metadata");
+check(captures.filter(c=>c.early).length===2,"Earlier artwork labeled separately");
+check(scenarios.length===clips.length && new Set(scenarios.map(s=>s.clip)).size===clips.length && scenarios.every(s=>clips.some(c=>c.file===s.clip)&&s.choices.length===3&&Number.isInteger(s.answer)&&s.answer>=0&&s.answer<s.choices.length&&s.explanation),"Six valid combat training scenarios");
+const recovery = JSON.parse(read("src/data/recovery.json"));
+const modes = JSON.parse(read("src/data/modes.json"));
+check(recovery.length===5 && new Set(recovery.map(c=>c.id)).size===5 && recovery.every(c=>existsSync(resolve(root,"public/images/repository-preview",c.image))),"Five unique recovery captures exist");
+check(modes.length===6 && new Set(modes.map(m=>m.id)).size===6 && modes.every(m=>m.goal&&m.tip&&m.link&&m.linkTitle),"Six play modes have valid practice paths");
+check(campaignPage.includes("kira-roadmap") && read("src/pages/guide.astro").includes("data-faq-search"),"Chapter roadmap and searchable FAQ");
+check(training.includes("data-academy-next"),"Academy next scenario navigation");
+check(training.includes("data-academy-form") && training.includes("<details") && !read("public/training.js").includes("localStorage"),"Progressive, browser-only combat training");
 check(read("public/mini-demo.js").includes(".chapter-capture, .combat-capture"), "Combat and campaign gallery links are included");
 check(!/<video[^>]*\bautoplay\b/i.test(home) && /<video[^>]*preload="none"/.test(home), "Videos do not autoplay and defer loading");
 check(assets.every(asset => existsSync(resolve(root,"public",asset))), "All referenced native gallery files exist");
@@ -76,6 +96,20 @@ if (process.argv.includes("--dist")) {
   }
   for (const asset of assets) check(existsSync(resolve(root,"dist",asset)), "Published asset " + asset);
   for (let id=1; id<=game.campaign.totalChapters; id++) check(read("dist/campaign/index.html").includes('id="chapter-'+id+'"'), "Campaign chapter anchor " + id);
+  for (let i=1;i<=scenarios.length;i++) check(read("dist/training/index.html").includes('id="scenario-'+i+'"'),"Training scenario "+i);
+  check(read("dist/media/index.html").includes('id="kira-shot-viewer"'),"Built media viewer");
+  for(const item of recovery) {
+    check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Media recovery anchor "+item.id);
+    check(read("dist/combat/index.html").includes('id="recovery-'+item.id+'"'),"Combat recovery anchor "+item.id);
+  }
+  for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
+  for(const mode of modes) check(read("dist/modes/index.html").includes('id="mode-'+mode.id+'"'),"Play mode anchor "+mode.id);
+  const linkTargets = [...modes.map(m=>m.link), "media/#worlds","training/#academy","guide/#guide-faq","combat/#recovery","#full-game"];
+  for(const target of linkTargets) {
+    const url = new URL(target,game.site+"/");
+    const file = url.pathname==="/" ? "dist/index.html" : "dist"+url.pathname+"index.html";
+    check(existsSync(resolve(root,file)) && (!url.hash || read(file).includes('id="'+url.hash.slice(1)+'"')),"Practice destination "+target);
+  }
   for (const clip of clips) check(read("dist/combat/index.html").includes('id="lesson-'+clip.file+'"'), "Combat lesson anchor "+clip.file);
   for (const anchor of ["combat","chapters","mini-demo","clips","modes","full-game","progression","faq"]) check(read("dist/index.html").includes('id="'+anchor+'"'), "Homepage anchor #"+anchor);
 }

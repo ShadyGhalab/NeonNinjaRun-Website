@@ -5,7 +5,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 const game = JSON.parse(readFileSync(fileURLToPath(new URL("../src/data/game.json",import.meta.url)),"utf8"));
 const expected = process.argv[2] || process.env.GITHUB_SHA;
 if (!/^[a-f0-9]{40}$/i.test(expected || "")) throw new Error("Pass the full deployed Git commit SHA (or GITHUB_SHA).");
-const routes = ["/","/campaign/","/combat/","/guide/","/updates/","/parry-timing-guide/","/de/parry-timing-guide/"];
+const routes = ["/","/campaign/","/combat/","/guide/","/updates/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/support/","/privacy/","/terms/"];
 const origin = new URL(game.site).origin;
 async function get(path,attempt) {
   const url = new URL(path,origin);
