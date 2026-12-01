@@ -32,3 +32,9 @@ Update `public/app-ads.txt` with the real AdMob publisher ID before launch.
 ## Gameplay pages
 
 The campaign and combat directories at `/campaign/` and `/combat/` are generated from `src/data/game.json` and `src/data/combat.json`. Native chapter mechanics and boss names are spoiler disclosures. New clips must have matching stills, documented provenance, and explicit playback. Check the public store before updating the displayed release date or compatibility.
+
+## Verify the public release
+
+Every build includes `dist/site-release.json` and a matching `site-revision` meta tag on every generated HTML page, including the static bilingual guides. GitHub publishing uses the full commit SHA; local builds are marked `local-…` and are not production proof. After a requested publish, run `npm run verify:public -- <full-deployed-commit-sha>`. The release workflow checks the canonical domain after deployment; a stale response or missing marker fails verification even if Pages accepted the upload.
+
+If the legacy `pages build and deployment` workflow still runs Jekyll, confirm **Settings → Pages → Build and deployment → Source = GitHub Actions**, not Deploy from a branch. Confirm the custom domain is `neonninjarun.com`, review DNS and any proxy/cache, and retry public verification after the configuration is correct. Do not start repeated hosted builds simply to diagnose DNS. Ordinary changes must not trigger repository-defined CI; the narrowly path-filtered one-time publish file is only for an explicit publish request.

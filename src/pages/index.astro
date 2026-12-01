@@ -90,17 +90,20 @@ const progression = [
 
   <section class="kira-release-band" aria-label="Recent release">
     <img src={base + "images/kira-app-icon.png"} alt="" width="64" height="64" decoding="async" />
-    <div><p class="eyebrow">Latest release · Version {game.release.version} · <time datetime={game.release.date}>Nov 20, 2026</time></p><p><strong>{game.release.title}</strong> {game.release.summary}</p></div>
+    <div><p class="eyebrow">Latest release · Version {game.release.version} · <time datetime={game.release.date}>{new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(game.release.date+"T00:00:00Z"))}</time></p><p><strong>{game.release.title}</strong> {game.release.summary}</p></div>
     <a class="button button--ghost" href={base + "updates/"}>What's new</a>
   </section>
 
-  <nav class="kira-jumpnav" aria-label="Explore the game">
-    <a href="#combat"><strong>Combat</strong><span>Read the fight</span></a>
-    <a href={base + "campaign/"}><strong>Campaign</strong><span>All 20 chapters</span></a>
-    <a href="#mini-demo"><strong>Reflex lab</strong><span>Try parry timing</span></a>
-    <a href="#full-game"><strong>Full Game</strong><span>Free vs. unlocked</span></a>
-    <a href={base + "guide/"}><strong>Player guide</strong><span>Controls and settings</span></a>
-  </nav>
+  <section class="section kira-start-path" aria-labelledby="start-path-title">
+    <div class="section-heading section-heading--split"><div><p class="eyebrow">Choose your path</p><h2 id="start-path-title">Find your next move.</h2></div><p>Explore the story, learn the combat or try the browser exercise before opening the native game.</p></div>
+    <div class="kira-start-grid">
+      <a href={base+"campaign/#chapter-1"} class="kira-start-card"><img src={base+"images/repository-preview/awakening-grove.png"} alt="" loading="lazy" decoding="async" /><div><span class="eyebrow">01 / Story</span><strong>Start the adventure</strong><span>Discover the first two free chapters and the complete campaign.</span><span class="kira-start-arrow" aria-hidden="true">→</span></div></a>
+      <a href={base+"combat/#lesson-parry-counter"} class="kira-start-card"><img src={base+"images/repository-preview/parry-counter.png"} alt="" loading="lazy" decoding="async" /><div><span class="eyebrow">02 / Combat</span><strong>Read the fight</strong><span>Watch a native development capture and learn when to counter.</span><span class="kira-start-arrow" aria-hidden="true">→</span></div></a>
+      <a href="#mini-demo" class="kira-start-card"><img src={base+"images/repository-preview/dodge-the-shot.png"} alt="" loading="lazy" decoding="async" /><div><span class="eyebrow">03 / Practice</span><strong>Try the reflex lab</strong><span>Explore untimed practice or a timed browser challenge.</span><span class="kira-start-arrow" aria-hidden="true">→</span></div></a>
+    </div>
+    <p class="kira-start-note">Illustrations are native development captures; the optional browser exercise is separate from the native game.</p>
+    <nav class="kira-start-links" aria-label="More game information"><a href="#full-game">Free vs. Full Game</a><a href={base+"guide/"}>Player guide</a><a href={base+"updates/"}>Release notes</a></nav>
+  </section>
 
   <section class="section intro-band">
     <div class="section-heading section-heading--split">
@@ -244,7 +247,7 @@ const progression = [
   </section>
 
   <section class="section kira-facts" id="game-facts" aria-labelledby="facts-title">
-    <div class="section-heading section-heading--split"><div><p class="eyebrow">Game information</p><h2 id="facts-title">Built for iPhone and iPad.</h2></div><p>US App Store listing checked December 1, 2026. Download size, requirements and availability can vary by version and storefront.</p></div>
+    <div class="section-heading section-heading--split"><div><p class="eyebrow">Game information</p><h2 id="facts-title">Built for iPhone and iPad.</h2></div><p>{game.requirements.storefront} listing checked <time datetime={game.release.verifiedOn}>{new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(game.release.verifiedOn+"T00:00:00Z"))}</time>. Download size, requirements and availability can vary by version and storefront.</p></div>
     <dl class="kira-fact-grid"><div><dt>iPhone</dt><dd>{game.requirements.iphone}</dd></div><div><dt>iPad</dt><dd>{game.requirements.ipad}</dd></div><div><dt>Game languages</dt><dd>{game.requirements.languages} supported</dd></div><div><dt>App Store age rating</dt><dd>{game.requirements.ageRating}</dd></div><div><dt>Category</dt><dd>{game.requirements.category}</dd></div><div><dt>Listed download size</dt><dd>{game.requirements.size}</dd></div></dl>
     <div class="kira-guide-panel"><div><h3>Play with settings that suit you.</h3><p>Explore the native visual, motion and control options, including high contrast, adjustable font size, reduced motion and larger buttons. These are native settings, not a claim of full screen-reader support.</p></div><a class="button button--ghost" href={base + "guide/#accessibility"}>Controls &amp; accessibility guide</a></div>
   </section>
