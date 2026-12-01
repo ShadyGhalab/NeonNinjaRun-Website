@@ -2,7 +2,7 @@ name: Publish KIRA — one-time requested release
 
 # Explicit one-time publish request. Only adding/changing this exact file on main can start it.
 # Ordinary source pushes and pull requests cannot trigger this workflow.
-# Explicit owner-requested SEO release: publish the merged bilingual guides.
+# Explicit requested rounds 31–40: publish once and verify the actual public revision.
 on:
   push:
     branches:
@@ -52,3 +52,7 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Checkout release verifier
+        uses: actions/checkout@v4
+      - name: Verify the canonical public site
+        run: node scripts/verify-public-release.mjs

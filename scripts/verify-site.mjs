@@ -60,15 +60,23 @@ check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots adve
 check(layout.includes("application/ld+json") && layout.includes("game.appStoreId"), "SEO structured data and Smart App Banner");
 const workflow = read(".github/workflows/deploy-neon-site.yml");
 check(/workflow_dispatch:/.test(workflow) && !/^\s{2}(push|pull_request):/m.test(workflow), "Publishing remains manual");
+check(home.includes("kira-start-grid") && home.includes("lesson-parry-counter"),"Homepage discovery links to specific gameplay");
+check(campaignPage.includes("data-campaign-filter") && campaignPage.includes("data-campaign-chapter"),"Campaign filter markup");
+check(combatPage.includes('id={"lesson-"+clip.file}'),"Stable combat lesson anchors");
 if (process.argv.includes("--dist")) {
+  const manifest = JSON.parse(read("dist/site-release.json"));
+  check(manifest.appVersion === game.release.version && manifest.site === game.site && !!manifest.revision,"Generated release manifest matches game metadata");
+  if (process.env.GITHUB_SHA) check(manifest.revision === process.env.GITHUB_SHA,"Manifest matches publishing commit");
   for (const route of routes) {
     const path = route === "/" ? "dist/index.html" : "dist" + route + "index.html";
     check(existsSync(resolve(root,path)), "Built route " + route);
     const html = read(path);
+    check(html.includes('<meta name="site-revision" content="'+manifest.revision+'">'), "Release revision for "+route);
     check(html.includes('rel="canonical"') && html.includes(game.site+route), "Canonical URL for " + route);
   }
   for (const asset of assets) check(existsSync(resolve(root,"dist",asset)), "Published asset " + asset);
   for (let id=1; id<=game.campaign.totalChapters; id++) check(read("dist/campaign/index.html").includes('id="chapter-'+id+'"'), "Campaign chapter anchor " + id);
+  for (const clip of clips) check(read("dist/combat/index.html").includes('id="lesson-'+clip.file+'"'), "Combat lesson anchor "+clip.file);
   for (const anchor of ["combat","chapters","mini-demo","clips","modes","full-game","progression","faq"]) check(read("dist/index.html").includes('id="'+anchor+'"'), "Homepage anchor #"+anchor);
 }
 console.log("Site checks complete.");
