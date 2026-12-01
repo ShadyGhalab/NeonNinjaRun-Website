@@ -5,7 +5,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 const game = JSON.parse(readFileSync(fileURLToPath(new URL("../src/data/game.json",import.meta.url)),"utf8"));
 const expected = process.argv[2] || process.env.GITHUB_SHA;
 if (!/^[a-f0-9]{40}$/i.test(expected || "")) throw new Error("Pass the full deployed Git commit SHA (or GITHUB_SHA).");
-const routes = ["/","/campaign/","/combat/","/guide/","/updates/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/support/","/privacy/","/terms/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/"];
+const routes = ["/","/campaign/","/combat/","/guide/","/updates/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/support/","/privacy/","/terms/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/","/pickups/"];
 const origin = new URL(game.site).origin;
 async function get(path,attempt) {
   const url = new URL(path,origin);
@@ -31,6 +31,7 @@ for(let attempt=1;attempt<=4;attempt++){
       if(path==="/enemies/") assert.ok(html.includes('id="enemy-forest-sprite"') && html.includes('id="enemy-nexus-guardian"') && html.includes('id="roster-20"'),"Enemy guide content incomplete");
       if(path==="/hazards/") assert.ok(html.includes('id="hazard-energy-barrier"') && html.includes('id="hazard-nexus-beam"') && html.includes('id="pool-20"') && html.includes('id="hazard-practice"'),"Hazard atlas content incomplete");
       if(path==="/bosses/") assert.ok(html.includes('id="boss-2"') && html.includes('id="boss-20"') && html.includes('id="signature-counter-duel"') && html.includes('id="mini-overcharged-core"'),"Boss guide content incomplete");
+      if(path==="/pickups/") assert.ok(html.includes('id="pickup-spirit-orb"') && html.includes('id="pickup-singularity"') && html.includes('id="pickup-score"') && html.includes('id="pickup-drill-mega-shield"'),"Pickup guide content incomplete");
       console.log("PASS public",path);
     }));
     const failed = checks.filter(check=>check.status==="rejected").map(check=>String(check.reason));

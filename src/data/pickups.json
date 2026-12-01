@@ -1,0 +1,309 @@
+{
+  "source": "CollectibleNode.swift and GameScene.swift",
+  "rarities": [
+    {
+      "id": "orb",
+      "label": "Basic orbs",
+      "weight": null
+    },
+    {
+      "id": "common",
+      "label": "Common",
+      "weight": 55
+    },
+    {
+      "id": "rare",
+      "label": "Rare",
+      "weight": 35
+    },
+    {
+      "id": "legendary",
+      "label": "Legendary",
+      "weight": 10
+    }
+  ],
+  "roles": [
+    {
+      "id": "energy",
+      "label": "Spirit energy"
+    },
+    {
+      "id": "defense",
+      "label": "Protection"
+    },
+    {
+      "id": "score",
+      "label": "Score & collection"
+    },
+    {
+      "id": "combat",
+      "label": "Combat effects"
+    }
+  ],
+  "pickups": [
+    {
+      "id": "spirit-orb",
+      "name": "Spirit Orb",
+      "rarity": "orb",
+      "role": "energy",
+      "points": 10,
+      "duration": 0,
+      "kind": "instant",
+      "sprite": "PickupSpirit",
+      "sha": "b2370bfe5aef5ca8a45c06cb3177592b20ce670c",
+      "image": "images/pickups/PickupSpirit.png",
+      "effect": "Restores 10 spirit energy up to the maximum; awards points.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupSpirit.imageset/sheet.png"
+    },
+    {
+      "id": "score-orb",
+      "name": "Score Orb",
+      "rarity": "orb",
+      "role": "score",
+      "points": 100,
+      "duration": 0,
+      "kind": "instant",
+      "sprite": "PickupScore",
+      "sha": "00d98b88d6efbf1cbd52332f0b1c46bdcdf133b8",
+      "image": "images/pickups/PickupScore.png",
+      "effect": "Awards points without the Spirit Orb's energy restoration.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupScore.imageset/sheet.png"
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "rarity": "common",
+      "role": "defense",
+      "points": 200,
+      "duration": 0,
+      "kind": "hit",
+      "sprite": "PickupShield",
+      "sha": "66543282f62151fd772bb71876ae1e694b5f1b89",
+      "image": "images/pickups/PickupShield.png",
+      "effect": "Absorbs one eligible impact; forced endings are not blocked.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupShield.imageset/sheet.png"
+    },
+    {
+      "id": "magnet",
+      "name": "Magnet",
+      "rarity": "common",
+      "role": "score",
+      "points": 150,
+      "duration": 18,
+      "kind": "timed",
+      "sprite": "PickupMagnet",
+      "sha": "77ad35f8d7ed61d63051c3f35034672cb8c4e2ae",
+      "image": "images/pickups/PickupMagnet.png",
+      "effect": "Draws nearby collectibles toward Kira.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupMagnet.imageset/sheet.png"
+    },
+    {
+      "id": "speed-boost",
+      "name": "Speed Boost",
+      "rarity": "common",
+      "role": "defense",
+      "points": 250,
+      "duration": 5,
+      "kind": "timed",
+      "sprite": "PickupSpeed",
+      "sha": "6d6cc5c7dbd52f0e797d24a29da95ca1c7073259",
+      "image": "images/pickups/PickupSpeed.png",
+      "effect": "Activates temporary protection and multiplies game speed by 1.3 when collected.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupSpeed.imageset/sheet.png"
+    },
+    {
+      "id": "double-points",
+      "name": "Double Points",
+      "rarity": "common",
+      "role": "score",
+      "points": 200,
+      "duration": 30,
+      "kind": "timed",
+      "sprite": "PickupDouble",
+      "sha": "9fb2a08038c98f260df234cd21f8cf5393214144",
+      "image": "images/pickups/PickupDouble.png",
+      "effect": "Doubles the pickup point multiplier while active.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupDouble.imageset/sheet.png"
+    },
+    {
+      "id": "orb-doubler",
+      "name": "Orb Doubler",
+      "rarity": "common",
+      "role": "score",
+      "points": 175,
+      "duration": 20,
+      "kind": "timed",
+      "sprite": "PickupOrbDoubler",
+      "sha": "2966da8436887f609530641e68b7113288ea0ef2",
+      "image": "images/pickups/PickupOrbDoubler.png",
+      "effect": "Doubles the value of Spirit Orb and Score Orb pickups, not other power-ups.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupOrbDoubler.imageset/sheet.png"
+    },
+    {
+      "id": "rapid-recovery",
+      "name": "Rapid Recovery",
+      "rarity": "common",
+      "role": "energy",
+      "points": 225,
+      "duration": 24,
+      "kind": "timed",
+      "sprite": "PickupRecovery",
+      "sha": "269deba344713d28ca54413336e62ab76af3fb7e",
+      "image": "images/pickups/PickupRecovery.png",
+      "effect": "Accelerates spirit energy recovery while active.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupRecovery.imageset/sheet.png"
+    },
+    {
+      "id": "spirit-surge",
+      "name": "Spirit Surge",
+      "rarity": "rare",
+      "role": "energy",
+      "points": 300,
+      "duration": 0,
+      "kind": "instant",
+      "sprite": "PickupSurge",
+      "sha": "4e953c82f88b664310c4e66c9a21a0c710103404",
+      "image": "images/pickups/PickupSurge.png",
+      "effect": "Immediately refills spirit energy to its maximum.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupSurge.imageset/sheet.png"
+    },
+    {
+      "id": "time-freeze",
+      "name": "Time Freeze",
+      "rarity": "rare",
+      "role": "combat",
+      "points": 350,
+      "duration": 3,
+      "kind": "timed",
+      "sprite": "PickupFreeze",
+      "sha": "d77acca459e9e77a9699402a58831723ee47e6f0",
+      "image": "images/pickups/PickupFreeze.png",
+      "effect": "Activates time dilation without spending spirit energy.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupFreeze.imageset/sheet.png"
+    },
+    {
+      "id": "ghost-mode",
+      "name": "Ghost Mode",
+      "rarity": "rare",
+      "role": "defense",
+      "points": 400,
+      "duration": 5,
+      "kind": "timed",
+      "sprite": "PickupGhost",
+      "sha": "356a033ed6c77bdd9321ba062b641c3fc64370ff",
+      "image": "images/pickups/PickupGhost.png",
+      "effect": "Grants temporary ghost protection; Kira becomes translucent.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupGhost.imageset/sheet.png"
+    },
+    {
+      "id": "combo-keeper",
+      "name": "Combo Keeper",
+      "rarity": "rare",
+      "role": "combat",
+      "points": 250,
+      "duration": 10,
+      "kind": "timed",
+      "sprite": "PickupCombo",
+      "sha": "05767269e12ac27e6da1d572d070d63c615b20a6",
+      "image": "images/pickups/PickupCombo.png",
+      "effect": "Protects the active combo against eligible interruptions.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupCombo.imageset/sheet.png"
+    },
+    {
+      "id": "multi-bounce",
+      "name": "Multi-Bounce",
+      "rarity": "rare",
+      "role": "combat",
+      "points": 300,
+      "duration": 8,
+      "kind": "timed",
+      "sprite": "PickupBounce",
+      "sha": "1a3cf45fab4dfec7642fe5f2188657cef7d9d614",
+      "image": "images/pickups/PickupBounce.png",
+      "effect": "Chains attacks from a defeated enemy to nearby enemies.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupBounce.imageset/sheet.png"
+    },
+    {
+      "id": "critical-strike",
+      "name": "Critical Strike",
+      "rarity": "rare",
+      "role": "combat",
+      "points": 275,
+      "duration": 10,
+      "kind": "timed",
+      "sprite": "PickupCritical",
+      "sha": "bb59673abbe9dd748af451542a226559ba3a575a",
+      "image": "images/pickups/PickupCritical.png",
+      "effect": "Temporarily grants enhanced strike precision, as described by the native pickup model.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupCritical.imageset/sheet.png"
+    },
+    {
+      "id": "score-blitz",
+      "name": "Score Blitz",
+      "rarity": "legendary",
+      "role": "score",
+      "points": 400,
+      "duration": 6,
+      "kind": "timed",
+      "sprite": "PickupBlitz",
+      "sha": "f1ca7b55c97817eef5c35f84fad79695307034c5",
+      "image": "images/pickups/PickupBlitz.png",
+      "effect": "Multiplies pickup points by five while active.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupBlitz.imageset/sheet.png"
+    },
+    {
+      "id": "mega-shield",
+      "name": "Mega Shield",
+      "rarity": "legendary",
+      "role": "defense",
+      "points": 450,
+      "duration": 0,
+      "kind": "hit",
+      "sprite": "PickupMegaShield",
+      "sha": "74578ac88cb6a8e14c320b7238529d1a116195d0",
+      "image": "images/pickups/PickupMegaShield.png",
+      "effect": "Absorbs up to three eligible hits.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupMegaShield.imageset/sheet.png"
+    },
+    {
+      "id": "singularity",
+      "name": "Singularity",
+      "rarity": "legendary",
+      "role": "combat",
+      "points": 500,
+      "duration": 6,
+      "kind": "timed",
+      "sprite": "PickupVoid",
+      "sha": "461176c0e49626204e9bb7c9f66534e1caecb77c",
+      "image": "images/pickups/PickupVoid.png",
+      "effect": "Creates a player black hole that draws in nearby corruption forces.",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/GeneratedPickups/PickupVoid.imageset/sheet.png"
+    }
+  ],
+  "drills": [
+    {
+      "id": "spirit-surge",
+      "question": "Which pickup refills your spirit energy immediately?"
+    },
+    {
+      "id": "mega-shield",
+      "question": "How many eligible hits can this sanctuary crystal absorb?"
+    },
+    {
+      "id": "orb-doubler",
+      "question": "Does this double every power-up's points, or only orb pickups?"
+    },
+    {
+      "id": "time-freeze",
+      "question": "Does this activation spend spirit energy?"
+    },
+    {
+      "id": "score-blitz",
+      "question": "What is the base pickup point multiplier?"
+    },
+    {
+      "id": "combo-keeper",
+      "question": "What combat resource does this protect?"
+    }
+  ]
+}
