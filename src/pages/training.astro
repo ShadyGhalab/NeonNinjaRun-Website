@@ -1,28 +1,64 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TrainingScenario from "../components/TrainingScenario.astro";
 import game from "../data/game.json";
 import clips from "../data/combat.json";
 import scenarios from "../data/training.json";
 const base = import.meta.env.BASE_URL;
-const lessons = scenarios.map((scenario,index) => ({...scenario,index,clipData:clips.find(item => item.file === scenario.clip)!}));
+const lessons = scenarios.map((scenario,index) => {
+  const clip = clips.find(item => item.file === scenario.clip);
+  if (!clip) throw new Error("Missing combat clip: " + scenario.clip);
+  return {
+    anchor: "scenario-" + (index + 1),
+    number: String(index + 1).padStart(2,"0"),
+    category: clip.category,
+    imageUrl: base + "images/repository-preview/" + clip.image,
+    imageLabel: clip.title + " native development capture",
+    question: scenario.question,
+    choices: scenario.choices,
+    answer: scenario.answer,
+    explanation: scenario.explanation,
+    radioName: "response-" + index,
+    clipUrl: base + "combat/#lesson-" + clip.file
+  };
+});
 ---
 <BaseLayout title="KIRA: Golden Shadow Combat Academy — Untimed Practice" description="Practice six combat decisions with original KIRA: Golden Shadow development captures, explanations and links to the native combat previews.">
-  <section class="legal-hero kira-guide-hero"><p class="eyebrow">Combat academy · Browser learning exercise</p><h1>Think before you strike.</h1><p>Learn to recognize six combat situations at your own pace. This is a simplified educational exercise, not the native combat engine or a replacement for the in-game tutorial.</p><div class="kira-links"><a class="button" href="#academy">Start the six lessons</a><a class="button button--ghost" href={base+"#mini-demo"}>Try timed reflex training</a></div></section>
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Combat academy · Browser learning exercise</p>
+    <h1>Think before you strike.</h1>
+    <p>Learn to recognize six combat situations at your own pace. This is a simplified educational exercise, not the native combat engine or a replacement for the in-game tutorial.</p>
+    <div class="kira-links">
+      <a class="button" href="#academy">Start the six lessons</a>
+      <a class="button button--ghost" href={base + "#mini-demo"}>Try timed reflex training</a>
+    </div>
+  </section>
   <div class="kira-guide-body">
-    <section id="academy" class="kira-guide-section"><p class="eyebrow">Six untimed scenarios</p><h2>Choose your response.</h2><p>No timer, account or stored score. Explanations and original combat clips are available even without JavaScript.</p>
-      <div class="kira-academy-summary" data-academy-summary hidden><div><strong>Practice progress</strong><progress class="kira-academy-progress" value="0" max={scenarios.length} aria-label="Correctly answered scenarios" data-academy-progress></progress><p role="status" aria-live="polite" aria-atomic="true" data-academy-score>0 of {scenarios.length} scenarios checked.</p></div><div class="kira-academy-actions"><button type="button" class="button button--ghost" data-academy-next>Find next scenario</button><button type="button" class="button button--ghost" data-academy-reset>Restart practice</button></div></div>
-      <div class="kira-academy-grid">{lessons.map(scenario => (
-        <article class="kira-academy-card" id={"scenario-" + (scenario.index + 1)} data-academy-card>
-          <img src={base+"images/repository-preview/"+scenario.clipData.image} alt={scenario.clipData.title+" native development capture"} loading="lazy" decoding="async" />
-          <div class="kira-academy-copy"><p class="eyebrow">Scenario {String(scenario.index + 1).padStart(2,"0")} · {scenario.clipData.category}</p><h3 tabindex="-1" data-academy-question>{scenario.question}</h3>
-            <form data-academy-form data-answer={scenario.answer} hidden><fieldset><legend class="kira-academy-legend">Choose one response</legend>{scenario.choices.map((choice,i)=><label class="kira-academy-option"><input type="radio" name={"response-" + scenario.index} value={i} required /><span>{choice}</span></label>)}</fieldset><button type="submit" class="button button--ghost">Check answer</button><p class="kira-academy-feedback" role="status" aria-live="polite" data-academy-feedback></p></form>
-            <details class="kira-academy-explanation"><summary>Read the explanation</summary><p><strong>{scenario.choices[scenario.answer]}</strong> — {scenario.explanation}</p></details>
-            <a class="kira-academy-link" href={base+"combat/#lesson-"+scenario.clipData.file}>Watch the matching development clip</a>
-          </div>
-        </article>
-      ))}</div>
+    <section id="academy" class="kira-guide-section">
+      <p class="eyebrow">Six untimed scenarios</p>
+      <h2>Choose your response.</h2>
+      <p>No timer, account or stored score. Explanations and original combat clips are available even without JavaScript.</p>
+      <div class="kira-academy-summary" data-academy-summary hidden>
+        <div>
+          <strong>Practice progress</strong>
+          <progress class="kira-academy-progress" value="0" max={lessons.length} aria-label="Correctly answered scenarios" data-academy-progress></progress>
+          <p role="status" aria-live="polite" aria-atomic="true" data-academy-score>0 of {lessons.length} scenarios checked.</p>
+        </div>
+        <div class="kira-academy-actions">
+          <button type="button" class="button button--ghost" data-academy-next>Find next scenario</button>
+          <button type="button" class="button button--ghost" data-academy-reset>Restart practice</button>
+        </div>
+      </div>
+      <div class="kira-academy-grid">
+        {lessons.map(lesson => (
+          <TrainingScenario {...lesson} />
+        ))}
+      </div>
     </section>
-    <div class="kira-guide-panel"><div><h3>Put your timing to the test.</h3><p>Try the separate browser parry lab or continue in the native game.</p></div><div class="kira-links"><a class="button button--ghost" href={base+"#mini-demo"}>Reflex lab</a><a class="button" href={game.appStoreUrl}>App Store</a></div></div>
+    <div class="kira-guide-panel">
+      <div><h3>Put your timing to the test.</h3><p>Try the separate browser parry lab or continue in the native game.</p></div>
+      <div class="kira-links"><a class="button button--ghost" href={base + "#mini-demo"}>Reflex lab</a><a class="button" href={game.appStoreUrl}>App Store</a></div>
+    </div>
   </div>
-  <script is:inline src={base+"training.js"}></script>
+  <script is:inline src={base + "training.js"}></script>
 </BaseLayout>

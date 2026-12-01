@@ -1,24 +1,96 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import game from '../data/game.json';
-import clips from '../data/combat.json';
-import CaptureViewer from '../components/CaptureViewer.astro';
-import '../styles/mini-demo.css';
-const base = import.meta.env.BASE_URL;
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaptureViewer from "../components/CaptureViewer.astro";
+import CombatClip from "../components/CombatClip.astro";
+import RecoveryCapture from "../components/RecoveryCapture.astro";
+import "../styles/mini-demo.css";
+import game from "../data/game.json";
+import clips from "../data/combat.json";
 import recovery from "../data/recovery.json";
+const base = import.meta.env.BASE_URL;
+const lessons = clips.map((clip,index) => ({
+  anchor: "lesson-" + clip.file,
+  jump: "#lesson-" + clip.file,
+  number: String(index + 1).padStart(2,"0"),
+  category: clip.category,
+  title: clip.title,
+  description: clip.text,
+  imageUrl: base + "images/repository-preview/" + clip.image,
+  videoUrl: base + "media/" + clip.file + ".mp4",
+  practiceUrl: base + "training/#scenario-" + (index + 1)
+}));
+const recoveryCards = recovery.map((item,index) => ({
+  anchor: "recovery-" + item.id,
+  number: String(index + 1).padStart(2,"0"),
+  title: item.title,
+  description: item.text,
+  imageUrl: base + "images/repository-preview/" + item.image,
+  galleryUrl: base + "media/#capture-" + item.id
+}));
 ---
 <BaseLayout title="KIRA: Golden Shadow Combat — Parry, Dodge, Boss Fights" description="Learn six combat situations from KIRA: Golden Shadow native development clips: ranged attacks, guard breaks, slams, parries, hazards and bosses.">
-  <section class="legal-hero kira-guide-hero"><p class="eyebrow">Combat field guide</p><h1>Read the fight. Strike clean.</h1><p>Movement, timing and enemy warnings matter more than pressing attack repeatedly. Explore six short native development captures and learn the principles behind each encounter.</p><div class="kira-links"><a class="button" href={game.appStoreUrl}>Play on iPhone or iPad</a><a class="button button--ghost" href={base+"#mini-demo"}>Practice parry timing</a></div></section>
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Combat field guide</p>
+    <h1>Read the fight. Strike clean.</h1>
+    <p>Movement, timing and enemy warnings matter more than pressing attack repeatedly. Explore six short native development captures and learn the principles behind each encounter.</p>
+    <div class="kira-links">
+      <a class="button" href={game.appStoreUrl}>Play on iPhone or iPad</a>
+      <a class="button button--ghost" href={base + "#mini-demo"}>Practice parry timing</a>
+    </div>
+  </section>
   <div class="kira-guide-body">
-    <nav class="kira-guide-nav" aria-label="Combat guide sections"><a href="#clips">Combat clips</a><a href="#recovery">Hearts and checkpoints</a><a href={base+"guide/#controls"}>Touch controls</a><a href={base+"campaign/"}>Campaign</a><a href={base+"training/"}>Combat academy</a><a href={base+"media/"}>Media gallery</a></nav>
-    <section class="kira-guide-section" id="clips"><p class="eyebrow">Six combat situations</p><h2>Choose the right response.</h2><p>Development footage from the native repository, not a verified current App Store trailer. Clips start only on request, muted by default, with text descriptions available without playback.</p><nav class="kira-lesson-index" aria-label="Jump to a combat lesson">{clips.map(clip => <a href={"#lesson-"+clip.file}><span>{clip.category}</span><strong>{clip.title}</strong></a>)}</nav><div class="kira-field-grid">{clips.map((clip,i) => <figure id={"lesson-"+clip.file} class="kira-field-card"><video controls muted playsinline preload="none" aria-label={clip.title+" development clip"} poster={base+"images/repository-preview/"+clip.image}><source src={base+"media/"+clip.file+".mp4"} type="video/mp4" />Playback unavailable. Read the description below.</video><figcaption><p class="eyebrow">{String(i+1).padStart(2,"0")} / {clip.category}</p><h3>{clip.title}</h3><p>{clip.text}</p><a class="combat-capture" href={base+"images/repository-preview/"+clip.image}>Open still capture</a><a href={base+"training/#scenario-"+(i+1)}>Try the matching question</a></figcaption></figure>)}</div></section>
-    <section class="kira-guide-section" id="recovery"><p class="eyebrow">Story combat</p><h2>Recover, learn, retry.</h2><p>Follow the six development captures from health and hit recovery to a boss retry. The sequence illustrates recovery concepts, not a guarantee of an identical interface or flow in every version.</p><div class="kira-field-grid kira-recovery-grid">{recovery.map((item,index) => <figure id={"recovery-"+item.id} class="kira-field-card"><a class="combat-capture" href={base+"images/repository-preview/"+item.image}><img src={base+"images/repository-preview/"+item.image} alt={item.title+" native development capture"} loading="lazy" decoding="async" /></a><figcaption><p class="eyebrow">Recovery {String(index+1).padStart(2,"0")}</p><h3>{item.title}</h3><p>{item.text}</p><a href={base+"media/#capture-"+item.id}>Open in media gallery</a></figcaption></figure>)}</div><p>These are development captures. Actual controls, checkpoint behavior and presentation may vary by version and mode.</p></section>
-    <div class="kira-guide-panel"><div><h3>Practice at your own pace.</h3><p>The optional browser reflex lab supports untimed practice and timed challenges. It does not award native game progress.</p></div><a class="button button--ghost" href={base+"#mini-demo"}>Open the reflex lab</a></div>
+    <nav class="kira-guide-nav" aria-label="Combat guide sections">
+      <a href="#clips">Combat clips</a>
+      <a href="#recovery">Hearts and checkpoints</a>
+      <a href={base + "guide/#controls"}>Touch controls</a>
+      <a href={base + "campaign/"}>Campaign</a>
+      <a href={base + "training/"}>Combat academy</a>
+      <a href={base + "media/"}>Media gallery</a>
+    </nav>
+    <section class="kira-guide-section" id="clips">
+      <p class="eyebrow">Six combat situations</p>
+      <h2>Choose the right response.</h2>
+      <p>Development footage from the native repository, not a verified current App Store trailer. Clips start only on request, muted by default, with text descriptions available without playback.</p>
+      <nav class="kira-lesson-index" aria-label="Jump to a combat lesson">
+        {lessons.map(lesson => (
+          <a href={lesson.jump}>
+            <span>{lesson.category}</span>
+            <strong>{lesson.title}</strong>
+          </a>
+        ))}
+      </nav>
+      <div class="kira-field-grid">
+        {lessons.map(lesson => (
+          <CombatClip {...lesson} />
+        ))}
+      </div>
+    </section>
+    <section class="kira-guide-section" id="recovery">
+      <p class="eyebrow">Story combat</p>
+      <h2>Recover, learn, retry.</h2>
+      <p>Follow the six development captures from health and hit recovery to a boss retry. The sequence illustrates recovery concepts, not a guarantee of an identical interface or flow in every version.</p>
+      <div class="kira-field-grid kira-recovery-grid">
+        {recoveryCards.map(card => (
+          <RecoveryCapture {...card} />
+        ))}
+      </div>
+      <p>These are development captures. Actual controls, checkpoint behavior and presentation may vary by version and mode.</p>
+    </section>
+    <div class="kira-guide-panel">
+      <div><h3>Practice at your own pace.</h3><p>The optional browser reflex lab supports untimed practice and timed challenges. It does not award native game progress.</p></div>
+      <a class="button button--ghost" href={base + "#mini-demo"}>Open the reflex lab</a>
+    </div>
   </div>
-  <CaptureViewer firstImage={base + "images/repository-preview/" + clips[0].image} />
+  <CaptureViewer firstImage={lessons[0].imageUrl} />
   <script is:inline src={base + "mini-demo.js"}></script>
   <script>
-    const clips = Array.from(document.querySelectorAll<HTMLVideoElement>(".kira-field-card video"));
-    for (const clip of clips) clip.addEventListener("play", () => { for (const other of clips) if (other !== clip && !other.paused) other.pause(); });
+    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>(".kira-field-card video"));
+    for (const video of videos) {
+      video.addEventListener("play", () => {
+        for (const other of videos) {
+          if (other !== video && !other.paused) other.pause();
+        }
+      });
+    }
   </script>
 </BaseLayout>

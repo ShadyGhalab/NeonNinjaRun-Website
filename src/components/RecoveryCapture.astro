@@ -1,0 +1,23 @@
+---
+interface Props {
+  anchor: string;
+  number: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  galleryUrl: string;
+}
+const { anchor, number, title, description, imageUrl, galleryUrl } = Astro.props;
+const label = title + " native development capture";
+---
+<figure id={anchor} class="kira-field-card">
+  <a class="combat-capture" href={imageUrl}>
+    <img src={imageUrl} alt={label} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>
+    <p class="eyebrow">Recovery {number}</p>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <a href={galleryUrl}>Open in media gallery</a>
+  </figcaption>
+</figure>

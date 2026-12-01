@@ -58,7 +58,8 @@ check(clips.every(c=>existsSync(resolve(root,"public/media",c.file+".mp4"))&&exi
 const campaignPage = read("src/pages/campaign.astro");
 const combatPage = read("src/pages/combat.astro");
 check(campaignPage.includes("game.campaign.arcs.map") && campaignPage.includes("<details>"), "Campaign directory uses native metadata and hides spoilers");
-check(!/<video[^>]*\bautoplay\b/i.test(combatPage) && /<video[^>]*preload="none"/.test(combatPage), "Combat clips require deliberate playback");
+const combatClip = read("src/components/CombatClip.astro");
+check(!/<video[^>]*\bautoplay\b/i.test(combatClip) && /<video[^>]*preload="none"/.test(combatClip), "Combat clips require deliberate playback");
 const viewer = read("src/components/CaptureViewer.astro");
 const media = read("src/pages/media.astro");
 const training = read("src/pages/training.astro");
@@ -79,7 +80,8 @@ check(archive.length===1 && archive.every(item=>chapters.some(c=>c.id===item.cha
 check(campaignPage.includes("chapter.roadmapClass") && !campaignPage.includes("class:list") && campaignPage.includes("campaign-captures"),"Simplified roadmap and capture filter");
 check(media.includes("data-gallery-filter") && media.includes("gallery-filter.js"),"Gallery search and collection filter");
 check(campaignPage.includes("<CaptureViewer") && combatPage.includes("<CaptureViewer"),"Shared viewer across campaign and combat");
-check(training.includes("data-academy-form") && training.includes("<details") && !read("public/training.js").includes("localStorage"),"Progressive, browser-only combat training");
+const trainingScenario = read("src/components/TrainingScenario.astro");
+check(trainingScenario.includes("data-academy-form") && trainingScenario.includes("<details") && !read("public/training.js").includes("localStorage"),"Progressive, browser-only combat training");
 check(read("public/mini-demo.js").includes(".chapter-capture, .combat-capture"), "Combat and campaign gallery links are included");
 check(!/<video[^>]*\bautoplay\b/i.test(home) && /<video[^>]*preload="none"/.test(home), "Videos do not autoplay and defer loading");
 check(assets.every(asset => existsSync(resolve(root,"public",asset))), "All referenced native gallery files exist");
@@ -90,7 +92,7 @@ const workflow = read(".github/workflows/deploy-neon-site.yml");
 check(/workflow_dispatch:/.test(workflow) && !/^\s{2}(push|pull_request):/m.test(workflow), "Publishing remains manual");
 check(home.includes("kira-start-grid") && home.includes("lesson-parry-counter"),"Homepage discovery links to specific gameplay");
 check(campaignPage.includes("data-campaign-filter") && campaignPage.includes("data-campaign-chapter"),"Campaign filter markup");
-check(combatPage.includes('id={"lesson-"+clip.file}'),"Stable combat lesson anchors");
+check(combatPage.includes('anchor: "lesson-" + clip.file') && combatClip.includes("id={anchor}"),"Stable combat lesson anchors");
 if (process.argv.includes("--dist")) {
   const manifest = JSON.parse(read("dist/site-release.json"));
   check(manifest.appVersion === game.release.version && manifest.site === game.site && !!manifest.revision,"Generated release manifest matches game metadata");

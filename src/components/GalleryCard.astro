@@ -1,0 +1,25 @@
+---
+interface Props {
+  anchor: string;
+  title: string;
+  imageUrl: string;
+  label: string;
+  eyebrow: string;
+  description: string;
+  link: string;
+  linkTitle: string;
+  captureClass: string;
+}
+const { anchor, title, imageUrl, label, eyebrow, description, link, linkTitle, captureClass } = Astro.props;
+---
+<figure id={anchor} class="kira-media-card" data-gallery-card>
+  <a class={captureClass} href={imageUrl}>
+    <img src={imageUrl} alt={label} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>
+    <p class="eyebrow">{eyebrow}</p>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <a href={link}>{linkTitle}</a>
+  </figcaption>
+</figure>
