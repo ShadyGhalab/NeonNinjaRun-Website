@@ -11,7 +11,7 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/kira-preview-poster.jpg",
