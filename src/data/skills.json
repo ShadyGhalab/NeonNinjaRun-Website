@@ -1,0 +1,103 @@
+[
+  {
+    "id": "combat",
+    "name": "Combat",
+    "description": "Offensive abilities and damage.",
+    "skills": [
+      [
+        "Critical Strike",
+        "Chance to deal critical damage."
+      ],
+      [
+        "Combo Damage",
+        "Bonus damage during combos."
+      ],
+      [
+        "Dive Kick Power",
+        "Increases dive kick damage."
+      ],
+      [
+        "Rising Slash Power",
+        "Increases rising slash damage."
+      ],
+      [
+        "Parry Counter",
+        "Deals damage on a successful parry."
+      ],
+      [
+        "Uppercut Power",
+        "Improves uppercut damage and launch height."
+      ],
+      [
+        "Juggle Mastery",
+        "Supports more airborne juggle hits."
+      ],
+      [
+        "Weapon Mastery",
+        "Improves damage with weapon types."
+      ],
+      [
+        "Ultimate Charge",
+        "Reduces the spirit cost of ultimate abilities."
+      ],
+      [
+        "Finisher Damage",
+        "Improves combo finisher damage."
+      ]
+    ]
+  },
+  {
+    "id": "mobility",
+    "name": "Mobility",
+    "description": "Movement and agility.",
+    "skills": [
+      [
+        "Dash Distance",
+        "Extends teleport dash distance."
+      ],
+      [
+        "Dash Cooldown",
+        "Reduces dash cooldown."
+      ],
+      [
+        "Air Control",
+        "Improves control in the air."
+      ],
+      [
+        "Compress Speed",
+        "Improves movement while compressed."
+      ],
+      [
+        "Double Jump Power",
+        "Increases double-jump height."
+      ]
+    ]
+  },
+  {
+    "id": "utility",
+    "name": "Utility",
+    "description": "Passive bonuses and survival.",
+    "skills": [
+      [
+        "Starting Spirit",
+        "Starts with bonus spirit energy."
+      ],
+      [
+        "Spirit Regen",
+        "Improves spirit regeneration."
+      ],
+      [
+        "Power-Up Duration",
+        "Extends power-up duration."
+      ],
+      [
+        "Orb Magnet",
+        "Attracts orbs from farther away."
+      ],
+      [
+        "Starting Shield",
+        "Starts runs with a shield."
+      ]
+    ]
+  }
+]

@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import game from "../data/game.json";
+import branches from "../data/skills.json";
+const base = import.meta.env.BASE_URL;
+const skillCount = branches.reduce((count,branch) => count + branch.skills.length,0);
+const groups = branches.map(branch => ({...branch,anchor:"skills-" + branch.id,jump:"#skills-" + branch.id}));
+const metrics = [
+  ["Completed goals","Eligible completed objectives accumulate across full chapter clears."],
+  ["Flawless","A flawless full chapter clear contributes to mastery."],
+  ["Best score","The best eligible full-clear score is retained."],
+  ["Best combo","The highest recorded full-clear combo is retained."],
+  ["Perfect parries","The best recorded number of perfect parries is retained."]
+];
+---
+<BaseLayout title="KIRA: Golden Shadow — Skill Tree, Chapter Mastery and Progression" description="Explore the three native skill branches, twenty skill descriptions and full chapter mastery records in KIRA: Golden Shadow.">
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Progression field guide · Native source reference</p>
+    <h1>Build your mastery.</h1>
+    <p>Learn how the inspected native skill tree and chapter mastery model work. Exact skill levels, unlocks, costs and objectives depend on the version installed in your game.</p>
+    <div class="kira-links"><a class="button" href="#skill-tree">Explore the skill tree</a><a class="button button--ghost" href={base+"campaign/"}>Browse chapters</a></div>
+  </section>
+  <div class="kira-guide-body">
+    <nav class="kira-guide-nav" aria-label="Progression sections"><a href="#skill-tree">Skill tree</a><a href="#mastery">Chapter mastery</a><a href="#practice-plan">Practice checklist</a><a href={base+"cosmetics/"}>Cosmetics</a></nav>
+    <section id="skill-tree" class="kira-guide-section">
+      <p class="eyebrow">01 / Skill branches</p><h2>Three ways to grow.</h2>
+      <p>The inspected SkillTreeManager defines {skillCount} skill types across Combat, Mobility and Utility. These descriptions explain their purpose, not guaranteed bonuses or a purchase recommendation.</p>
+      <nav class="kira-branch-index" aria-label="Skill branches">
+        {groups.map(group => (
+          <a href={group.jump}><strong>{group.name}</strong><span>{group.skills.length} skills · {group.description}</span></a>
+        ))}
+      </nav>
+      {groups.map(group => (
+        <section id={group.anchor} class="kira-skill-branch">
+          <h3>{group.name}</h3>
+          <p>{group.description}</p>
+          <div class="kira-skill-grid">
+            {group.skills.map(([name,description]) => (
+              <article class="kira-skill-card"><h4>{name}</h4><p>{description}</p></article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+    <section id="mastery" class="kira-guide-section">
+      <p class="eyebrow">02 / Chapter mastery</p><h2>Make your full clears count.</h2>
+      <p>In the inspected native mastery model, completed goals accumulate and eligible best results are retained. Mastery requires a flawless clear and the qualifying chapter goals. The model treats certain relic goals as bonus goals, with a special rule for chapter 6; consult the installed game for the actual requirements.</p>
+      <dl class="kira-mastery-metrics">
+        {metrics.map(([name,description]) => (
+          <div><dt>{name}</dt><dd>{description}</dd></div>
+        ))}
+      </dl>
+      <div class="kira-checkpoint-note">
+        <img src={base+"images/repository-preview/retry-boss.png"} alt="Native boss retry development capture" loading="lazy" decoding="async" />
+        <div><h3>Checkpoint wins are different.</h3><p>Checkpoint victories can advance the story, but the inspected ChapterMastery model does not record checkpoint victories as full chapter mastery results.</p><a href={base+"combat/#recovery"}>See the recovery guide</a></div>
+      </div>
+    </section>
+    <section id="practice-plan" class="kira-guide-section">
+      <p class="eyebrow">03 / Prepare for your next run</p><h2>A small practice checklist.</h2>
+      <p>This optional checklist is for this open webpage only. It is not a native objective list, does not calculate mastery and does not upload or save progress.</p>
+      <fieldset class="kira-practice-checklist">
+        <legend>Before and after a practice run</legend>
+        <label><input type="checkbox" /><span>Choose a chapter or play mode.</span></label>
+        <label><input type="checkbox" /><span>Review one movement or combat skill.</span></label>
+        <label><input type="checkbox" /><span>Review enemy warnings and checkpoint rules.</span></label>
+        <label><input type="checkbox" /><span>After the run, review the actual objectives and records in the game.</span></label>
+      </fieldset>
+      <div class="kira-links"><a class="button button--ghost" href={base+"training/"}>Practice combat decisions</a><a href={base+"modes/"}>Choose a mode</a><a href={base+"cosmetics/"}>Explore the character collection</a></div>
+    </section>
+  </div>
+</BaseLayout>

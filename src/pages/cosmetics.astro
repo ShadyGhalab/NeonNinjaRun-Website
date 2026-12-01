@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SkinCard from "../components/SkinCard.astro";
+import game from "../data/game.json";
+import skins from "../data/skins.json";
+const base = import.meta.env.BASE_URL;
+const cards = skins.map(skin => ({
+  anchor: "skin-" + skin.id,
+  name: skin.name,
+  rarity: skin.rarity,
+  description: skin.description,
+  imageUrl: base + skin.image,
+  rarityClass: "kira-rarity kira-rarity-" + skin.rarity.toLowerCase()
+}));
+const rarityNames = ["Rare","Epic","Legendary","Mythic"];
+const categories = [
+  ["Skins","Change the appearance of your ninja."],
+  ["Trails","Add a visual effect to movement."],
+  ["Kill effects","Change how defeated enemies are presented."],
+  ["Emotes","Customize expressions and reactions."],
+  ["Titles","Personalize your displayed title."],
+  ["Sound packs","Customize supported audio effects."]
+];
+---
+<BaseLayout title="KIRA: Golden Shadow — Ninja Skins and Cosmetic Collection" description="Explore ten original ninja idle sprites from KIRA: Golden Shadow, learn cosmetic rarity and discover how collection and customization work in the native game.">
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Character collection · Native artwork</p>
+    <h1>Find your ninja style.</h1>
+    <p>Ten original character sprites from the inspected iOS source. Explore different designs, then discover the collection and equipment options in your installed game.</p>
+    <div class="kira-links"><a class="button" href="#skin-gallery">Browse the collection</a><a class="button button--ghost" href={game.appStoreUrl}>Get KIRA on the App Store</a></div>
+  </section>
+  <div class="kira-guide-body kira-skin-body">
+    <nav class="kira-guide-nav" aria-label="Collection sections">
+      <a href="#skin-gallery">Ninja skins</a><a href="#collection">Collection and equipment</a><a href="#categories">Cosmetic categories</a><a href={base+"progression/"}>Skills and mastery</a>
+    </nav>
+    <section class="kira-guide-section" id="skin-gallery">
+      <p class="eyebrow">01 / Character artwork</p>
+      <h2>Ten native ninja designs.</h2>
+      <p>Artwork is copied directly from the native idle sprite assets. Rarity and names are from the inspected native catalog; availability, prices and ownership may differ in the installed release. Select any portrait to open the original image.</p>
+      <div class="kira-gallery-filter" data-skin-filter hidden>
+        <div><label for="skin-query">Find a ninja</label><input id="skin-query" type="search" placeholder="e.g. Cosmic or Crystal" autocomplete="off" /></div>
+        <div><label for="skin-rarity">Rarity</label><select id="skin-rarity"><option value="all">All rarities</option>
+          {rarityNames.map(rarity => (
+            <option value={rarity}>{rarity}</option>
+          ))}
+        </select></div>
+        <button type="button" class="button button--ghost" data-skin-reset>Clear filters</button>
+        <p data-skin-count role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <p data-skin-empty hidden>No matching skins. Try another name or rarity.</p>
+      <div class="kira-skin-grid">
+        {cards.map(card => (
+          <SkinCard {...card} />
+        ))}
+      </div>
+    </section>
+    <section class="kira-guide-section" id="collection">
+      <p class="eyebrow">02 / Native collection</p><h2>Collect, then equip.</h2>
+      <div class="kira-guide-grid">
+        <article class="kira-mode-detail"><h3>Collection</h3><p>The native collection tracks owned and equipped items. Select a cosmetic in the game to inspect its available actions.</p></article>
+        <article class="kira-mode-detail"><h3>Shop and rewards</h3><p>The inspected native catalog supports items offered through Orbs, Gems or unlocks. Full Game access can affect ownership. Check the in-game collection and Store for current requirements.</p></article>
+        <article class="kira-mode-detail"><h3>Equipment</h3><p>The native game checks ownership before equipping an item. This website is a visual showcase only; it cannot equip skins, purchase items or access your native progress.</p></article>
+        <article class="kira-mode-detail"><h3>Rarity</h3><p>Rarity is a catalog label. It does not by itself establish the strength of a character, the exact unlock conditions or the current price.</p></article>
+      </div>
+    </section>
+    <section class="kira-guide-section" id="categories">
+      <p class="eyebrow">03 / Customization</p><h2>Make the adventure your own.</h2>
+      <div class="kira-guide-grid">
+        {categories.map(([name,description]) => (
+          <article class="kira-mode-detail"><h3>{name}</h3><p>{description}</p></article>
+        ))}
+      </div>
+      <div class="kira-guide-panel"><div><h3>Build your skills alongside your style.</h3><p>Explore the three skill branches and learn how full chapter clears contribute to mastery.</p></div><a class="button button--ghost" href={base+"progression/"}>Explore progression</a></div>
+    </section>
+  </div>
+  <script is:inline src={base + "skin-filter.js"}></script>
+</BaseLayout>
