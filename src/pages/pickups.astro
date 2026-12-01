@@ -44,7 +44,7 @@ const drills = catalog.drills.map(d=>({...d,pickup:catalog.pickups.find(p=>p.id=
     <section class="kira-guide-section" id="pickup-duration">
       <p class="eyebrow">03 / Timing</p><h2>How long do powers last?</h2><p>Compare the base timed durations below. Shield and Mega Shield use eligible hit limits rather than a timer; orbs and Spirit Surge are immediate. Native skills and upgrades multiply timed durations, and Time Freeze can also be modified by weekly events.</p>
       <div class="pickup-duration-list">{points.map(p=><div class="pickup-duration-row"><a href={"#pickup-"+p.id}>{p.name}</a><div class="pickup-bar" aria-hidden="true"><span style={"width:"+(p.duration/30*100)+"%"}></span></div><strong>{p.duration} s</strong></div>)}</div>
-      <div class="kira-links"><a href={base+"progression/#skill-tree"}>Explore the skill tree</a><a href={base+"combat/#recovery"}>Learn damage recovery</a></div>
+      <div class="kira-links"><a href={base+"progression/#skill-tree"}>Explore the skill tree</a><a href={base+"run-planner/"}>Run and upgrade planner</a><a href={base+"combat/#recovery"}>Learn damage recovery</a></div>
     </section>
     <section class="kira-guide-section" id="pickup-score">
       <p class="eyebrow">04 / Score decisions</p><h2>Know what stacks.</h2><p>During pickup scoring, active Double Points multiplies points by 2 and Score Blitz by 5; together they multiply by 10. Orb Doubler adds another factor of 2 for Spirit and Score Orbs only. The native spirit-choice orb multiplier and other scoring rules are separate.</p>

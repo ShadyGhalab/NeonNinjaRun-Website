@@ -12,7 +12,7 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/","/pickups/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/","/pickups/","/run-planner/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/repository-preview/crystal-caverns-early.png",
@@ -24,6 +24,8 @@ const assets = [
   "hazard-filter.js",
   "boss-filter.js",
   "pickup-filter.js",
+  "run-planner.js",
+  "run-planner-math.mjs",
   "combat-playback.js",
   "images/repository-preview/compact-retry.png",
   "images/repository-preview/nexus-prime-early.png",
@@ -158,6 +160,10 @@ check(pickupCatalog.drills.length===6 && pickupCatalog.drills.every(d=>pickupLis
 for(const p of pickupList){const bytes=readFileSync(resolve(root,"public",p.image));const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");check(sha===p.sha,"Native pickup sprite Git hash "+p.id);assets.push(p.image);}
 check(read("src/pages/pickups.astro").includes("pickup-filter.js"),"Pickup directory progressive filtering");
 check([home,layout,combatPage,training,read("src/pages/guide.astro"),read("src/pages/progression.astro")].every(c=>c.includes("pickups/")),"Pickup discovery across six surfaces");
+const planner=JSON.parse(read("src/data/run-planner.json"));
+check(planner.modifiers.length===12&&planner.upgrades.length===8,"Native run modifier and upgrade counts");
+check([home,layout,read("src/pages/modes.astro"),read("src/pages/progression.astro"),read("src/pages/pickups.astro")].every(c=>c.includes("run-planner/")),"Planner discovery across five surfaces");
+check(read("src/pages/run-planner.astro").includes("run-planner.js"),"Run planner progressive enhancement");
 check(routes.every(route => read("public/sitemap.xml").includes(game.site+route)), "Sitemap includes all public pages");
 check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots advertises sitemap");
 check(layout.includes("application/ld+json") && layout.includes("game.appStoreId"), "SEO structured data and Smart App Banner");
@@ -188,6 +194,10 @@ if (process.argv.includes("--dist")) {
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
   for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
   for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
+  const plannerHtml=read("dist/run-planner/index.html");
+  for(const m of planner.modifiers) check(plannerHtml.includes('id="modifier-'+m.id+'"'),"Modifier anchor "+m.id);
+  for(const u of planner.upgrades) check(plannerHtml.includes('id="upgrade-'+u.id+'"'),"Upgrade anchor "+u.id);
+  for(const id of ["modifier-planner","modifier-unlocks","upgrade-planner","run-checklist"]) check(plannerHtml.includes('id="'+id+'"'),"Planner section "+id);
   const pickupHtml=read("dist/pickups/index.html");
   for(const p of pickupList) check(pickupHtml.includes('id="pickup-'+p.id+'"'),"Pickup anchor "+p.id);
   for(const d of pickupCatalog.drills) check(pickupHtml.includes('id="pickup-drill-'+d.id+'"'),"Pickup drill anchor "+d.id);

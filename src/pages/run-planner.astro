@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import catalog from "../data/run-planner.json";
+import "../styles/enemies.css";
+import "../styles/run-planner.css";
+const base = import.meta.env.BASE_URL;
+const groups = [{id:"difficulty",name:"Difficulty modifiers"},{id:"playstyle",name:"Playstyle modifiers"}];
+const maxCost = u => u.baseCost*u.maxLevel*(u.maxLevel+1)/2;
+const number = n => new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(n);
+const levels = u => Array.from({length:u.maxLevel+1},(_,i)=>i);
+const modifierName = id => catalog.modifiers.find(m=>m.id===id)?.name ?? id;
+---
+<BaseLayout title="KIRA: Golden Shadow — Run Modifier Planner and Orb Upgrade Calculator" description="Plan 12 native run modifiers, compare reward and score multipliers, check unlock conflicts, and calculate the orb costs of eight permanent upgrades.">
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Run planning · Native game reference</p>
+    <h1>Choose your trials. Build your advantage.</h1>
+    <p>Prepare for a new run by combining modifiers, reviewing their risks and planning permanent upgrades with your available orbs.</p>
+    <div class="kira-links"><a class="button" href="#modifier-planner">Plan a run</a><a class="button button--ghost" href="#upgrade-planner">Calculate upgrade costs</a><a href={base+"pickups/"}>Collectible guide</a></div>
+    <p class="kira-enemy-note">Independent website planning tools based on the inspected native source. They do not read or change your saved game, unlock content, spend orbs or start a run. Availability and actual rewards depend on your installed version and game progression.</p>
+  </section>
+  <div class="kira-guide-body kira-enemy-body">
+    <nav class="kira-guide-nav" aria-label="Run planner sections"><a href="#modifier-planner">Run modifiers</a><a href="#modifier-unlocks">Unlock requirements</a><a href="#upgrade-planner">Orb budget</a><a href="#run-checklist">Before a run</a></nav>
+    <section class="kira-guide-section" id="modifier-planner">
+      <p class="eyebrow">01 / Run configuration</p><h2>Combine challenges without conflicting rules.</h2><p>The native model adds reward bonuses to 1×, multiplies the individual score factors, and adds difficulty ratings. The in-game difficulty indicator displays at most five flames; this calculator also shows the full additive rating.</p>
+      <div class="planner-summary" data-mod-summary hidden><div><span>Reward multiplier</span><strong data-total-reward>1.00×</strong></div><div><span>Score multiplier</span><strong data-total-score>1.00×</strong></div><div><span>Difficulty points</span><strong data-total-difficulty>0</strong></div><div><span>Selected</span><strong data-total-count>0</strong></div></div>
+      <div class="planner-tools" data-mod-tools hidden>
+        <label><input type="checkbox" id="include-locked" /> Include modifiers I have not unlocked (hypothetical)</label>
+        <div class="kira-links"><button class="button button--ghost" type="button" data-reset-mods>Clear selection</button>{catalog.presets.map(p=><button type="button" class="button button--ghost" data-preset={p.ids.join(",")} title={p.description}>{p.label}</button>)}</div>
+        <p data-mod-status role="status" aria-live="polite" aria-atomic="true"></p><p class="kira-enemy-note">The current modifier selection is reflected in the page URL so it can be bookmarked or shared. The orb budget stays in this page only.</p>
+      </div>
+      {groups.map(g=><div class="planner-group"><h3>{g.name}</h3><div class="kira-enemy-grid">{catalog.modifiers.filter(m=>m.group===g.id).map(m=><article class="kira-enemy-role planner-card" id={"modifier-"+m.id} data-mod-card={m.id} data-reward={m.reward} data-difficulty={m.difficulty} data-conflicts={m.conflicts.join(",")} data-locked={m.unlock?"true":"false"}><h3>{m.name}</h3><p>{m.description}</p><div class="kira-enemy-tags"><span>+{m.reward}% reward</span><span>{m.difficulty}/5 difficulty</span></div>{m.conflicts.length>0&&<p class="planner-conflict">Conflicts with {m.conflicts.map(modifierName).join(", ")}.</p>}{m.unlock&&<p>Unlock: {m.unlock}.</p>}<label class="planner-choice" data-mod-control hidden><input type="checkbox" data-mod-id={m.id} /> Include {m.name}</label><p class="planner-disabled" data-disabled-reason hidden></p></article>)}</div></div>)}
+      <p class="kira-enemy-note">Example: Fragile (+25%) and Swarm (+30%) produce 1.55× rewards and 1.625× score before other game rules. Calculator values are rounded for display.</p>
+    </section>
+    <section class="kira-guide-section" id="modifier-unlocks">
+      <p class="eyebrow">02 / Progression gates</p><h2>Four modifiers require an unlock.</h2><div class="kira-enemy-role-grid">{catalog.modifiers.filter(m=>m.unlock).map(m=><article class="kira-enemy-role"><h3>{m.name}</h3><p>{m.unlock}.</p><a href={"#modifier-"+m.id}>View modifier</a></article>)}</div>
+      <p>The native selection rules prevent Berserker with Pacifist, and Airborne with Grounded. The planner enforces these pairs; a compatible selection is not a guarantee of success or availability.</p>
+    </section>
+    <section class="kira-guide-section" id="upgrade-planner">
+      <p class="eyebrow">03 / Permanent progression</p><h2>Plan your next orb investment.</h2><p>Each upgrade level costs its base cost multiplied by the level being purchased. Set the current and target levels to calculate only the remaining purchases. The permanent upgrade shop is distinct from the skill tree and temporary pickups.</p>
+      <div class="planner-tools" data-budget-tools hidden><label for="orb-budget">Available orbs (optional)</label><input type="number" id="orb-budget" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="Enter your available orbs" /><div class="kira-links"><button class="button button--ghost" type="button" data-reset-upgrades>Reset budget and levels</button><button class="button button--ghost" type="button" data-max-upgrades>Plan all max levels</button></div><div class="planner-summary"><div><span>Planned orb cost</span><strong data-budget-cost>0</strong></div><div><span>Planned levels</span><strong data-budget-levels>0</strong></div><div><span>Budget balance</span><strong data-budget-balance>—</strong></div></div><p data-budget-status role="status" aria-live="polite" aria-atomic="true"></p></div>
+      <div class="kira-enemy-grid">{catalog.upgrades.map(u=><article class="kira-enemy-role planner-card" id={"upgrade-"+u.id} data-upgrade-card={u.id} data-max={u.maxLevel} data-base={u.baseCost} data-bonus={u.bonusPerLevel} data-unit={u.unit}><h3>{u.name}</h3><p>{u.description}</p><div class="kira-enemy-tags"><span>Max level {u.maxLevel}</span><span>{number(maxCost(u))} orbs from level 0</span></div><details><summary>Level costs and bonuses</summary><table class="planner-table"><thead><tr><th scope="col">Level</th><th scope="col">Cost</th><th scope="col">Total bonus</th></tr></thead><tbody>{levels(u).slice(1).map(l=><tr><th scope="row">{l}</th><td>{number(u.baseCost*l)}</td><td>+{number(u.bonusPerLevel*l)} {u.unit}</td></tr>)}</tbody></table></details><div class="planner-levels" data-level-controls hidden><label for={"current-"+u.id}>Current level<select id={"current-"+u.id} data-current>{levels(u).map(l=><option value={l}>{l}</option>)}</select></label><label for={"target-"+u.id}>Target level<select id={"target-"+u.id} data-target>{levels(u).map(l=><option value={l}>{l}</option>)}</select></label><p data-upgrade-result>0 orbs · No planned levels</p></div></article>)}</div>
+      <div class="kira-links"><a href={base+"progression/#skill-tree"}>Skill tree guide</a><a href={base+"pickups/#pickup-duration"}>Power-up duration reference</a><a href={base+"pickups/#pickup-score"}>Pickup scoring</a></div>
+    </section>
+    <section class="kira-guide-section" id="run-checklist">
+      <p class="eyebrow">04 / Prepare to play</p><h2>Before starting the next run.</h2><div class="kira-enemy-role-grid"><article class="kira-enemy-role"><h3>Choose a mode</h3><p>Review the available game modes and pick an objective suited to your progression.</p><a href={base+"modes/"}>Compare modes</a></article><article class="kira-enemy-role"><h3>Plan for hazards</h3><p>Practice the movement cues your modifier choices make harder.</p><a href={base+"hazards/"}>Hazard atlas</a></article><article class="kira-enemy-role"><h3>Practice the counter</h3><p>Review parries, enemy roles and boss warnings before combining high-difficulty modifiers.</p><a href={base+"training/"}>Combat academy</a></article></div>
+    </section>
+  </div>
+  <script type="module" is:inline src={base+"run-planner.js"}></script>
+</BaseLayout>
