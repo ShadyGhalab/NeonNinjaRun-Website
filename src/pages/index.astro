@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/mini-demo.css';
+import game from '../data/game.json';
 
 const base = import.meta.env.BASE_URL;
-const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id6766583123";
+const appStoreUrl = game.appStoreUrl;
 
 const highlights = [
   ["Read the danger", "Watch enemy attack warnings, then dodge, jump, compress or strike before the opening closes."],
@@ -15,18 +16,12 @@ const highlights = [
 ];
 
 const chapters = [
-  {
-    name: "Sakura Gardens",
-    image: "repository-preview/sakura-gardens.png",
-    kicker: "Chapter preview",
-    text: "Explore a blossom-filled chapter and master the timing of Kira's run."
-  },
-  {
-    name: "Frozen Tundra",
-    image: "repository-preview/frozen-tundra.png",
-    kicker: "Chapter preview",
-    text: "Discover a contrasting icy chapter with its own scenery and challenges."
-  }
+  { id: 1, name: "Awakening Grove", image: "repository-preview/awakening-grove.png", text: "The opening forest chapter introduces movement and timing." },
+  { id: 8, name: "Volcanic Depths", image: "repository-preview/volcanic-depths.png", text: "A molten world deep beneath the city." },
+  { id: 9, name: "Frozen Tundra", image: "repository-preview/frozen-tundra.png", text: "An icy landscape with its own dangers and challenges." },
+  { id: 14, name: "Sunset Beach", image: "repository-preview/sunset-beach.png", text: "A coastal world caught between daylight and twilight." },
+  { id: 16, name: "Sakura Gardens", image: "repository-preview/sakura-gardens.png", text: "A blossom-filled chapter with distinctive opponents." },
+  { id: 20, name: "Nexus Prime", image: "repository-preview/nexus-prime.png", text: "The closing world of Kira’s campaign." }
 ];
 
 const modes = [
@@ -39,7 +34,7 @@ const modes = [
 ];
 
 const premium = [
-  ["Full Game", "Unlock the complete campaign, modes and cosmetics with a single purchase, without ads."],
+  ["Full Game", "One permanent purchase opens the complete adventure, with normal progression and unlocks through play."],
   ["Already purchased?", "Restore purchases using the Apple Account associated with your original transaction. Existing purchases and progress carry over."],
   ["Regional availability", "See the in-app Store and current App Store listing for the price and offers available to you."]
 ];
@@ -50,7 +45,19 @@ const combatCaptures = [
   { title: "Parry and counter", image: "parry-counter.png", description: "React at the right moment to turn defense into offense." },
   { title: "Find the boss rhythm", image: "boss-rhythm.png", description: "Learn the encounter’s pattern and strike when an opening appears." }
 ];
-const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "Ancient Ruins", "Quantum Core", "Void Abyss", "Nexus Prime"];
+const clips = [
+  { title: "Dodge a ranged attack", file: "dodge-the-shot", image: "dodge-the-shot.png", text: "Watch the warning and move clear of the incoming shot." },
+  { title: "Turn defense into a counter", file: "parry-counter", image: "parry-counter.png", text: "Read the attack timing and respond during the opening." },
+  { title: "Learn the boss rhythm", file: "boss-rhythm", image: "boss-rhythm.png", text: "Recognize the boss’s attack pattern before committing to a strike." }
+];
+const progression = [
+  ["Chapter mastery", "Replay completed chapters to improve your score, combo, perfect parries and completed objectives. Full chapter clears count toward mastery; checkpoint victories advance the story."],
+  ["Skills and abilities", "Earn Orbs and Gems as you play, develop skills, and make your build your own."],
+  ["Lore and memories", "Discover story fragments and memories as you progress through Kira’s worlds."],
+  ["Collect and customize", "Equip earned skins, trails, titles, emotes, kill effects and sound packs."],
+  ["Game Center", "Compare scores on supported leaderboards and unlock achievements."],
+  ["More ways to play", "Full Game unlocks additional modes, with normal progression and challenge requirements still applying."]
+];
 ---
 
 <BaseLayout
@@ -69,23 +76,24 @@ const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "
         <a class="store-badge" href={appStoreUrl} target="_blank" rel="noopener">
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" decoding="async" width="188" height="62" />
         </a>
-        <a class="button button--ghost" href="#combat">Explore combat</a>
+        <a class="button button--ghost" href="#combat">See the action</a>
       </div>
-      <p class="kira-rebrand">Formerly Neon Ninja Run. Same App Store listing, new identity; your existing progress and purchases carry over.</p>
+      <p class="kira-trial"><strong>Start free:</strong> play the first {game.campaign.freeChapters} chapters, then unlock the full adventure with one purchase.</p>
+      <p class="kira-rebrand">Formerly Neon Ninja Run. Existing progress and purchases carry over.</p>
     </div>
     <figure class="kira-hero-visual">
       <div class="kira-visual-frame"><img src={base + "images/kira-preview-poster.jpg"} alt="Kira action preview from the native game’s marketing development assets" loading="eager" decoding="async" fetchpriority="high" /></div>
       <figcaption>Native development preview · Actual gameplay and visuals may vary by version.</figcaption>
     </figure>
     <div class="hero-stats" aria-label="Game highlights">
-      <span>Story &amp; boss battles</span><span>Skill-based combat</span><span>Game Center</span><span>iPhone &amp; iPad</span>
+      <span>{game.campaign.totalChapters} story chapters</span><span>{game.campaign.arcs.length} story arcs</span><span>Skill-based combat</span><span>iPhone &amp; iPad</span>
     </div>
   </section>
 
   <section class="kira-release-band" aria-label="Recent release">
     <img src={base + "images/kira-app-icon.png"} alt="" width="64" height="64" decoding="async" />
-    <div><p class="eyebrow">Version 2.6 · November 9, 2026</p><p><strong>Golden Shadow on more screens.</strong> iPad support joins iPhone gameplay, building on the new identity, fresh chapter artwork, clearer combat, improved saving and iCloud sync.</p></div>
-    <a class="button button--ghost" href={appStoreUrl}>View App Store</a>
+    <div><p class="eyebrow">Latest release · Version {game.release.version}</p><p><strong>{game.release.title}</strong> {game.release.summary}</p></div>
+    <a class="button button--ghost" href={base + "updates/"}>What's new</a>
   </section>
 
   <section class="section intro-band">
@@ -114,7 +122,7 @@ const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "
     <div class="kira-combat-grid">
       {combatCaptures.map((capture, index) => (
         <article class="kira-combat-card">
-          <a href={base + "images/repository-preview/" + capture.image} aria-label={`Open ${capture.title} development capture`}><img src={base + "images/repository-preview/" + capture.image} alt={capture.title + " combat development capture"} loading="lazy" decoding="async" /></a>
+          <a class="combat-capture" href={base + "images/repository-preview/" + capture.image} aria-label={`Open ${capture.title} development capture`}><img src={base + "images/repository-preview/" + capture.image} alt={capture.title + " combat development capture"} loading="lazy" decoding="async" /></a>
           <div><p class="eyebrow">{String(index + 1).padStart(2, "0")} / Combat</p><h3>{capture.title}</h3><p>{capture.description}</p></div>
         </article>
       ))}
@@ -127,14 +135,23 @@ const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "
       <p class="eyebrow">Gameplay worlds</p>
       <h2>Journey through living neon worlds.</h2>
     </div>
-    <p class="chapter-intro">From luminous cities to icy landscapes and ancient sanctuaries, story chapters bring new scenery, dangers and bosses. Select a development capture to view it in full. These images may differ from the current App Store version.</p>
-    <ul class="kira-worlds" aria-label="Selected story chapters">{worlds.map(world => <li>{world}</li>)}</ul>
+    <p class="chapter-intro">From luminous forests and cities to icy landscapes and ancient sanctuaries, the {game.campaign.totalChapters}-chapter campaign unfolds across {game.campaign.arcs.length} arcs. The opening two chapters are free; later chapters unlock through the Full Game purchase and play.</p>
+    <div class="kira-arc-grid">
+      {game.campaign.arcs.map((arc, index) => (
+        <article class="kira-arc">
+          <p class="eyebrow">Arc {String(index + 1).padStart(2, "0")} · Chapters {arc.chapters[0].id}–{arc.chapters[arc.chapters.length - 1].id}</p>
+          <h3>{arc.name}</h3><p>{arc.description}</p>
+          <ol start={arc.chapters[0].id}>{arc.chapters.map(chapter => <li><span>{chapter.name}</span>{chapter.id <= game.campaign.freeChapters && <small>Free</small>}</li>)}</ol>
+        </article>
+      ))}
+    </div>
+    <p class="chapter-intro kira-capture-note">Explore six native development captures from different parts of the campaign. Select any image to open the full-size gallery. Visuals may differ from the current release.</p>
     <div class="chapter-grid">
       {chapters.map((chapter, index) => (
         <article class={`chapter-card chapter-card--${index + 1}`}>
           <a class="chapter-capture" href={`${base}images/${chapter.image}`} aria-label={`Open ${chapter.name} screenshot`}><img src={`${base}images/${chapter.image}`} alt={`${chapter.name} gameplay screenshot`} loading="lazy" decoding="async" /></a>
           <div>
-            <p>{String(index + 1).padStart(2, "0")} / {chapter.kicker}</p>
+            <p>Chapter {String(chapter.id).padStart(2, "0")} / Development capture</p>
             <h3>{chapter.name}</h3>
             <span>{chapter.text}</span>
           </div>
@@ -157,9 +174,16 @@ const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "
     <script is:inline src={base + "mini-demo.js"}></script>
   </section>
 
-  <section class="section combat-motion" aria-labelledby="combat-motion-title">
-    <div><p class="eyebrow">Development footage</p><h2 id="combat-motion-title">See Kira in motion.</h2><p>A short combat capture from the native app repository, shown as a development preview. It is not a verified current App Store trailer.</p><p class="parry-disclaimer">Playback is optional; the written combat and gameplay explanations above are available without video.</p></div>
-    <video controls playsinline preload="none" aria-label="Kira development combat footage" poster={base + "images/neon-city.png"}><source src={base + "media/combat-development-preview.mp4"} type="video/mp4" />Your browser does not support video playback.</video>
+  <section class="section combat-motion kira-clips" id="clips" aria-labelledby="combat-motion-title">
+    <div><p class="eyebrow">Native combat clips</p><h2 id="combat-motion-title">See the timing in motion.</h2><p>Three short development recordings illustrate different enemy encounters. The written summaries explain the action without requiring video playback.</p><p class="parry-disclaimer">Optional, muted-by-default development previews, not the current App Store trailer. No video autoplays.</p></div>
+    <div class="kira-clip-grid">
+      {clips.map(clip => (
+        <figure class="kira-clip">
+          <video controls muted playsinline preload="none" aria-label={clip.title + " development clip"} poster={base + "images/repository-preview/" + clip.image}><source src={base + "media/" + clip.file + ".mp4"} type="video/mp4" />Video playback is unavailable. Read the description below.</video>
+          <figcaption><h3>{clip.title}</h3><p>{clip.text}</p></figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
 
   <section class="section mode-section" id="modes">
@@ -180,12 +204,12 @@ const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "
     </div>
   </section>
 
-  <section class="section premium-section">
+  <section class="section premium-section" id="full-game">
     <div class="premium-panel">
       <div>
         <p class="eyebrow">Premium value</p>
         <h2>One purchase. The complete adventure.</h2>
-        <p>Start with the App Store download. The native game's Full Game unlock opens the complete game without ads. Legacy purchases are supported through restoration; consult the in-app Store for current offers.</p>
+        <p>Download and try the first two chapters free. The Full Game unlock opens all 20 chapters and additional modes without ads; skills, chapter access and cosmetics still progress through play. Existing owners can restore eligible purchases. Check the in-app Store for regional pricing and current offers.</p>
       </div>
       <div class="premium-grid">
         {premium.map(([title, text]) => (
@@ -198,22 +222,13 @@ const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "
     </div>
   </section>
 
-  <section class="section cosmetic-section">
-    <div class="wide-panel">
-      <div>
-        <p class="eyebrow">Cosmetics</p>
-        <h2>Make Kira’s run yours.</h2>
-        <p>Collect visible upgrades for how the run looks and feels, from trails and emotes to kill effects and sound packs.</p>
-      </div>
-      <div class="cosmetic-list" aria-label="Cosmetic categories">
-        <span>Skins</span>
-        <span>Trails</span>
-        <span>Kill Effects</span>
-        <span>Emotes</span>
-        <span>Titles</span>
-        <span>Sound Packs</span>
-      </div>
+  <section class="section cosmetic-section kira-progression" id="progression">
+    <div class="section-heading section-heading--split"><div><p class="eyebrow">Progression &amp; replay</p><h2>Make every chapter count.</h2></div><p>Finish the story, revisit chapters for mastery, discover lore, and build a ninja that feels like yours.</p></div>
+    <div class="kira-mastery">
+      <a class="combat-capture" href={base + "images/repository-preview/boss-checkpoint.png"}><img src={base + "images/repository-preview/boss-checkpoint.png"} alt="Native development capture of a boss checkpoint" loading="lazy" decoding="async" /></a>
+      <div><p class="eyebrow">Campaign recovery</p><h3>Get back into the fight.</h3><p>Chapter runs use three hearts and boss checkpoints. A checkpoint victory can move the story forward, while full chapter clears record mastery results.</p><p class="parry-disclaimer">Native development capture; interface may vary by version.</p></div>
     </div>
+    <div class="mode-grid">{progression.map(([title, description]) => <article class="mode-card"><h3>{title}</h3><p>{description}</p></article>)}</div>
   </section>
 
   <section class="download-paths" aria-labelledby="download-paths-title">
@@ -237,5 +252,5 @@ const worlds = ["Neon City", "Frozen Tundra", "Storm Nexus", "Sakura Gardens", "
       </a>
     </div>
   </section>
-<dialog class="kira-shot-viewer" id="kira-shot-viewer" aria-labelledby="kira-shot-title"><div class="kira-shot-header"><h2 id="kira-shot-title">Chapter screenshot</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="kira-shot-stage"><img data-shot-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Sakura Gardens gameplay screenshot" loading="lazy" decoding="async" /></div><p data-shot-caption></p><div class="kira-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original href={`${base}images/${chapters[0].image}`}>Open original image</a></div></dialog>
+<dialog class="kira-shot-viewer" id="kira-shot-viewer" aria-labelledby="kira-shot-title"><div class="kira-shot-header"><h2 id="kira-shot-title">Gameplay capture</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="kira-shot-stage"><img data-shot-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async" /></div><p data-shot-caption></p><div class="kira-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original href={`${base}images/${chapters[0].image}`}>Open original image</a></div></dialog>
 </BaseLayout>

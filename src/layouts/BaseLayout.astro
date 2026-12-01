@@ -1,4 +1,6 @@
 ---
+import game from "../data/game.json";
+
 interface Props {
   title: string;
   description?: string;
@@ -12,10 +14,10 @@ const {
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
-const siteUrl = "https://neonninjarun.com";
+const siteUrl = game.site;
 const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
 const shareImageUrl = `${siteUrl}/${image}`;
-const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id6766583123";
+const appStoreUrl = game.appStoreUrl;
 ---
 
 <!doctype html>
@@ -26,12 +28,12 @@ const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id67665831
     <meta name="description" content={description} />
     <meta name="theme-color" content="#100e0b" />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="apple-itunes-app" content="app-id=6766583123" />
+    <meta name="apple-itunes-app" content={`app-id=${game.appStoreId}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="KIRA: Golden Shadow" />
+    <meta property="og:site_name" content={game.name} />
     <meta property="og:image" content={shareImageUrl} />
     {image === "images/neon-city.png" && <><meta property="og:image:width" content="2868" /><meta property="og:image:height" content="1320" /><meta property="og:image:alt" content="KIRA: Golden Shadow neon city artwork" /><meta name="twitter:image:alt" content="KIRA: Golden Shadow neon city artwork" /></>}
     <meta name="twitter:card" content="summary_large_image" />
