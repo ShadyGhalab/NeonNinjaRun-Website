@@ -15,4 +15,4 @@ Native provenance (at d14ff8eac444861c9e650a55943354d56659c0e8):
 - crystal-caverns-early.png: fastlane/approval/original-neon-direction-2026-10-15/samples/screenshots/en-US/iPhone 17 Pro-02-crystal-caverns.png — a9b59d6ea68dc6f352dd798c49a4dfa3d609671d
 - neon-city-early.png: fastlane/approval/original-neon-direction-2026-10-15/samples/screenshots/en-US/iPhone 17 Pro-01-neon-city.png — 3ff9bbd4a3ac6a5ad5fd156872d02a9f6835b03a
 
-Both files copied byte-identically from ShadyGhalab/Neon-Ninja---Kira. They are earlier native development samples, not current App Store screenshots. The academy is a separate educational website activity, not the native combat engine. No automatic PR CI added; the existing path-filtered release workflow is used once for this consolidated round.
+Both files copied byte-identically from ShadyGhalab/Neon-Ninja---Kira. They are earlier native development samples, not current App Store screenshots. The academy is a separate educational website activity, not the native combat engine. No automatic PR CI added; the existing path-filtered release workflow is used once for the consolidated rounds 41–60.

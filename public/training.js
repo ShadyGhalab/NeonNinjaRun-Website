@@ -4,12 +4,18 @@
   const summary = document.querySelector("[data-academy-summary]");
   const score = document.querySelector("[data-academy-score]");
   const reset = document.querySelector("[data-academy-reset]");
-  if (!forms.length || !summary || !score || !reset) return;
+  const next = document.querySelector("[data-academy-next]");
+  if (!forms.length || !summary || !score || !reset || !next) return;
   const results = new Map();
   function render() {
     const correct = [...results.values()].filter(Boolean).length;
     score.textContent = results.size + " of " + forms.length + " scenarios checked · " + correct + " correct." +
       (correct === forms.length ? " All scenarios correct!" : "");
+    next.disabled = correct === forms.length;
+    for (const form of forms) {
+      const card = form.closest("[data-academy-card]");
+      if(card) card.dataset.completed = String(results.get(form) === true);
+    }
   }
   for (const form of forms) {
     const feedback = form.querySelector("[data-academy-feedback]");
@@ -33,6 +39,10 @@
     });
     form.hidden = false;
   }
+  next.addEventListener("click", () => {
+    const pending = forms.find(form => results.get(form) !== true);
+    if(pending) pending.closest("[data-academy-card]")?.querySelector("[data-academy-question]")?.focus();
+  });
   reset.addEventListener("click", () => {
     results.clear();
     for (const form of forms) {

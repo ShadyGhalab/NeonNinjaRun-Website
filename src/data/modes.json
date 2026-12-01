@@ -1,0 +1,56 @@
+[
+  {
+    "id": "story",
+    "title": "Story",
+    "goal": "Follow the campaign",
+    "text": "Clear chapters, unlock lore, and push Kira deeper into the neon world.",
+    "tip": "Begin with the first two free chapters. Learn movement and combat warnings before pursuing mastery.",
+    "link": "campaign/",
+    "linkTitle": "Explore the campaign"
+  },
+  {
+    "id": "quick-play",
+    "title": "Quick Play",
+    "goal": "Jump into a run",
+    "text": "Start fast with your current upgrades, cosmetics, and best reflexes.",
+    "tip": "Review the current controls and use short practice sessions to get comfortable with movement.",
+    "link": "guide/#controls",
+    "linkTitle": "Review combat controls"
+  },
+  {
+    "id": "time-attack",
+    "title": "Time Attack",
+    "goal": "Improve speed",
+    "text": "Race short courses and sharpen clean execution.",
+    "tip": "Practice recognizing cues and avoiding unnecessary mistakes before focusing on speed.",
+    "link": "training/",
+    "linkTitle": "Practice combat decisions"
+  },
+  {
+    "id": "survival",
+    "title": "Survival",
+    "goal": "Practice endurance",
+    "text": "Stay alive through escalating pressure and enemy waves.",
+    "tip": "Prioritize recognizing danger and choosing the right response. Study the combat and recovery examples.",
+    "link": "combat/",
+    "linkTitle": "Study combat examples"
+  },
+  {
+    "id": "modifiers",
+    "title": "Modifiers",
+    "goal": "Increase the challenge",
+    "text": "Add extra challenge for bigger rewards and harder runs.",
+    "tip": "Read the active modifier rules in the native game; they may change the usual encounter or recovery rules.",
+    "link": "combat/#recovery",
+    "linkTitle": "Review recovery concepts"
+  },
+  {
+    "id": "weekly-events",
+    "title": "Weekly Events",
+    "goal": "Explore rotating goals",
+    "text": "Return for rotating goals, milestones, and bonus rewards.",
+    "tip": "Check the current in-game event and its requirements. Availability and rewards can change.",
+    "link": "updates/",
+    "linkTitle": "See release history"
+  }
+]

@@ -2,7 +2,7 @@ name: Publish KIRA — one-time requested release
 
 # Explicit one-time publish request. Only adding/changing this exact file on main can start it.
 # Ordinary source pushes and pull requests cannot trigger this workflow.
-# Consolidated rounds 41–50: one release, with public revision verification.
+# Consolidated rounds 41–60: one requested release, with public revision verification.
 on:
   push:
     branches:
