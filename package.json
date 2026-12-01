@@ -6,7 +6,9 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "node --check public/mini-demo.js && node scripts/verify-site.mjs",
+    "check:build": "npm run check && npm run build && node scripts/verify-site.mjs --dist"
   },
   "dependencies": {
     "astro": "^5.17.1"

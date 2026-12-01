@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import game from '../data/game.json';
+import faq from '../data/faq.json';
+const base = import.meta.env.BASE_URL;
+const controls = [
+  ["Move and jump", "Use the movement controls to navigate hazards. Jump over ground attacks and compress to get beneath obstacles."],
+  ["Attack and parry", "Use the attack controls and react to enemy warnings. A successful parry depends on the timing of the incoming attack."],
+  ["Special abilities", "As skills become available, learn their timing and resource requirements. The on-screen tutorial introduces new mechanics."],
+  ["Boss checkpoints", "Story chapters include three hearts and a short recovery window. Boss checkpoints can make retries quicker; full clears are needed for mastery records."]
+];
+const settings = [
+  ["Visual", "Color Blind Mode, Font Size, Game Brightness and High Contrast."],
+  ["Motion", "Reduced Motion and Screen Shake controls."],
+  ["Controls", "Large Buttons, Auto Slow-Motion and control layout options."]
+];
+---
+<BaseLayout title="KIRA: Golden Shadow Player Guide — Controls, Chapters and Accessibility" description="Learn KIRA: Golden Shadow controls, free chapters, boss checkpoints, progress and accessibility settings. Find answers about iPhone, iPad and Full Game.">
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Player guide</p><h1>Your first steps as Kira.</h1><p>Learn how to get started, customize the controls and make the most of each encounter.</p>
+    <div class="kira-links"><a class="button" href={game.appStoreUrl}>Play free on the App Store</a><a class="button button--ghost" href={base + "#mini-demo"}>Try the browser parry lab</a></div>
+  </section>
+  <div class="kira-guide-body">
+    <nav class="kira-guide-nav" aria-label="Guide sections"><a href="#start">Start playing</a><a href="#controls">Combat basics</a><a href="#accessibility">Accessibility</a><a href="#guide-faq">FAQ</a></nav>
+    <section id="start" class="kira-guide-section"><p class="eyebrow">01 / Start</p><h2>Begin with two free chapters.</h2><p>Start in Awakening Grove and Crystal Caverns. The full story contains {game.campaign.totalChapters} chapters. Full Game is a one-time purchase, with additional chapters, skills and rewards still earned by playing.</p><div class="kira-links"><a class="button button--ghost" href={base + "#chapters"}>Explore the campaign</a><a href={base + "#full-game"}>See purchase details</a></div></section>
+    <section id="controls" class="kira-guide-section"><p class="eyebrow">02 / Combat</p><h2>Learn the rhythm of a fight.</h2><div class="kira-guide-grid">{controls.map(([title, copy]) => <article><h3>{title}</h3><p>{copy}</p></article>)}</div><p>Control layouts and mechanics may vary by app version and chapter. Follow the in-game tutorial for your current setup.</p><div class="kira-links"><a class="button button--ghost" href={base + "#clips"}>See combat clips</a><a href={base + "#progression"}>Learn about mastery</a></div></section>
+    <section id="accessibility" class="kira-guide-section"><p class="eyebrow">03 / Settings</p><h2>Adjust the way you play.</h2><p>The inspected native code includes these options in Settings. Check your installed version for the controls available to you.</p><div class="kira-guide-grid">{settings.map(([title, copy]) => <article><h3>{title}</h3><p>{copy}</p></article>)}</div><p>These controls are not a certification of full VoiceOver or other assistive-technology support. Please tell support about any accessibility barriers you encounter.</p><div class="kira-links"><a href={base + "support/"}>Send accessibility feedback</a></div></section>
+    <section id="guide-faq" class="kira-guide-section"><p class="eyebrow">04 / Common questions</p><h2>Frequently asked questions.</h2><div class="kira-faq-list">{faq.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>
+  </div>
+</BaseLayout>

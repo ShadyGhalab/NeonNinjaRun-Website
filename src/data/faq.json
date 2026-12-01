@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Can I try the game for free?",
+    "answer": "Yes. The native game's purchase screen allows you to play the first two chapters free. The Full Game purchase opens the complete adventure; additional chapters and abilities are earned through gameplay progression."
+  },
+  {
+    "question": "What does Full Game include?",
+    "answer": "The inspected native store describes one permanent unlock for all 20 chapters, additional game modes and cosmetics, with no ads. Skills, chapters and achievement rewards still progress through play. The App Store may continue to list legacy products; the in-game Store shows the offers available to you."
+  },
+  {
+    "question": "Which devices can I use?",
+    "answer": "The App Store lists iPhone running iOS 17.6 or later and iPad running iPadOS 17.6 or later. iPad support was introduced in version 2.6. Check the listing for current compatibility in your region."
+  },
+  {
+    "question": "Is Golden Shadow the same game as Neon Ninja Run?",
+    "answer": "Yes. KIRA: Golden Shadow is the new name for the same App Store app. The original bundle and store listing carry forward existing purchases and game progress."
+  },
+  {
+    "question": "How do I restore my purchases?",
+    "answer": "Open the in-game Store, select Restore Purchases and use the Apple Account associated with the original purchase. If the unlock does not appear, contact support with your app version and device."
+  },
+  {
+    "question": "Can I reduce screen shake or change the controls?",
+    "answer": "The native settings include reduced motion, screen-shake controls, high contrast, color-vision adjustments, adjustable text size, large buttons and auto slow-motion. Available options can vary by version. These settings do not establish full screen-reader accessibility."
+  },
+  {
+    "question": "Does the browser parry challenge sync with my game?",
+    "answer": "No. It is an optional browser-only training exercise. Browser records are separate from native progress, Game Center and rewards; local saving is opt-in."
+  },
+  {
+    "question": "How can I get help with missing progress?",
+    "answer": "Check your Apple Account and the in-game iCloud sync status. Avoid resetting or reinstalling until you have contacted support. Include your app version, device and the last chapter or save you remember."
+  }
+]

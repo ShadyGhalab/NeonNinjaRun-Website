@@ -1,0 +1,180 @@
+{
+  "name": "KIRA: Golden Shadow",
+  "formerName": "Neon Ninja Run",
+  "publisher": "Tendon Life",
+  "site": "https://neonninjarun.com",
+  "appStoreId": "6766583123",
+  "appStoreUrl": "https://apps.apple.com/us/app/kira-golden-shadow/id6766583123",
+  "release": {
+    "version": "2.7",
+    "verifiedOn": "2026-12-01",
+    "title": "Tougher fights. Smoother runs.",
+    "summary": "Boss and mini-boss attacks connect more reliably, hazards respond on contact, and saving, iCloud sync, Game Center, pause and results screens, and performance have been improved."
+  },
+  "requirements": {
+    "iphone": "iOS 17.6 or later",
+    "ipad": "iPadOS 17.6 or later",
+    "languages": 22,
+    "ageRating": "9+"
+  },
+  "campaign": {
+    "freeChapters": 2,
+    "totalChapters": 20,
+    "arcs": [
+      {
+        "name": "Forest Awakening",
+        "description": "Begin Kira’s journey in the forest and the caverns beneath it.",
+        "chapters": [
+          {
+            "id": 1,
+            "name": "Awakening Grove",
+            "description": "The forest stirs. Your spirit awakens."
+          },
+          {
+            "id": 2,
+            "name": "Crystal Caverns",
+            "description": "Beneath the surface, time flows differently."
+          },
+          {
+            "id": 3,
+            "name": "Corrupted Canopy",
+            "description": "The infection spreads through the treetops."
+          },
+          {
+            "id": 4,
+            "name": "Spirit Rapids",
+            "description": "Where water and light become one."
+          },
+          {
+            "id": 5,
+            "name": "The Source",
+            "description": "Where all light originates. Where corruption must end."
+          }
+        ]
+      },
+      {
+        "name": "City & Technology",
+        "description": "Navigate neon streets, digital hazards, extreme heat and icy terrain.",
+        "chapters": [
+          {
+            "id": 6,
+            "name": "Neon City",
+            "description": "The urban sprawl pulses with digital life."
+          },
+          {
+            "id": 7,
+            "name": "Digital Wasteland",
+            "description": "Where reality glitches and data corrupts."
+          },
+          {
+            "id": 8,
+            "name": "Volcanic Depths",
+            "description": "The city's molten heart burns eternal."
+          },
+          {
+            "id": 9,
+            "name": "Frozen Tundra",
+            "description": "Eternal winter grips the northern reaches."
+          },
+          {
+            "id": 10,
+            "name": "Bamboo Sanctuary",
+            "description": "Peace hides power in the ancient gardens."
+          }
+        ]
+      },
+      {
+        "name": "Ancient & Nature",
+        "description": "Explore temples, shadow realms, laboratories and storm-swept worlds.",
+        "chapters": [
+          {
+            "id": 11,
+            "name": "Techno Temple",
+            "description": "Where ancient wisdom meets digital enlightenment."
+          },
+          {
+            "id": 12,
+            "name": "Shadow Realm",
+            "description": "In darkness, true power awakens."
+          },
+          {
+            "id": 13,
+            "name": "Bio-Lab",
+            "description": "Life and machine merge in forbidden experiments."
+          },
+          {
+            "id": 14,
+            "name": "Sunset Beach",
+            "description": "Where the endless day meets eternal twilight."
+          },
+          {
+            "id": 15,
+            "name": "Storm Nexus",
+            "description": "Where lightning strikes and thunder rules."
+          }
+        ]
+      },
+      {
+        "name": "Endgame",
+        "description": "Take on the final five chapters as Kira approaches Nexus Prime.",
+        "chapters": [
+          {
+            "id": 16,
+            "name": "Sakura Gardens",
+            "description": "Beauty masks the deadliest warriors."
+          },
+          {
+            "id": 17,
+            "name": "Ancient Ruins",
+            "description": "The past whispers secrets to those who listen."
+          },
+          {
+            "id": 18,
+            "name": "Quantum Core",
+            "description": "At the heart of existence, all possibilities converge."
+          },
+          {
+            "id": 19,
+            "name": "Void Abyss",
+            "description": "Beyond existence, the final truth awaits."
+          },
+          {
+            "id": 20,
+            "name": "Nexus Prime",
+            "description": "Where all paths converge. Where spirits become legend."
+          }
+        ]
+      }
+    ]
+  },
+  "releaseHistory": [
+    {
+      "version": "2.7",
+      "title": "Combat and reliability",
+      "summary": "More reliable boss hits and obstacle reactions, progress saving, iCloud and Game Center, plus pause/results fixes and performance improvements."
+    },
+    {
+      "version": "2.6",
+      "date": "2026-11-09",
+      "title": "iPad support",
+      "summary": "Added iPad availability and support for both iPhone Duo displays."
+    },
+    {
+      "version": "2.5",
+      "date": "2026-11-02",
+      "title": "Progress and polish",
+      "summary": "Improved saving, iCloud synchronization, reward reliability, balancing and navigation."
+    },
+    {
+      "version": "2.4",
+      "date": "2026-10-25",
+      "title": "Golden Shadow rebrand",
+      "summary": "New identity and chapter artwork, more interactive combat, clearer warnings, three-heart chapter runs and boss checkpoints."
+    }
+  ],
+  "sources": {
+    "nativeCommit": "d14ff8eac444861c9e650a55943354d56659c0e8",
+    "nativeProjectVersion": "2.5",
+    "storeChecked": "2026-12-01"
+  }
+}

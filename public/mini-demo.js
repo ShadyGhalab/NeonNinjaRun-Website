@@ -164,7 +164,7 @@ makePlayGuide(root);
 /* Accessible screenshot viewer; original links remain the fallback. */
 (() => {
   'use strict';
-  const dialog=document.getElementById("kira-shot-viewer"),links=[...document.querySelectorAll(".chapter-capture")],defaultDescription="Chapter screenshot";
+  const dialog=document.getElementById("kira-shot-viewer"),links=[...document.querySelectorAll(".chapter-capture, .combat-capture")],defaultDescription="Gameplay capture";
   if(!dialog||typeof dialog.showModal!=='function'||!links.length)return;
   const get=n=>dialog.querySelector('[data-shot-'+n+']');
   const image=get('image'),caption=get('caption'),count=get('count'),previous=get('prev'),next=get('next'),close=get('close'),original=get('original');
@@ -277,5 +277,13 @@ makePlayGuide(root);
     index=-1;refreshZoom();
     const target=opener;opener=null;
     if(target?.isConnected)target.focus();
+  });
+})();
+
+/* Do not play multiple combat previews at the same time. */
+(() => {
+  const videos = Array.from(document.querySelectorAll(".kira-clip-grid video"));
+  for (const video of videos) video.addEventListener("play", () => {
+    for (const other of videos) if (other !== video && !other.paused) other.pause();
   });
 })();

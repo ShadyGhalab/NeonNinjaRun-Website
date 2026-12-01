@@ -1,4 +1,6 @@
 ---
+import game from "../data/game.json";
+
 interface Props {
   title: string;
   description?: string;
@@ -12,10 +14,51 @@ const {
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
-const siteUrl = "https://neonninjarun.com";
-const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
+const siteUrl = game.site;
+const canonicalUrl = new URL(Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/", siteUrl).href;
+const isHome = Astro.url.pathname === "/";
+const gameSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      url: siteUrl + "/",
+      name: game.name,
+      alternateName: game.formerName,
+      inLanguage: "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": siteUrl + "/#webpage",
+      url: siteUrl + "/",
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": siteUrl + "/#website" },
+      mainEntity: { "@id": siteUrl + "/#app" }
+    },
+    {
+      "@type": ["VideoGame", "MobileApplication"],
+      "@id": siteUrl + "/#app",
+      name: game.name,
+      alternateName: game.formerName,
+      url: siteUrl + "/",
+      description,
+      image: siteUrl + "/images/kira-app-icon.png",
+      operatingSystem: game.requirements.iphone + "; " + game.requirements.ipad,
+      applicationCategory: "GameApplication",
+      genre: ["Action", "Adventure"],
+      softwareVersion: game.release.version,
+      installUrl: game.appStoreUrl,
+      downloadUrl: game.appStoreUrl,
+      publisher: { "@type": "Organization", name: game.publisher },
+      sameAs: [game.appStoreUrl]
+    }
+  ]
+};
 const shareImageUrl = `${siteUrl}/${image}`;
-const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id6766583123";
+const appStoreUrl = game.appStoreUrl;
 ---
 
 <!doctype html>
@@ -26,13 +69,16 @@ const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id67665831
     <meta name="description" content={description} />
     <meta name="theme-color" content="#100e0b" />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="apple-itunes-app" content="app-id=6766583123" />
+    <meta name="apple-itunes-app" content={`app-id=${game.appStoreId}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="KIRA: Golden Shadow" />
+    <meta property="og:site_name" content={game.name} />
     <meta property="og:image" content={shareImageUrl} />
+    {image === "images/kira-preview-poster.jpg" && <><meta property="og:image:alt" content="KIRA: Golden Shadow development marketing preview" /><meta name="twitter:image:alt" content="KIRA: Golden Shadow development marketing preview" /></>}
     {image === "images/neon-city.png" && <><meta property="og:image:width" content="2868" /><meta property="og:image:height" content="1320" /><meta property="og:image:alt" content="KIRA: Golden Shadow neon city artwork" /><meta name="twitter:image:alt" content="KIRA: Golden Shadow neon city artwork" /></>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -42,9 +88,8 @@ const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id67665831
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(gameSchema).replace(/</g, "\\u003c")} />}
     <title>{title}</title>
-    {Astro.url.pathname === '/' && <meta name="robots" content="index, follow, max-image-preview:large" />}
-    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://neonninjarun.com/#website","url":"https://neonninjarun.com/","name":"KIRA: Golden Shadow","alternateName":"Neon Ninja Run","inLanguage":"en"},{"@type":"WebPage","@id":"https://neonninjarun.com/#webpage","url":"https://neonninjarun.com/","name":"KIRA: Golden Shadow — Ninja Action Adventure for iPhone and iPad","description":"Play KIRA: Golden Shadow, formerly Neon Ninja Run. Master tactical ninja combat, story chapters, boss battles, Time Attack and Survival on iPhone and iPad.","isPartOf":{"@id":"https://neonninjarun.com/#website"},"mainEntity":{"@id":"https://neonninjarun.com/#app"}},{"@type":"MobileApplication","@id":"https://neonninjarun.com/#app","name":"KIRA: Golden Shadow","alternateName":"Neon Ninja Run","url":"https://neonninjarun.com/","description":"Play KIRA: Golden Shadow, formerly Neon Ninja Run. Master tactical ninja combat, story chapters, boss battles, Time Attack and Survival on iPhone and iPad.","applicationCategory":"GameApplication","genre":"Ninja action adventure","operatingSystem":"iOS, iPadOS","image":"https://neonninjarun.com/images/kira-app-icon.png","installUrl":"https://apps.apple.com/us/app/kira-golden-shadow/id6766583123","sameAs":["https://apps.apple.com/us/app/kira-golden-shadow/id6766583123"]}]}).replace(/</g, "\\u003c")} />}
   </head>
   <body>
     <a class="ui-skip-link" href="#site-content">Skip to content</a>
@@ -58,7 +103,7 @@ const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id67665831
         <a href={`${base}#combat`}>Combat</a>
         <a href={`${base}#mini-demo`}>Try it</a>
         <a href={`${base}#chapters`}>Chapters</a>
-        <a href={`${base}#modes`}>Modes</a>
+        <a href={`${base}guide/`}>Player guide</a>
         <a href={`${base}support/`}>Support</a>
       </div>
       <a class="nav-cta" href={appStoreUrl} target="_blank" rel="noopener">App Store</a>
@@ -75,6 +120,8 @@ const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id67665831
       </div>
       <div class="footer-links">
         <a href={`${base}support/`}>Support</a>
+        <a href={`${base}guide/`}>Player guide</a>
+        <a href={`${base}updates/`}>Updates</a>
         <a href={`${base}privacy/`}>Privacy</a>
         <a href={`${base}terms/`}>Terms</a>
         <a href={appStoreUrl} target="_blank" rel="noopener">App Store</a>

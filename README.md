@@ -9,11 +9,14 @@ npm install
 npm run dev
 ```
 
-## Build
+## Build and validate locally
 
 ```sh
-npm run build
+npm run check
+npm run check:build
 ```
+
+The checks run locally, without additional packages or GitHub Actions. `src/data/game.json` is the release/campaign source of truth; `src/data/faq.json` provides shared FAQ text. Update the public App Store facts and release history after each app release, and keep source-only features separate from verified storefront information.
 
 ## GitHub Pages
 
