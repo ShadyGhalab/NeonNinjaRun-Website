@@ -7,11 +7,13 @@
   const next = document.querySelector("[data-academy-next]");
   if (!forms.length || !summary || !score || !reset || !next) return;
   const results = new Map();
+  const progress = document.querySelector("[data-academy-progress]");
   function render() {
     const correct = [...results.values()].filter(Boolean).length;
     score.textContent = results.size + " of " + forms.length + " scenarios checked · " + correct + " correct." +
       (correct === forms.length ? " All scenarios correct!" : "");
     next.disabled = correct === forms.length;
+    if (progress) progress.value = correct;
     for (const form of forms) {
       const card = form.closest("[data-academy-card]");
       if(card) card.dataset.completed = String(results.get(form) === true);
@@ -28,6 +30,8 @@
       results.set(form, correct);
       feedback.textContent = correct ? "Correct. Read the explanation or watch the matching clip." : "Not quite. Review the explanation and try another response.";
       feedback.dataset.result = correct ? "correct" : "retry";
+      const explanation = form.closest("[data-academy-card]")?.querySelector(".kira-academy-explanation");
+      if (correct && explanation) explanation.open = true;
       render();
     });
     form.addEventListener("change", () => {
@@ -47,6 +51,8 @@
     results.clear();
     for (const form of forms) {
       form.reset();
+      const explanation = form.closest("[data-academy-card]")?.querySelector(".kira-academy-explanation");
+      if (explanation) explanation.open = false;
       const feedback = form.querySelector("[data-academy-feedback]");
       feedback.textContent = "";
       delete feedback.dataset.result;
