@@ -7,9 +7,11 @@ import faq from '../data/faq.json';
 import allClips from '../data/combat.json';
 import chapters from '../data/captures.json';
 import modes from '../data/modes.json';
+import skins from '../data/skins.json';
 
 const base = import.meta.env.BASE_URL;
 const appStoreUrl = game.appStoreUrl;
+const featuredSkins = skins.filter(skin => ["neon-phoenix","cyber-samurai","cosmic-ninja","prism-dragon"].includes(skin.id)).map(skin => ({...skin,url:base+skin.image,link:base+"cosmetics/#skin-"+skin.id}));
 
 const highlights = [
   ["Read the danger", "Watch enemy attack warnings, then dodge, jump, compress or strike before the opening closes."],
@@ -88,7 +90,7 @@ const progression = [
       <a href="#mini-demo" class="kira-start-card"><img src={base+"images/repository-preview/dodge-the-shot.png"} alt="" loading="lazy" decoding="async" /><div><span class="eyebrow">03 / Practice</span><strong>Try the reflex lab</strong><span>Explore untimed practice or a timed browser challenge.</span><span class="kira-start-arrow" aria-hidden="true">→</span></div></a>
     </div>
     <p class="kira-start-note">Illustrations are native development captures; the optional browser exercise is separate from the native game.</p>
-    <nav class="kira-start-links" aria-label="More game information"><a href="#full-game">Free vs. Full Game</a><a href={base+"guide/"}>Player guide</a><a href={base+"updates/"}>Release notes</a><a href={base+"media/"}>Media gallery</a><a href={base+"combat/#recovery"}>Boss recovery guide</a><a href={base+"training/"}>Combat academy</a><a href={base+"modes/"}>Play modes</a></nav>
+    <nav class="kira-start-links" aria-label="More game information"><a href="#full-game">Free vs. Full Game</a><a href={base+"guide/"}>Player guide</a><a href={base+"updates/"}>Release notes</a><a href={base+"media/"}>Media gallery</a><a href={base+"combat/#recovery"}>Boss recovery guide</a><a href={base+"training/"}>Combat academy</a><a href={base+"modes/"}>Play modes</a><a href={base+"cosmetics/"}>Ninja collection</a><a href={base+"progression/"}>Skills and mastery</a></nav>
   </section>
 
   <section class="section intro-band">
@@ -231,6 +233,21 @@ const progression = [
       <div><p class="eyebrow">Campaign recovery</p><h3>Get back into the fight.</h3><p>Chapter runs use three hearts and boss checkpoints. A checkpoint victory can move the story forward, while full chapter clears record mastery results.</p><p class="parry-disclaimer">Native development capture; interface may vary by version.</p></div>
     </div>
     <div class="mode-grid">{progression.map(([title, description]) => <article class="mode-card"><h3>{title}</h3><p>{description}</p></article>)}</div>
+    <div class="kira-action-row"><a class="button button--ghost" href={base+"progression/"}>Explore the complete skill tree and mastery guide</a></div>
+    <div class="kira-home-skins">
+      <p class="eyebrow">Native character artwork</p>
+      <h3>Find your ninja style.</h3>
+      <p>Explore original idle sprites from the inspected native cosmetic catalog.</p>
+      <div class="kira-home-skin-grid">
+        {featuredSkins.map(skin => (
+          <a class="kira-home-skin" href={skin.link}>
+            <img src={skin.url} alt="" loading="lazy" decoding="async" />
+            <strong>{skin.name}</strong>
+          </a>
+        ))}
+      </div>
+      <a class="button button--ghost" href={base+"cosmetics/"}>See all ten ninja designs</a>
+    </div>
   </section>
 
   <section class="section kira-facts" id="game-facts" aria-labelledby="facts-title">

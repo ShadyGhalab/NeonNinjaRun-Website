@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
@@ -11,13 +12,15 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/repository-preview/crystal-caverns-early.png",
   "images/repository-preview/neon-city-early.png",
   "training.js",
   "gallery-filter.js",
+  "skin-filter.js",
+  "combat-playback.js",
   "images/repository-preview/compact-retry.png",
   "images/repository-preview/nexus-prime-early.png",
   "images/repository-preview/compact-checkpoint.png",
@@ -84,6 +87,17 @@ const trainingScenario = read("src/components/TrainingScenario.astro");
 check(trainingScenario.includes("data-academy-form") && trainingScenario.includes("<details") && !read("public/training.js").includes("localStorage"),"Progressive, browser-only combat training");
 check(read("public/mini-demo.js").includes(".chapter-capture, .combat-capture"), "Combat and campaign gallery links are included");
 check(!/<video[^>]*\bautoplay\b/i.test(home) && /<video[^>]*preload="none"/.test(home), "Videos do not autoplay and defer loading");
+const skins = JSON.parse(read("src/data/skins.json"));
+const branches = JSON.parse(read("src/data/skills.json"));
+check(skins.length===10 && new Set(skins.map(s=>s.id)).size===10 && skins.every(s=>s.name && s.description && s.rarity && /^[0-9a-f]{40}$/.test(s.sha)),"Ten original cosmetic records");
+for(const skin of skins) {
+  const bytes = readFileSync(resolve(root,"public",skin.image));
+  const sha = createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  check(sha===skin.sha,"Native sprite Git hash "+skin.id);
+  assets.push(skin.image);
+}
+check(branches.length===3 && branches.reduce((total,branch)=>total+branch.skills.length,0)===20 && new Set(branches.flatMap(branch=>branch.skills.map(skill=>skill[0]))).size===20,"Three branches and twenty unique native skills");
+check(read("src/pages/cosmetics.astro").includes("skin-filter.js") && home.includes("featuredSkins"),"Skin showcase and homepage discovery");
 check(assets.every(asset => existsSync(resolve(root,"public",asset))), "All referenced native gallery files exist");
 check(routes.every(route => read("public/sitemap.xml").includes(game.site+route)), "Sitemap includes all public pages");
 check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots advertises sitemap");
@@ -115,6 +129,8 @@ if (process.argv.includes("--dist")) {
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
   for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
   for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
+  for(const skin of skins) check(read("dist/cosmetics/index.html").includes('id="skin-'+skin.id+'"'),"Skin anchor "+skin.id);
+  for(const branch of branches) check(read("dist/progression/index.html").includes('id="skills-'+branch.id+'"'),"Skill branch anchor "+branch.id);
   for(const mode of modes) check(read("dist/modes/index.html").includes('id="mode-'+mode.id+'"'),"Play mode anchor "+mode.id);
   const linkTargets = [...modes.map(m=>m.link), "media/#worlds","training/#academy","guide/#guide-faq","combat/#recovery","#full-game"];
   for(const target of linkTargets) {

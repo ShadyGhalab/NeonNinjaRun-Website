@@ -1,0 +1,92 @@
+[
+  {
+    "id": "neon-phoenix",
+    "name": "Neon Phoenix",
+    "rarity": "Legendary",
+    "description": "A fiery neon-themed design.",
+    "image": "images/native-skins/neon-phoenix.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaNeonPhoenixIdle.imageset/OrbNinjaNeonPhoenixIdle.png",
+    "sha": "e49c11c61d9feecba1a1b88134075b20fbb0fccf"
+  },
+  {
+    "id": "cyber-samurai",
+    "name": "Cyber Samurai",
+    "rarity": "Epic",
+    "description": "A samurai design combining traditional and futuristic motifs.",
+    "image": "images/native-skins/cyber-samurai.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaCyberSamuraiIdle.imageset/OrbNinjaCyberSamuraiIdle.png",
+    "sha": "29a0d3d3a04c192dff02eee51de12861b286b820"
+  },
+  {
+    "id": "void-walker",
+    "name": "Void Walker",
+    "rarity": "Legendary",
+    "description": "A dark, dimensional-energy theme.",
+    "image": "images/native-skins/void-walker.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaVoidWalkerIdle.imageset/OrbNinjaVoidWalkerIdle.png",
+    "sha": "3775fd1f735cfa99c394d55ed76775dbbcc0b267"
+  },
+  {
+    "id": "crystal-knight",
+    "name": "Crystal Knight",
+    "rarity": "Epic",
+    "description": "Crystal-inspired armor and energy.",
+    "image": "images/native-skins/crystal-knight.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaCrystalKnightIdle.imageset/OrbNinjaCrystalKnightIdle.png",
+    "sha": "c6582d63719bfc7c9fedf3986b5350d0c273b0bc"
+  },
+  {
+    "id": "shadow-assassin",
+    "name": "Shadow Assassin",
+    "rarity": "Rare",
+    "description": "A shadow-themed ninja design.",
+    "image": "images/native-skins/shadow-assassin.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaShadowAssassinIdle.imageset/OrbNinjaShadowAssassinIdle.png",
+    "sha": "7684dff3c91b045c328a5fac8c380f888b82e53f"
+  },
+  {
+    "id": "cosmic-ninja",
+    "name": "Cosmic Ninja",
+    "rarity": "Mythic",
+    "description": "A cosmic-energy theme.",
+    "image": "images/native-skins/cosmic-ninja.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaCosmicNinjaIdle.imageset/OrbNinjaCosmicNinjaIdle.png",
+    "sha": "5847142801625a87491631a8aa3be3cef2d805de"
+  },
+  {
+    "id": "solar-ronin",
+    "name": "Solar Ronin Spirit",
+    "rarity": "Epic",
+    "description": "A sun-charged inner ninja design.",
+    "image": "images/native-skins/solar-ronin.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaSolarRoninIdle.imageset/OrbNinjaSolarRoninIdle.png",
+    "sha": "8be0c207a374f8749712b1dafff423fa408d33f0"
+  },
+  {
+    "id": "tide-shinobi",
+    "name": "Tide Shinobi Spirit",
+    "rarity": "Epic",
+    "description": "A flowing, wave-inspired theme.",
+    "image": "images/native-skins/tide-shinobi.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaTideShinobiIdle.imageset/OrbNinjaTideShinobiIdle.png",
+    "sha": "b6bc2f7c05fc3a13eea711c2fdf0e186cc95efe7"
+  },
+  {
+    "id": "venom-byte",
+    "name": "Venom Byte Spirit",
+    "rarity": "Epic",
+    "description": "An acid-green, digital-energy theme.",
+    "image": "images/native-skins/venom-byte.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaVenomByteIdle.imageset/OrbNinjaVenomByteIdle.png",
+    "sha": "d052a0cbf72ac544385c9f58cbd5fae64759998b"
+  },
+  {
+    "id": "prism-dragon",
+    "name": "Prism Dragon Spirit",
+    "rarity": "Legendary",
+    "description": "A multicolored, prismatic-energy theme.",
+    "image": "images/native-skins/prism-dragon.png",
+    "sourcePath": "Neon Ninja Run/Assets.xcassets/OrbNinjaPrismDragonIdle.imageset/OrbNinjaPrismDragonIdle.png",
+    "sha": "29f5590530e9ce2842bbe2506f871fd52bb5fb0f"
+  }
+]
