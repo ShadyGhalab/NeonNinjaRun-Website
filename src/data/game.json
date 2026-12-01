@@ -9,13 +9,17 @@
     "version": "2.7",
     "verifiedOn": "2026-12-01",
     "title": "Tougher fights. Smoother runs.",
-    "summary": "Boss and mini-boss attacks connect more reliably, hazards respond on contact, and saving, iCloud sync, Game Center, pause and results screens, and performance have been improved."
+    "summary": "Boss and mini-boss attacks connect more reliably, hazards respond on contact, and saving, iCloud sync, Game Center, pause and results screens, and performance have been improved.",
+    "date": "2026-11-20"
   },
   "requirements": {
     "iphone": "iOS 17.6 or later",
     "ipad": "iPadOS 17.6 or later",
     "languages": 22,
-    "ageRating": "9+"
+    "ageRating": "9+",
+    "category": "Action",
+    "size": "236.4 MB",
+    "storefront": "US App Store"
   },
   "campaign": {
     "freeChapters": 2,
@@ -28,27 +32,37 @@
           {
             "id": 1,
             "name": "Awakening Grove",
-            "description": "The forest stirs. Your spirit awakens."
+            "description": "The forest stirs. Your spirit awakens.",
+            "mechanic": "Basic Movement",
+            "boss": null
           },
           {
             "id": 2,
             "name": "Crystal Caverns",
-            "description": "Beneath the surface, time flows differently."
+            "description": "Beneath the surface, time flows differently.",
+            "mechanic": "Time Dilation",
+            "boss": "Cyber Dragon"
           },
           {
             "id": 3,
             "name": "Corrupted Canopy",
-            "description": "The infection spreads through the treetops."
+            "description": "The infection spreads through the treetops.",
+            "mechanic": "Shadow Clone",
+            "boss": "Void Sentinel"
           },
           {
             "id": 4,
             "name": "Spirit Rapids",
-            "description": "Where water and light become one."
+            "description": "Where water and light become one.",
+            "mechanic": "Beat Sync Mastery",
+            "boss": "Matrix Warden"
           },
           {
             "id": 5,
             "name": "The Source",
-            "description": "Where all light originates. Where corruption must end."
+            "description": "Where all light originates. Where corruption must end.",
+            "mechanic": "All Powers Combined",
+            "boss": "The Void"
           }
         ]
       },
@@ -59,27 +73,37 @@
           {
             "id": 6,
             "name": "Neon City",
-            "description": "The urban sprawl pulses with digital life."
+            "description": "The urban sprawl pulses with digital life.",
+            "mechanic": "Storm Dodging",
+            "boss": "Neon Tyrant"
           },
           {
             "id": 7,
             "name": "Digital Wasteland",
-            "description": "Where reality glitches and data corrupts."
+            "description": "Where reality glitches and data corrupts.",
+            "mechanic": "Glitch Dash",
+            "boss": "Error 404"
           },
           {
             "id": 8,
             "name": "Volcanic Depths",
-            "description": "The city's molten heart burns eternal."
+            "description": "The city's molten heart burns eternal.",
+            "mechanic": "Heat Shield",
+            "boss": "Magma Core"
           },
           {
             "id": 9,
             "name": "Frozen Tundra",
-            "description": "Eternal winter grips the northern reaches."
+            "description": "Eternal winter grips the northern reaches.",
+            "mechanic": "Frost Compress",
+            "boss": "Frost Monarch"
           },
           {
             "id": 10,
             "name": "Bamboo Sanctuary",
-            "description": "Peace hides power in the ancient gardens."
+            "description": "Peace hides power in the ancient gardens.",
+            "mechanic": "Zen Focus",
+            "boss": "Shadow Master"
           }
         ]
       },
@@ -90,27 +114,37 @@
           {
             "id": 11,
             "name": "Techno Temple",
-            "description": "Where ancient wisdom meets digital enlightenment."
+            "description": "Where ancient wisdom meets digital enlightenment.",
+            "mechanic": "Holographic Clone",
+            "boss": "Digital Deity"
           },
           {
             "id": 12,
             "name": "Shadow Realm",
-            "description": "In darkness, true power awakens."
+            "description": "In darkness, true power awakens.",
+            "mechanic": "Void Step",
+            "boss": "Void Leviathan"
           },
           {
             "id": 13,
             "name": "Bio-Lab",
-            "description": "Life and machine merge in forbidden experiments."
+            "description": "Life and machine merge in forbidden experiments.",
+            "mechanic": "Organic Shield",
+            "boss": "Bio-Titan"
           },
           {
             "id": 14,
             "name": "Sunset Beach",
-            "description": "Where the endless day meets eternal twilight."
+            "description": "Where the endless day meets eternal twilight.",
+            "mechanic": "Tidal Surge",
+            "boss": "Tide Serpent"
           },
           {
             "id": 15,
             "name": "Storm Nexus",
-            "description": "Where lightning strikes and thunder rules."
+            "description": "Where lightning strikes and thunder rules.",
+            "mechanic": "Thunder Strike",
+            "boss": "Storm King"
           }
         ]
       },
@@ -121,27 +155,37 @@
           {
             "id": 16,
             "name": "Sakura Gardens",
-            "description": "Beauty masks the deadliest warriors."
+            "description": "Beauty masks the deadliest warriors.",
+            "mechanic": "Petal Dance",
+            "boss": "Blossom Phantom"
           },
           {
             "id": 17,
             "name": "Ancient Ruins",
-            "description": "The past whispers secrets to those who listen."
+            "description": "The past whispers secrets to those who listen.",
+            "mechanic": "Time Echo",
+            "boss": "Sand Wraith"
           },
           {
             "id": 18,
             "name": "Quantum Core",
-            "description": "At the heart of existence, all possibilities converge."
+            "description": "At the heart of existence, all possibilities converge.",
+            "mechanic": "Probability Shift",
+            "boss": "Quantum Entity"
           },
           {
             "id": 19,
             "name": "Void Abyss",
-            "description": "Beyond existence, the final truth awaits."
+            "description": "Beyond existence, the final truth awaits.",
+            "mechanic": "Cosmic Awareness",
+            "boss": "Void Emperor"
           },
           {
             "id": 20,
             "name": "Nexus Prime",
-            "description": "Where all paths converge. Where spirits become legend."
+            "description": "Where all paths converge. Where spirits become legend.",
+            "mechanic": "Ultimate Mastery",
+            "boss": "Nexus Omega"
           }
         ]
       }
@@ -151,7 +195,8 @@
     {
       "version": "2.7",
       "title": "Combat and reliability",
-      "summary": "More reliable boss hits and obstacle reactions, progress saving, iCloud and Game Center, plus pause/results fixes and performance improvements."
+      "summary": "More reliable boss hits and obstacle reactions, progress saving, iCloud and Game Center, plus pause/results fixes and performance improvements.",
+      "date": "2026-11-20"
     },
     {
       "version": "2.6",
@@ -170,6 +215,30 @@
       "date": "2026-10-25",
       "title": "Golden Shadow rebrand",
       "summary": "New identity and chapter artwork, more interactive combat, clearer warnings, three-heart chapter runs and boss checkpoints."
+    },
+    {
+      "version": "2.3",
+      "date": "2026-10-12",
+      "title": "Chapter combat refresh",
+      "summary": "Refreshed artwork, clearer combat warnings, chapter health and boss checkpoints."
+    },
+    {
+      "version": "2.2",
+      "date": "2026-10-09",
+      "title": "Cyber Runner identity",
+      "summary": "Introduced the Neon Ninja: Cyber Runner name."
+    },
+    {
+      "version": "2.1",
+      "date": "2026-09-24",
+      "title": "Combat feedback",
+      "summary": "Improved combat feedback and the tidal-wave challenge."
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-09-10",
+      "title": "Controls and tutorial clarity",
+      "summary": "Simplified the HUD, controls, tutorials and combo feedback."
     }
   ],
   "sources": {
