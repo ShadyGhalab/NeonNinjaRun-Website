@@ -83,14 +83,5 @@ const recoveryCards = recovery.map((item,index) => ({
   </div>
   <CaptureViewer firstImage={lessons[0].imageUrl} />
   <script is:inline src={base + "mini-demo.js"}></script>
-  <script>
-    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>(".kira-field-card video"));
-    for (const video of videos) {
-      video.addEventListener("play", () => {
-        for (const other of videos) {
-          if (other !== video && !other.paused) other.pause();
-        }
-      });
-    }
-  </script>
+  <script is:inline src={base + "combat-playback.js"}></script>
 </BaseLayout>
