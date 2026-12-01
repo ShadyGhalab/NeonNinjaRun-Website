@@ -1,11 +1,10 @@
-# Neon Ninja Run Website
+# KIRA: Golden Shadow Website
 
-Astro static site for `neonninjarun.com`, built for GitHub Pages.
+Astro static site for `neonninjarun.com`, the canonical site for KIRA: Golden Shadow (formerly Neon Ninja Run), built for GitHub Pages. See [the release and media synchronization notes](docs/kira-release-sync.md).
 
 ## Local setup
 
 ```sh
-cd website
 npm install
 npm run dev
 ```
@@ -13,7 +12,6 @@ npm run dev
 ## Build
 
 ```sh
-cd website
 npm run build
 ```
 

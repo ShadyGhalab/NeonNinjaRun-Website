@@ -709,3 +709,53 @@ html.website-nav-measured{scroll-padding-top:var(--website-nav-offset)}
 .intro-band .feature-strip article strong,.mode-section .mode-card h3{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.3;letter-spacing:-.015em;color:#f4f8ff}
 .intro-band .feature-strip article span,.mode-section .mode-card p{color:#d8e6f4;line-height:1.6;font-size:.95rem;overflow-wrap:anywhere}
 @media(max-width:600px){.hero--home .hero-content h1{font-size:clamp(2.35rem,11vw,3.8rem)}.intro-band .section-heading h2,.mode-section .section-heading h2,.chapter-showcase .section-heading h2{font-size:clamp(1.8rem,8vw,2.7rem)}}
+
+
+/* Golden Shadow identity: release-aligned typography and palette, retaining neon in the game previews. */
+:root{--bg:#100e0b;--bg-2:#17130f;--panel:rgba(25,21,16,.91);--panel-strong:#211b14;--text:#fff8e9;--muted:#c9c0b1;--cyan:#ffcf74;--yellow:#ffe3a3;--line:rgba(255,207,116,.27)}
+html,body{background:#100e0b;color:var(--text)}
+.site-nav{background:rgba(16,14,11,.97);border-bottom-color:#b9914d55}
+.site-nav .brand img{box-shadow:0 0 18px #e6b35a45}
+.site-nav .nav-cta,.button{border-color:#e6b35a99;color:#ffdc94;box-shadow:none}
+.site-nav .nav-links a[href$="#mini-demo"]{border-color:#d6ad6255}
+.site-nav a:focus-visible,.hero-actions a:focus-visible,.kira-combat-card a:focus-visible{outline:3px solid #ffe3a3;outline-offset:4px}
+.hero--golden.hero--home{max-width:1600px;margin:0 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);padding:clamp(126px,12vw,180px) clamp(18px,5vw,72px) 2.6rem;background:radial-gradient(ellipse at 70% 36%,#81551e38,transparent 58%),linear-gradient(135deg,#17110b,#100e0b 60%)}
+.hero--golden.hero--home .hero-shade{display:none}
+.hero--golden.hero--home .hero-content{max-width:100%;min-width:0}
+.hero--golden.hero--home h1{font-family:var(--sans);text-shadow:none;text-transform:none;color:#fff4d8;line-height:.98;letter-spacing:-.05em;overflow-wrap:normal;font-size:clamp(3.2rem,7.5vw,7.8rem)}
+.kira-wordmark{display:block;color:#ffda8b;font-weight:900;letter-spacing:-.08em}
+.kira-colon{color:#ba8b43}
+.kira-submark{display:block;font-size:.57em;line-height:1.04;letter-spacing:-.04em;margin-top:.14em}
+.hero--golden .hero-tagline{color:#eec577;letter-spacing:.025em;line-height:1.4;margin-top:1.4rem}
+.hero--golden .hero-copy{color:#e6dbca;font-size:clamp(1rem,1.6vw,1.25rem);font-weight:500;max-width:48ch}
+.hero--golden .hero-actions{align-items:center;gap:1rem}
+.hero--golden .hero-actions .button--ghost{color:#ffdc94}
+.kira-rebrand{margin-top:1.5rem;max-width:53ch;color:#c9c0b1;font-size:.92rem}
+.kira-hero-visual{margin:0;min-width:0}
+.kira-visual-frame{border:1px solid #efb95980;border-radius:20px;overflow:hidden;background:#080706;box-shadow:0 18px 70px #000b,0 0 45px #e6b35a1a}
+.kira-visual-frame img{width:100%;height:auto;object-fit:contain}
+.kira-hero-visual figcaption{font-size:.82rem;color:#c9c0b1;margin-top:.65rem}
+.hero--golden .hero-stats{grid-column:1/-1;gap:.65rem;margin:0}
+.hero--golden .hero-stats span,.cosmetic-list span{border-color:#d5a85655;color:#ffe4ad;background:#b98a3514}
+.kira-release-band{max-width:1240px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.25rem;margin:0 auto;padding:1.25rem clamp(18px,4vw,40px);background:#201a12;border-block:1px solid #d5a85644}
+.kira-release-band img{border-radius:14px;box-shadow:0 8px 22px #0007}
+.kira-release-band p:not(.eyebrow){font-size:.95rem;margin-top:.3rem}
+.kira-release-band strong{color:#fff3d4}
+.kira-combat{background:radial-gradient(ellipse at top,#62432138,transparent 52%),#100e0b}
+.kira-combat-grid{max-width:1240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin:auto}
+.kira-combat-card{background:#1b1712;border:1px solid #d5a85655;border-radius:16px;overflow:hidden;min-width:0;box-shadow:0 14px 40px #0005}
+.kira-combat-card a{display:block;background:#090807}
+.kira-combat-card img{width:100%;height:auto;object-fit:contain}
+.kira-combat-card>div{padding:1.2rem}
+.kira-combat-card h3{margin:.45rem 0 .6rem;color:#fff4dc;font-size:clamp(1.3rem,2.4vw,1.85rem)}
+.kira-combat-card p:not(.eyebrow){font-size:1rem}
+.kira-practice-link{display:flex;width:fit-content;margin:1.5rem auto 0}
+.kira-worlds{max-width:1240px;padding:0;list-style:none;margin:0 auto 1.5rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.kira-worlds li{border:1px solid #c5a15c4d;border-radius:8px;padding:.7rem .8rem;background:#1f1a13;color:#f4dfb1;font-size:.9rem;overflow-wrap:anywhere}
+.intro-band,.chapter-showcase,.mode-section,.premium-section,.cosmetic-section{background:#100e0b}
+.chapter-showcase .chapter-card,.chapter-showcase .chapter-card:first-child,.feature-strip article,.mode-card{border-color:#d5a85644;background:#1b1712;box-shadow:0 12px 40px #0004}
+.premium-panel{background:linear-gradient(135deg,#50371765,#1c1813);border-color:#d5a85655}
+.premium-grid article:first-child{border-color:#eec57799}
+.site-footer{background:#0b0a08}
+@media(max-width:900px){.hero--golden.hero--home{grid-template-columns:1fr;padding-top:132px;gap:1.5rem}.hero--golden.hero--home .hero-content{grid-row:auto}.kira-release-band{grid-template-columns:auto minmax(0,1fr)}.kira-release-band .button{grid-column:1/-1;justify-self:start}}
+@media(max-width:560px){.hero--golden.hero--home h1{font-size:clamp(3.8rem,17vw,6rem)}.hero--golden .hero-actions{flex-direction:row;align-items:center}.kira-combat-grid{grid-template-columns:1fr}.kira-worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.hero--golden .hero-stats span{font-size:.78rem;padding:.55rem .65rem}}
