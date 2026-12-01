@@ -19,3 +19,29 @@ The following files are byte-identical copies; Git blob SHAs checked after trans
 | public/images/repository-preview/jump-the-slam.png | fastlane/approval/iphone-required-final/interactive-combat/03-jump-the-slam.png | 3efd714ef4169e3c3cc0198d16f2fd0de524f2bb |
 
 The full-size native app icon and launch backdrop returned empty binary payloads through the current connection; use the compiled icon preview for the site and the source marketing poster for the hero. Large final video and storefront screenshots were not transferred. Existing chapter and combat video captures are retained as development previews. Before publishing, review all images in the browser, validate mobile layout and contrast, and test the optional parry exercise, screenshot dialog, local build and links. Manual publishing only; no automatic CI changes. Legal text is preserved except product identity; this is not a legal review.
+
+
+## Ten-round follow-up (2026-12-01)
+
+Public App Store version 2.7 was verified on December 1, 2026. The inspected native project still reports marketing version 2.5; therefore release 2.7 changes are drawn from the public listing rather than attributed to an unverified native source build. The native `Chapter.swift`, `PlayerProgress.swift`, `StoreView.swift`, `ChapterMastery.swift`, `SettingsView.swift` and `AccessibilityManager.swift` supply campaign, purchase, progression and settings details. Full Game is the only offer exposed to new customers in the inspected code; the public listing still contains legacy IAP entries. Do not claim full VoiceOver support or assume all legacy products are removed.
+
+Additional byte-identical assets:
+
+| Website file | Native path under fastlane/approval/ | Git blob SHA |
+|---|---|---|
+| public/images/repository-preview/awakening-grove.png | daylight-store-2026-10-15/delivery/screenshots/en-US/iPhone 17 Pro-03-awakening-grove.png | 140c1cdbdb999b884605acf5cee4fd19f9c52028 |
+| public/images/repository-preview/volcanic-depths.png | daylight-store-2026-10-15/delivery/screenshots/en-US/iPhone 17 Pro-05-volcanic-depths.png | 4787f47eb12c994be0f3666b7a6ab990b1ea35c2 |
+| public/images/repository-preview/sunset-beach.png | daylight-store-2026-10-15/delivery/screenshots/en-US/iPhone 17 Pro-01-sunset-beach.png | 2bf36d7eee0a7a829813d334496c69255de4bba4 |
+| public/images/repository-preview/nexus-prime.png | iphone-required-final/enemy-polish/screenshots/en-US/iPhone 17 Pro-02-nexus-prime.png | 9934ce56f521abb4d0d9827b262db8d922a3fdf5 |
+| public/images/repository-preview/boss-checkpoint.png | iphone-required-final/gameplay-flow/03-boss-checkpoint.png | d61504a88d301ada4ddb4cd66ef8a33c615b739b |
+| public/media/dodge-the-shot.mp4 | iphone-required-final/interactive-combat/01-dodge-the-shot.mp4 | b3d56002dc8f66dc3c9e0b9e950b365dc07ea9ed |
+| public/media/parry-counter.mp4 | iphone-required-final/interactive-combat/04-parry-counter.mp4 | 981c63c0d1d3b74864499e21b40915dfedcc4ebc |
+| public/media/boss-rhythm.mp4 | iphone-required-final/interactive-combat/06-boss-rhythm.mp4 | 135b32305d661579d5237106e1d6862dcba6f137 |
+
+## Local review checklist
+
+- Run `npm ci`, `npm run check:build`, and `npm run preview`.
+- At 320, 390, 768, 1024 and 1440 px, check headline wrapping, navigation, arc cards, chapter gallery, clips, guide and FAQ.
+- Use keyboard only to test the menu, 11-image gallery, enlarged image scroll, Escape and focus restoration; exercise untimed and timed browser practice.
+- Verify visual content, audio/captions and public suitability of all development previews. Preview clips require deliberate playback, are muted by default, and have short written summaries. Audio and captions have not been independently reviewed.
+- Confirm iPhone/iPad App Store links, correct regional purchase offer and privacy/support content. Manual publishing only.

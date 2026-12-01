@@ -15,7 +15,25 @@ const {
 
 const base = import.meta.env.BASE_URL;
 const siteUrl = game.site;
-const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
+const canonicalUrl = new URL(Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/", siteUrl).href;
+const isHome = Astro.url.pathname === "/";
+const gameSchema = {
+  "@context": "https://schema.org",
+  "@type": ["VideoGame", "MobileApplication"],
+  name: game.name,
+  alternateName: game.formerName,
+  url: siteUrl,
+  description: "Ninja action adventure for iPhone and iPad with a story campaign, tactical combat and boss encounters.",
+  image: siteUrl + "/images/kira-app-icon.png",
+  operatingSystem: game.requirements.iphone + "; " + game.requirements.ipad,
+  applicationCategory: "GameApplication",
+  genre: ["Action", "Adventure"],
+  softwareVersion: game.release.version,
+  downloadUrl: game.appStoreUrl,
+  inLanguage: "en",
+  publisher: { "@type": "Organization", name: game.publisher },
+  sameAs: [game.appStoreUrl]
+};
 const shareImageUrl = `${siteUrl}/${image}`;
 const appStoreUrl = game.appStoreUrl;
 ---
@@ -32,9 +50,12 @@ const appStoreUrl = game.appStoreUrl;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={game.name} />
     <meta property="og:image" content={shareImageUrl} />
+    {image === "images/kira-preview-poster.jpg" && <><meta property="og:image:alt" content="KIRA: Golden Shadow development marketing preview" /><meta name="twitter:image:alt" content="KIRA: Golden Shadow development marketing preview" /></>}
     {image === "images/neon-city.png" && <><meta property="og:image:width" content="2868" /><meta property="og:image:height" content="1320" /><meta property="og:image:alt" content="KIRA: Golden Shadow neon city artwork" /><meta name="twitter:image:alt" content="KIRA: Golden Shadow neon city artwork" /></>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -44,6 +65,7 @@ const appStoreUrl = game.appStoreUrl;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(gameSchema)} />}
     <title>{title}</title>
   </head>
   <body>
@@ -58,7 +80,7 @@ const appStoreUrl = game.appStoreUrl;
         <a href={`${base}#combat`}>Combat</a>
         <a href={`${base}#mini-demo`}>Try it</a>
         <a href={`${base}#chapters`}>Chapters</a>
-        <a href={`${base}#modes`}>Modes</a>
+        <a href={`${base}guide/`}>Player guide</a>
         <a href={`${base}support/`}>Support</a>
       </div>
       <a class="nav-cta" href={appStoreUrl} target="_blank" rel="noopener">App Store</a>
@@ -75,6 +97,8 @@ const appStoreUrl = game.appStoreUrl;
       </div>
       <div class="footer-links">
         <a href={`${base}support/`}>Support</a>
+        <a href={`${base}guide/`}>Player guide</a>
+        <a href={`${base}updates/`}>Updates</a>
         <a href={`${base}privacy/`}>Privacy</a>
         <a href={`${base}terms/`}>Terms</a>
         <a href={appStoreUrl} target="_blank" rel="noopener">App Store</a>

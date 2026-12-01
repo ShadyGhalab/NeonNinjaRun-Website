@@ -105,3 +105,10 @@
 #kira-shot-viewer [data-shot-enlarged=true] img[data-shot-image]{display:block;width:150%;max-width:none;height:auto;max-height:none;object-fit:contain;margin:0}
 #kira-shot-viewer .shot-detail-tools select:focus-visible,#kira-shot-viewer [data-shot-enlarged=true]:focus-visible{outline:3px solid #65f7ff;outline-offset:3px}
 @media(max-width:480px){#kira-shot-viewer .shot-detail-tools{grid-template-columns:minmax(0,1fr)}#kira-shot-viewer .shot-zoom-button{width:100%}#kira-shot-viewer [data-shot-enlarged=true]{max-height:55vh;max-height:55dvh}}
+
+
+/* Golden Shadow clip gallery: keep native imagery intact and defer video downloads. */
+.kira-clips.combat-motion{display:block;background:radial-gradient(ellipse at 50% 10%,#62432138,transparent 58%),#100e0b;border-color:#d5a85644}.kira-clips>div:first-child{max-width:1180px;margin:0 auto 1.5rem}.kira-clips>div:first-child>p:not(.eyebrow){max-width:70ch}.kira-clip-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.kira-clip{min-width:0;margin:0;background:#1b1712;border:1px solid #d5a85655;border-radius:14px;overflow:hidden}.kira-clips .kira-clip video{width:100%;height:auto;aspect-ratio:2.17 / 1;object-fit:contain;display:block;background:#080706;border:0;border-bottom:1px solid #d5a85644;border-radius:0;box-shadow:none}.kira-clip figcaption{padding:1rem}.kira-clip h3{font-size:1.15rem;line-height:1.35;color:#fff4dc}.kira-clips .kira-clip p{font-size:.9rem;line-height:1.55;margin:.6rem 0 0}
+.download-paths{--path-bg:#16120e;--path-card:#211b14;--path-accent:#ffcf74;--path-ink:#f3e7d4;--path-line:#b28a485f}.download-paths .download-path-card,.download-related a{box-shadow:none}.kira-shot-viewer .shot-detail-tools select{max-width:100%}
+@media(max-width:900px){.kira-clip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kira-clip-grid{grid-template-columns:1fr}}
