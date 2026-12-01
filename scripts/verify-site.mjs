@@ -12,7 +12,7 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/repository-preview/crystal-caverns-early.png",
@@ -20,6 +20,7 @@ const assets = [
   "training.js",
   "gallery-filter.js",
   "skin-filter.js",
+  "enemy-filter.js",
   "combat-playback.js",
   "images/repository-preview/compact-retry.png",
   "images/repository-preview/nexus-prime-early.png",
@@ -98,6 +99,23 @@ for(const skin of skins) {
 }
 check(branches.length===3 && branches.reduce((total,branch)=>total+branch.skills.length,0)===20 && new Set(branches.flatMap(branch=>branch.skills.map(skill=>skill[0]))).size===20,"Three branches and twenty unique native skills");
 check(read("src/pages/cosmetics.astro").includes("skin-filter.js") && home.includes("featuredSkins"),"Skin showcase and homepage discovery");
+const bestiary = JSON.parse(read("src/data/enemies.json"));
+const enemyIds = new Set(bestiary.enemies.map(enemy=>enemy.id));
+const roleIds = new Set(bestiary.roles.map(role=>role.id));
+const movementIds = new Set(bestiary.enemies.map(enemy=>enemy.movement));
+check(bestiary.enemies.length===35 && enemyIds.size===35 && roleIds.size===7 && movementIds.size===4, "35 native enemy types, seven roles and four movement types");
+check(bestiary.rosters.length===20 && bestiary.rosters.every(roster=>roster.length>0 && new Set(roster).size===roster.length && roster.every(id=>enemyIds.has(id))), "Twenty valid reinforcement rosters");
+check(bestiary.roles.every(role=>clips.some(clip=>clip.file===role.clip)&&scenarios[role.scenario-1]?.clip===role.clip), "Every role has a related combat clip and academy scenario");
+for(const enemy of bestiary.enemies){
+  check(roleIds.has(enemy.role) && enemy.description && enemy.sourcePath && /^[0-9a-f]{40}$/.test(enemy.sha),"Enemy metadata "+enemy.id);
+  check(JSON.stringify(enemy.chapters)===JSON.stringify(bestiary.rosters.flatMap((roster,index)=>roster.includes(enemy.id)?[index+1]:[])),"Chapter associations "+enemy.id);
+  const bytes=readFileSync(resolve(root,"public",enemy.image));
+  const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  check(sha===enemy.sha,"Native enemy sprite Git hash "+enemy.id);
+  assets.push(enemy.image);
+}
+check(read("src/pages/enemies.astro").includes("enemy-filter.js") && read("src/components/EnemyCard.astro").includes("data-enemy-card"), "Enemy directory and progressive filters");
+check([home,layout,combatPage,campaignPage,training].every(content=>content.includes("enemies/")), "Enemy field guide discovery across five surfaces");
 check(assets.every(asset => existsSync(resolve(root,"public",asset))), "All referenced native gallery files exist");
 check(routes.every(route => read("public/sitemap.xml").includes(game.site+route)), "Sitemap includes all public pages");
 check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots advertises sitemap");
@@ -129,6 +147,9 @@ if (process.argv.includes("--dist")) {
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
   for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
   for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
+  const enemyHtml=read("dist/enemies/index.html");
+  for(const enemy of bestiary.enemies) check(enemyHtml.includes('id="enemy-'+enemy.id+'"'),"Enemy anchor "+enemy.id);
+  for(let id=1;id<=20;id++) check(enemyHtml.includes('id="roster-'+id+'"'),"Roster anchor "+id);
   for(const skin of skins) check(read("dist/cosmetics/index.html").includes('id="skin-'+skin.id+'"'),"Skin anchor "+skin.id);
   for(const branch of branches) check(read("dist/progression/index.html").includes('id="skills-'+branch.id+'"'),"Skill branch anchor "+branch.id);
   for(const mode of modes) check(read("dist/modes/index.html").includes('id="mode-'+mode.id+'"'),"Play mode anchor "+mode.id);

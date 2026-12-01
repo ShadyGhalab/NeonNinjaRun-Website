@@ -1,0 +1,663 @@
+{
+  "source": "d14ff8eac444861c9e650a55943354d56659c0e8",
+  "roles": [
+    {
+      "id": "frontline",
+      "name": "Frontline",
+      "lesson": "Read the rush and counter during recovery. Use the actual warning to choose parry, dodge or jump.",
+      "clip": "parry-counter",
+      "scenario": 4
+    },
+    {
+      "id": "skirmisher",
+      "name": "Skirmisher",
+      "lesson": "Wait for the committed blade attack; look for the recovery opening.",
+      "clip": "parry-counter",
+      "scenario": 4
+    },
+    {
+      "id": "ranged",
+      "name": "Ranged",
+      "lesson": "Keep moving and watch the aim line. Some opponents have special defenses.",
+      "clip": "dodge-the-shot",
+      "scenario": 1
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "lesson": "Watch for healing and interrupt the healer when safe.",
+      "clip": "break-the-guard",
+      "scenario": 2
+    },
+    {
+      "id": "diver",
+      "name": "Diver",
+      "lesson": "Let the attack commit, then move out of its path.",
+      "clip": "dodge-the-shot",
+      "scenario": 1
+    },
+    {
+      "id": "emplacement",
+      "name": "Emplacement",
+      "lesson": "Read targeting warnings and move away from the shot or beam.",
+      "clip": "dodge-the-shot",
+      "scenario": 1
+    },
+    {
+      "id": "controller",
+      "name": "Controller",
+      "lesson": "Leave the marked danger zone before attempting a counter.",
+      "clip": "timed-hazards",
+      "scenario": 5
+    }
+  ],
+  "enemies": [
+    {
+      "id": "forest-sprite",
+      "name": "Forest Sprite",
+      "role": "ranged",
+      "movement": "grounded",
+      "description": "Wood creature that throws seeds.",
+      "homeChapter": 1,
+      "chapters": [
+        1,
+        3,
+        10
+      ],
+      "image": "images/enemies/forest-sprite.png",
+      "sha": "743b4de820432d73d28fdc60f25832fa3a4bf87d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_forest_sprite.imageset/enemy_forest_sprite.png"
+    },
+    {
+      "id": "crystal-golem",
+      "name": "Crystal Golem",
+      "role": "frontline",
+      "movement": "grounded",
+      "description": "Armored guardian with a ground slam.",
+      "homeChapter": 2,
+      "chapters": [
+        2
+      ],
+      "image": "images/enemies/crystal-golem.png",
+      "sha": "0f0ac5f53b8421c1f22d3b79f3e514a85d06dcdc",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_crystal_golem.imageset/enemy_crystal_golem.png"
+    },
+    {
+      "id": "corruption-wisp",
+      "name": "Corruption Wisp",
+      "role": "ranged",
+      "movement": "spectral",
+      "description": "Spectral creature that fires corruption bolts.",
+      "homeChapter": 3,
+      "chapters": [
+        3,
+        5,
+        13
+      ],
+      "image": "images/enemies/corruption-wisp.png",
+      "sha": "f800c031ce993a9c8ff2cbabc34ab752ca8dbb9d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_corruption_wisp.imageset/enemy_corruption_wisp.png"
+    },
+    {
+      "id": "water-elemental",
+      "name": "Water Elemental",
+      "role": "controller",
+      "movement": "grounded",
+      "description": "Creates splash damage areas.",
+      "homeChapter": 4,
+      "chapters": [
+        4,
+        14
+      ],
+      "image": "images/enemies/water-elemental.png",
+      "sha": "c38af02d5f3e5f487eab2f85f0ef88ba290450f1",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_water_elemental.imageset/enemy_water_elemental.png"
+    },
+    {
+      "id": "light-guardian",
+      "name": "Light Guardian",
+      "role": "support",
+      "movement": "grounded",
+      "description": "Can heal other enemies.",
+      "homeChapter": 5,
+      "chapters": [
+        5,
+        20
+      ],
+      "image": "images/enemies/light-guardian.png",
+      "sha": "e868ee63da6a821694e1d6adc4fc2ceb90632cc6",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_light_guardian.imageset/enemy_light_guardian.png"
+    },
+    {
+      "id": "cyber-ninja",
+      "name": "Cyber Ninja",
+      "role": "skirmisher",
+      "movement": "grounded",
+      "description": "Ground fighter with a quick dash.",
+      "homeChapter": 6,
+      "chapters": [
+        6,
+        20
+      ],
+      "image": "images/web-demo/cyber-ninja.png",
+      "sha": "09a540c7de2b4cdb8e0d0c00cd41530b3487ec63",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_cyber_ninja.imageset/enemy_cyber_ninja@2x.png"
+    },
+    {
+      "id": "glitch-ghost",
+      "name": "Glitch Ghost",
+      "role": "skirmisher",
+      "movement": "grounded",
+      "description": "Phase-shifting warrior with a grounded strike.",
+      "homeChapter": 7,
+      "chapters": [
+        7
+      ],
+      "image": "images/enemies/glitch-ghost.png",
+      "sha": "1a70aa88379272e68768bf90214ff7b7db74143a",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_glitch_ghost.imageset/enemy_glitch_ghost.png"
+    },
+    {
+      "id": "fire-elemental",
+      "name": "Fire Elemental",
+      "role": "ranged",
+      "movement": "grounded",
+      "description": "Molten golem that throws firebolts.",
+      "homeChapter": 8,
+      "chapters": [
+        8
+      ],
+      "image": "images/enemies/fire-elemental.png",
+      "sha": "b5a13e614a4dd84cb020a907d9575ab428a05954",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_fire_elemental.imageset/enemy_fire_elemental.png"
+    },
+    {
+      "id": "ice-golem",
+      "name": "Ice Golem",
+      "role": "frontline",
+      "movement": "grounded",
+      "description": "Heavy guardian that sends frost waves.",
+      "homeChapter": 9,
+      "chapters": [
+        9
+      ],
+      "image": "images/enemies/ice-golem.png",
+      "sha": "f3ab8c5643ae2dbf77bc23f4cae3afba241af64c",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_ice_golem.imageset/enemy_ice_golem.png"
+    },
+    {
+      "id": "shadow-monk",
+      "name": "Shadow Monk",
+      "role": "skirmisher",
+      "movement": "grounded",
+      "description": "A fighter that counter-attacks.",
+      "homeChapter": 10,
+      "chapters": [
+        10,
+        16
+      ],
+      "image": "images/enemies/shadow-monk.png",
+      "sha": "ef03ab085355d885949e5e8f97eb10a75f40554c",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_shadow_monk.imageset/enemy_shadow_monk.png"
+    },
+    {
+      "id": "holo-guardian",
+      "name": "Holo Guardian",
+      "role": "controller",
+      "movement": "grounded",
+      "description": "Creates holographic copies.",
+      "homeChapter": 11,
+      "chapters": [
+        11
+      ],
+      "image": "images/enemies/holo-guardian.png",
+      "sha": "61b9e70855377b1dd7bb4a5f1e70f18dac222c24",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_holo_guardian.imageset/enemy_holo_guardian.png"
+    },
+    {
+      "id": "void-wraith",
+      "name": "Void Wraith",
+      "role": "skirmisher",
+      "movement": "spectral",
+      "description": "Conceals itself until close.",
+      "homeChapter": 12,
+      "chapters": [
+        12,
+        19
+      ],
+      "image": "images/enemies/void-wraith.png",
+      "sha": "0cb9fe8d4a08e12b661f9e676b10ee64d017c6a6",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_void_wraith.imageset/enemy_void_wraith.png"
+    },
+    {
+      "id": "mutant-beast",
+      "name": "Mutant Beast",
+      "role": "frontline",
+      "movement": "grounded",
+      "description": "Charges with knockback.",
+      "homeChapter": 13,
+      "chapters": [
+        13
+      ],
+      "image": "images/enemies/mutant-beast.png",
+      "sha": "410ed305cc5c70bb72340f07646c36189dfb6e67",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/bio_lab_mutant.imageset/bio_lab_mutant.png"
+    },
+    {
+      "id": "sea-serpent",
+      "name": "Sea Serpent",
+      "role": "controller",
+      "movement": "shoreline",
+      "description": "Surges from a visible pool of tidewater.",
+      "homeChapter": 14,
+      "chapters": [
+        14
+      ],
+      "image": "images/enemies/sea-serpent.png",
+      "sha": "e76322225a3daf9086e698c8aaa4183ba74d7d2d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_sea_serpent.imageset/enemy_sea_serpent.png"
+    },
+    {
+      "id": "thunder-spirit",
+      "name": "Thunder Spirit",
+      "role": "ranged",
+      "movement": "spectral",
+      "description": "Levitates and throws lightning.",
+      "homeChapter": 15,
+      "chapters": [
+        15
+      ],
+      "image": "images/enemies/thunder-spirit.png",
+      "sha": "bee754a1d9ae3f2efbb1b661590f6d3ba3579bdb",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_thunder_spirit.imageset/enemy_thunder_spirit.png"
+    },
+    {
+      "id": "blossom-samurai",
+      "name": "Blossom Samurai",
+      "role": "skirmisher",
+      "movement": "grounded",
+      "description": "Uses blade combo attacks.",
+      "homeChapter": 16,
+      "chapters": [
+        16,
+        20
+      ],
+      "image": "images/web-demo/blossom-samurai.png",
+      "sha": "06d9aed0cfff45d7b38eceebf7ec5cab4ed28206",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/blossom_samurai.imageset/blossom_samurai@2x.png"
+    },
+    {
+      "id": "sand-mummy",
+      "name": "Sand Mummy",
+      "role": "controller",
+      "movement": "grounded",
+      "description": "Summons scarabs.",
+      "homeChapter": 17,
+      "chapters": [
+        17
+      ],
+      "image": "images/enemies/sand-mummy.png",
+      "sha": "e09ed936aff4c2dc3e21ac857f254bc92c1b9657",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/sand_mummy.imageset/sand_mummy.png"
+    },
+    {
+      "id": "quantum-clone",
+      "name": "Quantum Clone",
+      "role": "ranged",
+      "movement": "spectral",
+      "description": "Creates decoys and energy bolts.",
+      "homeChapter": 18,
+      "chapters": [
+        18,
+        20
+      ],
+      "image": "images/enemies/quantum-clone.png",
+      "sha": "6fea18fb524db2cdf8977ae650596d5f3e7a0a4d",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/quantum_clone.imageset/quantum_clone.png"
+    },
+    {
+      "id": "cosmic-horror",
+      "name": "Cosmic Horror",
+      "role": "controller",
+      "movement": "spectral",
+      "description": "Manipulates gravity.",
+      "homeChapter": 19,
+      "chapters": [
+        19
+      ],
+      "image": "images/enemies/cosmic-horror.png",
+      "sha": "dc957a447a09c2cf00c4c5d6f9ee316d8c34111c",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_cosmic_horror.imageset/enemy_cosmic_horror.png"
+    },
+    {
+      "id": "nexus-guardian",
+      "name": "Nexus Guardian",
+      "role": "frontline",
+      "movement": "grounded",
+      "description": "Combines different attack abilities.",
+      "homeChapter": 20,
+      "chapters": [
+        20
+      ],
+      "image": "images/enemies/nexus-guardian.png",
+      "sha": "915bc459894d04cd8283b8e0ab3d6b15e5fa05e1",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/nexus_guardian.imageset/nexus_guardian.png"
+    },
+    {
+      "id": "drone",
+      "name": "Void Drone",
+      "role": "diver",
+      "movement": "propelled",
+      "description": "Fast flying corruption, originally a maintenance drone.",
+      "homeChapter": null,
+      "chapters": [
+        6,
+        9,
+        15
+      ],
+      "image": "images/web-demo/drone.png",
+      "sha": "5d0c484909fce1941b760b6cc4266b4ea50c8fd2",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_drone.imageset/enemy_drone@2x.png"
+    },
+    {
+      "id": "guard-bot",
+      "name": "Guard Bot",
+      "role": "frontline",
+      "movement": "grounded",
+      "description": "Durable ground-based security corruption.",
+      "homeChapter": null,
+      "chapters": [
+        6,
+        8
+      ],
+      "image": "images/enemies/guard-bot.png",
+      "sha": "21043be9af5e01e07e703875e4f3c1bf89ae81b7",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_guard_bot.imageset/enemy_guard_bot.png"
+    },
+    {
+      "id": "turret",
+      "name": "Turret",
+      "role": "emplacement",
+      "movement": "grounded",
+      "description": "Stationary corrupted defense system.",
+      "homeChapter": null,
+      "chapters": [
+        6
+      ],
+      "image": "images/enemies/turret.png",
+      "sha": "2d4b50048fa99403060cdfc6d7fdfc2fd83adfa1",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_turret.imageset/enemy_turret.png"
+    },
+    {
+      "id": "seeker",
+      "name": "Seeker",
+      "role": "diver",
+      "movement": "propelled",
+      "description": "Tracks the player's height.",
+      "homeChapter": null,
+      "chapters": [
+        2,
+        4
+      ],
+      "image": "images/enemies/seeker.png",
+      "sha": "070c9f8f4220dfdb9b4469f07075e06946492cf4",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_seeker.imageset/enemy_seeker.png"
+    },
+    {
+      "id": "shield-bot",
+      "name": "Shield Bot",
+      "role": "frontline",
+      "movement": "grounded",
+      "description": "Heavy armored opponent with a guarded approach. Look for recovery counters or ground-pound openings.",
+      "homeChapter": null,
+      "chapters": [
+        6
+      ],
+      "image": "images/enemies/shield-bot.png",
+      "sha": "57380944a97166768d1eaeb4ea74a4cd677e50e5",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_shield_bot.imageset/enemy_shield_bot.png"
+    },
+    {
+      "id": "laser-turret",
+      "name": "Laser Turret",
+      "role": "emplacement",
+      "movement": "grounded",
+      "description": "Charges a beam and signals its aim.",
+      "homeChapter": null,
+      "chapters": [
+        6,
+        11
+      ],
+      "image": "images/enemies/laser-turret.png",
+      "sha": "61ab8a3f440cdb2b165026551ae8eb3034c3e5d5",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_laser_turret.imageset/enemy_laser_turret.png"
+    },
+    {
+      "id": "bomber-drone",
+      "name": "Bomber Drone",
+      "role": "diver",
+      "movement": "propelled",
+      "description": "Drops payloads that leave ground hazards.",
+      "homeChapter": null,
+      "chapters": [
+        6
+      ],
+      "image": "images/enemies/bomber-drone.png",
+      "sha": "2c35ad6444d44d69f7bef41dbeb482005c8bb70a",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_bomber_drone.imageset/enemy_bomber_drone.png"
+    },
+    {
+      "id": "phase-walker",
+      "name": "Phase Walker",
+      "role": "skirmisher",
+      "movement": "spectral",
+      "description": "Phases between lanes.",
+      "homeChapter": null,
+      "chapters": [
+        7,
+        18
+      ],
+      "image": "images/enemies/phase-walker.png",
+      "sha": "3456ee2eaecf6e6307f8c7acbef6b3062f49f4a5",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_phase_walker.imageset/enemy_phase_walker.png"
+    },
+    {
+      "id": "sniper-bot",
+      "name": "Sniper Bot",
+      "role": "emplacement",
+      "movement": "grounded",
+      "description": "Long-range opponent with a targeting warning.",
+      "homeChapter": null,
+      "chapters": [
+        6
+      ],
+      "image": "images/enemies/sniper-bot.png",
+      "sha": "47897bf107eee3ac181cb21e882e40d475c8e6bf",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_sniper_bot.imageset/enemy_sniper_bot.png"
+    },
+    {
+      "id": "healer-bot",
+      "name": "Healer Bot",
+      "role": "support",
+      "movement": "propelled",
+      "description": "Can restore health to nearby corruption forces.",
+      "homeChapter": null,
+      "chapters": [
+        6,
+        11
+      ],
+      "image": "images/enemies/healer-bot.png",
+      "sha": "71a10b8b60139ca25832fa04cfb9b4504ab47cdc",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_healer_bot.imageset/enemy_healer_bot.png"
+    },
+    {
+      "id": "mirror-bot",
+      "name": "Mirror Bot",
+      "role": "ranged",
+      "movement": "grounded",
+      "description": "Reflects spirit energy; do not assume ordinary parry responses will work.",
+      "homeChapter": null,
+      "chapters": [
+        6,
+        18
+      ],
+      "image": "images/enemies/mirror-bot.png",
+      "sha": "231bc530875c9fb36db4af3305d66d057d201a49",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_mirror_bot.imageset/enemy_mirror_bot.png"
+    },
+    {
+      "id": "swarm-drone",
+      "name": "Swarm Drone",
+      "role": "diver",
+      "movement": "propelled",
+      "description": "Individually fragile but can appear in groups.",
+      "homeChapter": null,
+      "chapters": [
+        6
+      ],
+      "image": "images/enemies/swarm-drone.png",
+      "sha": "75327a59e238a6fe9217fd9be289082d2fab2ce8",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_swarm_drone.imageset/enemy_swarm_drone.png"
+    },
+    {
+      "id": "gravity-bot",
+      "name": "Gravity Bot",
+      "role": "controller",
+      "movement": "propelled",
+      "description": "Creates gravity distortions that disrupt movement.",
+      "homeChapter": null,
+      "chapters": [
+        18,
+        19
+      ],
+      "image": "images/enemies/gravity-bot.png",
+      "sha": "b901532a1ceca4d7333a7ce653cf1e4c0c43fb28",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_gravity_bot.imageset/enemy_gravity_bot.png"
+    },
+    {
+      "id": "stealth-assassin",
+      "name": "Stealth Assassin",
+      "role": "skirmisher",
+      "movement": "grounded",
+      "description": "Masks its presence until it approaches.",
+      "homeChapter": null,
+      "chapters": [
+        12
+      ],
+      "image": "images/enemies/stealth-assassin.png",
+      "sha": "c277e75c4eafad5cbf56b00ce7306f4fa9c3cfd6",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_stealth_assassin.imageset/enemy_stealth_assassin.png"
+    },
+    {
+      "id": "berserker",
+      "name": "Berserker",
+      "role": "frontline",
+      "movement": "grounded",
+      "description": "Can become faster and more dangerous when damaged.",
+      "homeChapter": null,
+      "chapters": [
+        6
+      ],
+      "image": "images/enemies/berserker.png",
+      "sha": "c85c173f6dd83c29680eb6ec8d1e902b88936d1f",
+      "sourcePath": "Neon Ninja Run/Assets.xcassets/Enemies/enemy_berserker.imageset/enemy_berserker.png"
+    }
+  ],
+  "rosters": [
+    [
+      "forest-sprite"
+    ],
+    [
+      "crystal-golem",
+      "seeker"
+    ],
+    [
+      "corruption-wisp",
+      "forest-sprite"
+    ],
+    [
+      "water-elemental",
+      "seeker"
+    ],
+    [
+      "light-guardian",
+      "corruption-wisp"
+    ],
+    [
+      "cyber-ninja",
+      "guard-bot",
+      "drone",
+      "shield-bot",
+      "turret",
+      "laser-turret",
+      "bomber-drone",
+      "sniper-bot",
+      "healer-bot",
+      "mirror-bot",
+      "swarm-drone",
+      "berserker"
+    ],
+    [
+      "glitch-ghost",
+      "phase-walker"
+    ],
+    [
+      "fire-elemental",
+      "guard-bot"
+    ],
+    [
+      "ice-golem",
+      "drone"
+    ],
+    [
+      "shadow-monk",
+      "forest-sprite"
+    ],
+    [
+      "holo-guardian",
+      "laser-turret",
+      "healer-bot"
+    ],
+    [
+      "void-wraith",
+      "stealth-assassin"
+    ],
+    [
+      "mutant-beast",
+      "corruption-wisp"
+    ],
+    [
+      "sea-serpent",
+      "water-elemental"
+    ],
+    [
+      "thunder-spirit",
+      "drone"
+    ],
+    [
+      "blossom-samurai",
+      "shadow-monk"
+    ],
+    [
+      "sand-mummy"
+    ],
+    [
+      "quantum-clone",
+      "phase-walker",
+      "gravity-bot",
+      "mirror-bot"
+    ],
+    [
+      "cosmic-horror",
+      "void-wraith",
+      "gravity-bot"
+    ],
+    [
+      "nexus-guardian",
+      "cyber-ninja",
+      "light-guardian",
+      "blossom-samurai",
+      "quantum-clone"
+    ]
+  ]
+}
