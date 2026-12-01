@@ -12,7 +12,7 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/repository-preview/crystal-caverns-early.png",
@@ -22,6 +22,7 @@ const assets = [
   "skin-filter.js",
   "enemy-filter.js",
   "hazard-filter.js",
+  "boss-filter.js",
   "combat-playback.js",
   "images/repository-preview/compact-retry.png",
   "images/repository-preview/nexus-prime-early.png",
@@ -131,6 +132,20 @@ for (const h of atlas.hazards) {
   assets.push(h.image);
 }
 check(read("src/pages/hazards.astro").includes("hazard-filter.js"),"Hazard atlas progressive filtering");
+const bosses = JSON.parse(read("src/data/bosses.json"));
+const signatureIds = new Set(bosses.signatures.map(s=>s.id));
+check(bosses.chapters.length===19 && bosses.chapters.every((c,i)=>c.chapter===i+2 && c.name && c.tactic),"19 named chapter bosses");
+check(bosses.chapters.filter(c=>c.identity).length===14 && signatureIds.size===7 && bosses.minis.length===4,"14 champions, seven signatures and four mini-bosses");
+for(const c of bosses.chapters){
+  if(!c.identity) continue;
+  const i=c.identity;
+  check(signatureIds.has(i.signature) && i.attacks.length>=2 && i.attacks.every(a=>["wave","volley","columns","dash"].includes(a)) && i.cue,"Champion attack metadata "+c.chapter);
+  const bytes=readFileSync(resolve(root,"public",i.image));
+  const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  check(sha===i.sha,"Champion creature artwork "+c.chapter);
+}
+check(read("src/pages/bosses.astro").includes("boss-filter.js"),"Boss directory progressive enhancement");
+check([home,layout,combatPage,campaignPage,training].every(content=>content.includes("bosses/")),"Boss guide discovery across five surfaces");
 check(routes.every(route => read("public/sitemap.xml").includes(game.site+route)), "Sitemap includes all public pages");
 check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots advertises sitemap");
 check(layout.includes("application/ld+json") && layout.includes("game.appStoreId"), "SEO structured data and Smart App Banner");
@@ -161,6 +176,10 @@ if (process.argv.includes("--dist")) {
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
   for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
   for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
+  const bossHtml=read("dist/bosses/index.html");
+  for(const c of bosses.chapters) check(bossHtml.includes('id="boss-'+c.chapter+'"'),"Boss anchor "+c.chapter);
+  for(const s of bosses.signatures) check(bossHtml.includes('id="signature-'+s.id+'"'),"Signature anchor "+s.id);
+  for(const m of bosses.minis) check(bossHtml.includes('id="mini-'+m.id+'"'),"Mini-boss anchor "+m.id);
   const hazardHtml=read("dist/hazards/index.html");
   for(const hazard of atlas.hazards) check(hazardHtml.includes('id="hazard-'+hazard.id+'"'),"Hazard anchor "+hazard.id);
   for(let id=1;id<=20;id++) check(hazardHtml.includes('id="pool-'+id+'"'),"Pool anchor "+id);

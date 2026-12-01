@@ -54,7 +54,7 @@ const names = new Map(catalog.hazards.map(h=>[h.id,h.name]));
     </section>
     <section class="kira-guide-section" id="hazard-practice"><p class="eyebrow">04 / Untimed practice</p><h2>Recognize the obstacle, recall the response.</h2><p>Study the original sprite, decide what you would do, then reveal the native hint. No timer, account or game progress is involved.</p>
       <div class="kira-enemy-role-grid">{examples.map(h=><article class="kira-enemy-role hazard-practice-card"><img src={base+h.image} alt={h.name} loading="lazy" decoding="async" /><h3>{h.name}</h3><p>What does the native avoidance hint recommend?</p><details><summary>Reveal answer</summary><p>{h.hint}</p><a href={"#hazard-"+h.id}>Read the atlas entry</a></details></article>)}</div>
-      <div class="kira-links"><a class="button button--ghost" href={base+"combat/#lesson-timed-hazards"}>Watch timed hazards</a><a href={base+"training/"}>Open combat academy</a><a href={base+"enemies/"}>Explore enemy roles</a></div>
+      <div class="kira-links"><a class="button button--ghost" href={base+"combat/#lesson-timed-hazards"}>Watch timed hazards</a><a href={base+"training/"}>Open combat academy</a><a href={base+"enemies/"}>Explore enemy roles</a><a href={base+"bosses/"}>Prepare for chapter bosses</a></div>
     </section>
   </div>
   <script is:inline src={base+"hazard-filter.js"}></script>
