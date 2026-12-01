@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Dodge a ranged attack",
+    "file": "dodge-the-shot",
+    "image": "dodge-the-shot.png",
+    "text": "Watch the warning and move clear of the incoming shot.",
+    "category": "Movement"
+  },
+  {
+    "title": "Break the guard",
+    "file": "break-the-guard",
+    "image": "break-the-guard.png",
+    "text": "Recognize a guarded opponent and look for the opportunity to respond.",
+    "category": "Attack"
+  },
+  {
+    "title": "Jump over a slam",
+    "file": "jump-the-slam",
+    "image": "jump-the-slam.png",
+    "text": "Read the ground-attack warning and time your movement.",
+    "category": "Movement"
+  },
+  {
+    "title": "Parry and counter",
+    "file": "parry-counter",
+    "image": "parry-counter.png",
+    "text": "Watch for the opening and respond when the enemy commits.",
+    "category": "Defense"
+  },
+  {
+    "title": "Read timed hazards",
+    "file": "timed-hazards",
+    "image": "timed-hazards.png",
+    "text": "Pay attention to environmental timing as well as enemy warnings.",
+    "category": "Traversal"
+  },
+  {
+    "title": "Learn the boss rhythm",
+    "file": "boss-rhythm",
+    "image": "boss-rhythm.png",
+    "text": "Recognize attack patterns and choose the moment to counter.",
+    "category": "Bosses"
+  }
+]

@@ -30,5 +30,13 @@
   {
     "question": "How can I get help with missing progress?",
     "answer": "Check your Apple Account and the in-game iCloud sync status. Avoid resetting or reinstalling until you have contacted support. Include your app version, device and the last chapter or save you remember."
+  },
+  {
+    "question": "What are the first two free chapters?",
+    "answer": "Awakening Grove and Crystal Caverns are the first two story chapters in the native campaign. Complete chapter objectives as you progress."
+  },
+  {
+    "question": "Where can I see the full campaign and bosses?",
+    "answer": "The campaign directory lists all 20 chapters and four arcs. Optional chapter disclosures contain boss names and mechanics from the inspected native source, which may change between app versions."
   }
 ]

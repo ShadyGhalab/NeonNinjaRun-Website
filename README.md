@@ -28,3 +28,7 @@ In GitHub, enable:
 - Custom domain: `neonninjarun.com`
 
 Update `public/app-ads.txt` with the real AdMob publisher ID before launch.
+
+## Gameplay pages
+
+The campaign and combat directories at `/campaign/` and `/combat/` are generated from `src/data/game.json` and `src/data/combat.json`. Native chapter mechanics and boss names are spoiler disclosures. New clips must have matching stills, documented provenance, and explicit playback. Check the public store before updating the displayed release date or compatibility.

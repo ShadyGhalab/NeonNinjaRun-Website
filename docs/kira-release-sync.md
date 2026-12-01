@@ -45,3 +45,19 @@ Additional byte-identical assets:
 - Use keyboard only to test the menu, 11-image gallery, enlarged image scroll, Escape and focus restoration; exercise untimed and timed browser practice.
 - Verify visual content, audio/captions and public suitability of all development previews. Preview clips require deliberate playback, are muted by default, and have short written summaries. Audio and captions have not been independently reviewed.
 - Confirm iPhone/iPad App Store links, correct regional purchase offer and privacy/support content. Manual publishing only.
+
+## Rounds 21–30 (December 1, 2026)
+
+App Store version 2.7 was released November 20, 2026. The US listing showed Action, 236.4 MB, 9+, and 22 languages when checked. Native `Chapter.swift` supplied the chapter mechanics and boss labels; these are hidden as optional spoilers. Touch controls were checked against `TouchControlsOverlay.swift`. Do not treat development footage as the final store trailer.
+
+| Website asset | Native source under fastlane/approval/iphone-required-final/ | Verified Git blob |
+|---|---|---|
+| public/images/repository-preview/break-the-guard.png | interactive-combat/02-break-the-guard.png | 1320e32f9d0c0a1771707f4f183da81bb8baf17b |
+| public/images/repository-preview/timed-hazards.png | interactive-combat/05-timed-hazards.png | 4771cbcf4ffc5dbdafeb774f97ddfc90fc1704d7 |
+| public/media/break-the-guard.mp4 | interactive-combat/02-break-the-guard.mp4 | 34b840246d33b2c6db30d16048c19628340f95db |
+| public/media/jump-the-slam.mp4 | interactive-combat/03-jump-the-slam.mp4 | 8511989bc5f2c9b6739f6c478efa27e719719a9c |
+| public/media/timed-hazards.mp4 | interactive-combat/05-timed-hazards.mp4 | db2ea592c650b6cc15668dbf31702f6224097713 |
+| public/images/repository-preview/three-hearts.png | gameplay-flow/01-full-health.png | 98420c204b7490442f78dde003cc6ff4bd09177e |
+| public/images/repository-preview/hit-recovery.png | gameplay-flow/02-recovery.png | 7a18e20a948bc442ac52769d90459dc437918a73 |
+
+The eye-laser image did not transfer; no placeholder or unverified image was added. Full browser/build checks remain required before publication.
