@@ -1,0 +1,236 @@
+{
+  "source": "RunModifiersManager.swift; UpgradeManager.swift",
+  "modifiers": [
+    {
+      "id": "fragile",
+      "name": "Fragile",
+      "group": "difficulty",
+      "description": "Take 50% more damage from all sources",
+      "difficulty": 2,
+      "reward": 25,
+      "conflicts": [],
+      "unlock": ""
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm",
+      "group": "difficulty",
+      "description": "Enemies spawn 30% more frequently",
+      "difficulty": 2,
+      "reward": 30,
+      "conflicts": [],
+      "unlock": ""
+    },
+    {
+      "id": "elite",
+      "name": "Elite",
+      "group": "difficulty",
+      "description": "All enemies have 25% more health",
+      "difficulty": 3,
+      "reward": 35,
+      "conflicts": [],
+      "unlock": ""
+    },
+    {
+      "id": "famine",
+      "name": "Famine",
+      "group": "difficulty",
+      "description": "50% fewer orbs drop from enemies",
+      "difficulty": 1,
+      "reward": 20,
+      "conflicts": [],
+      "unlock": ""
+    },
+    {
+      "id": "speed-demon",
+      "name": "Speed Demon",
+      "group": "difficulty",
+      "description": "Game speed increased by 20%",
+      "difficulty": 3,
+      "reward": 40,
+      "conflicts": [],
+      "unlock": ""
+    },
+    {
+      "id": "no-heal",
+      "name": "No Heal",
+      "group": "difficulty",
+      "description": "Cannot regenerate health or collect health pickups",
+      "difficulty": 3,
+      "reward": 35,
+      "conflicts": [],
+      "unlock": ""
+    },
+    {
+      "id": "one-shot",
+      "name": "One Shot",
+      "group": "difficulty",
+      "description": "Die instantly from any damage",
+      "difficulty": 5,
+      "reward": 100,
+      "conflicts": [],
+      "unlock": "Complete 10 successful runs with 3+ modifiers"
+    },
+    {
+      "id": "berserker",
+      "name": "Berserker",
+      "group": "playstyle",
+      "description": "Deal 50% more damage but cannot parry",
+      "difficulty": 2,
+      "reward": 25,
+      "conflicts": [
+        "pacifist"
+      ],
+      "unlock": ""
+    },
+    {
+      "id": "pacifist",
+      "name": "Pacifist",
+      "group": "playstyle",
+      "description": "Can only damage enemies with parry counters",
+      "difficulty": 4,
+      "reward": 75,
+      "conflicts": [
+        "berserker"
+      ],
+      "unlock": "Complete a successful run without offensive actions"
+    },
+    {
+      "id": "airborne",
+      "name": "Airborne",
+      "group": "playstyle",
+      "description": "Take damage while touching the ground",
+      "difficulty": 4,
+      "reward": 60,
+      "conflicts": [
+        "grounded"
+      ],
+      "unlock": "Reach 5000m in a single run"
+    },
+    {
+      "id": "grounded",
+      "name": "Grounded",
+      "group": "playstyle",
+      "description": "Take damage while in the air",
+      "difficulty": 3,
+      "reward": 40,
+      "conflicts": [
+        "airborne"
+      ],
+      "unlock": ""
+    },
+    {
+      "id": "marathon",
+      "name": "Marathon",
+      "group": "playstyle",
+      "description": "No checkpoints – run must be completed in one attempt",
+      "difficulty": 2,
+      "reward": 30,
+      "conflicts": [],
+      "unlock": "Complete all chapters"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "starting-spirit",
+      "name": "Starting Spirit",
+      "description": "Start each run with bonus spirit energy",
+      "maxLevel": 3,
+      "baseCost": 500,
+      "bonusPerLevel": 10,
+      "unit": "spirit"
+    },
+    {
+      "id": "power-up-duration",
+      "name": "Power-Up Duration",
+      "description": "Power-ups last longer",
+      "maxLevel": 3,
+      "baseCost": 750,
+      "bonusPerLevel": 10,
+      "unit": "% duration"
+    },
+    {
+      "id": "spirit-regen",
+      "name": "Spirit Regen",
+      "description": "Spirit energy regenerates faster",
+      "maxLevel": 3,
+      "baseCost": 600,
+      "bonusPerLevel": 0.5,
+      "unit": "spirit/sec"
+    },
+    {
+      "id": "starting-shield",
+      "name": "Starting Shield",
+      "description": "Start each run with a protective shield",
+      "maxLevel": 1,
+      "baseCost": 2000,
+      "bonusPerLevel": 1,
+      "unit": "shield"
+    },
+    {
+      "id": "combo-window",
+      "name": "Combo Window",
+      "description": "More time to chain combo attacks",
+      "maxLevel": 2,
+      "baseCost": 800,
+      "bonusPerLevel": 0.1,
+      "unit": "s"
+    },
+    {
+      "id": "orb-magnet",
+      "name": "Orb Magnet",
+      "description": "Attract orbs from further away",
+      "maxLevel": 3,
+      "baseCost": 400,
+      "bonusPerLevel": 50,
+      "unit": "range units"
+    },
+    {
+      "id": "critical-chance",
+      "name": "Critical Chance",
+      "description": "Chance for critical damage on attacks",
+      "maxLevel": 3,
+      "baseCost": 1000,
+      "bonusPerLevel": 5,
+      "unit": "percentage points"
+    },
+    {
+      "id": "dash-distance",
+      "name": "Dash Distance",
+      "description": "Teleport dash travels further",
+      "maxLevel": 2,
+      "baseCost": 900,
+      "bonusPerLevel": 25,
+      "unit": "distance units"
+    }
+  ],
+  "presets": [
+    {
+      "id": "orb-route",
+      "label": "Famine trial",
+      "description": "Practice with reduced enemy orb drops.",
+      "ids": [
+        "famine"
+      ]
+    },
+    {
+      "id": "crowd-control",
+      "label": "Crowd control",
+      "description": "More enemies with higher health.",
+      "ids": [
+        "swarm",
+        "elite"
+      ]
+    },
+    {
+      "id": "three-trials",
+      "label": "Three trials",
+      "description": "Three initially available modifiers for planning a multi-modifier run.",
+      "ids": [
+        "fragile",
+        "swarm",
+        "famine"
+      ]
+    }
+  ]
+}
