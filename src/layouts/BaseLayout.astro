@@ -19,20 +19,43 @@ const canonicalUrl = new URL(Astro.url.pathname.endsWith("/") ? Astro.url.pathna
 const isHome = Astro.url.pathname === "/";
 const gameSchema = {
   "@context": "https://schema.org",
-  "@type": ["VideoGame", "MobileApplication"],
-  name: game.name,
-  alternateName: game.formerName,
-  url: siteUrl,
-  description: "Ninja action adventure for iPhone and iPad with a story campaign, tactical combat and boss encounters.",
-  image: siteUrl + "/images/kira-app-icon.png",
-  operatingSystem: game.requirements.iphone + "; " + game.requirements.ipad,
-  applicationCategory: "GameApplication",
-  genre: ["Action", "Adventure"],
-  softwareVersion: game.release.version,
-  downloadUrl: game.appStoreUrl,
-  inLanguage: "en",
-  publisher: { "@type": "Organization", name: game.publisher },
-  sameAs: [game.appStoreUrl]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      url: siteUrl + "/",
+      name: game.name,
+      alternateName: game.formerName,
+      inLanguage: "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": siteUrl + "/#webpage",
+      url: siteUrl + "/",
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": siteUrl + "/#website" },
+      mainEntity: { "@id": siteUrl + "/#app" }
+    },
+    {
+      "@type": ["VideoGame", "MobileApplication"],
+      "@id": siteUrl + "/#app",
+      name: game.name,
+      alternateName: game.formerName,
+      url: siteUrl + "/",
+      description,
+      image: siteUrl + "/images/kira-app-icon.png",
+      operatingSystem: game.requirements.iphone + "; " + game.requirements.ipad,
+      applicationCategory: "GameApplication",
+      genre: ["Action", "Adventure"],
+      softwareVersion: game.release.version,
+      installUrl: game.appStoreUrl,
+      downloadUrl: game.appStoreUrl,
+      publisher: { "@type": "Organization", name: game.publisher },
+      sameAs: [game.appStoreUrl]
+    }
+  ]
 };
 const shareImageUrl = `${siteUrl}/${image}`;
 const appStoreUrl = game.appStoreUrl;
@@ -65,7 +88,7 @@ const appStoreUrl = game.appStoreUrl;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-    {isHome && <script type="application/ld+json" set:html={JSON.stringify(gameSchema)} />}
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(gameSchema).replace(/</g, "\\u003c")} />}
     <title>{title}</title>
   </head>
   <body>
