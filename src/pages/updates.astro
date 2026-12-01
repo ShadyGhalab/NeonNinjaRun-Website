@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import game from '../data/game.json';
 const base = import.meta.env.BASE_URL;
 const formatDate = (date: string) => new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"));
+const releases = game.releaseHistory.map((release,index) => ({...release,anchor:"version-" + release.version.split(".").join("-"),isLatest:index===0,displayDate:release.date ? formatDate(release.date) : ""}));
 ---
 <BaseLayout title={`KIRA: Golden Shadow Updates — Version ${game.release.version}`} description="See recent KIRA: Golden Shadow updates, including combat improvements, iPad support and the Golden Shadow rebrand.">
   <section class="legal-hero kira-guide-hero">
@@ -12,7 +13,18 @@ const formatDate = (date: string) => new Intl.DateTimeFormat("en-US",{month:"lon
   </section>
   <div class="kira-guide-body">
     <section class="kira-guide-section" aria-labelledby="release-title"><h2 id="release-title">Recent releases.</h2>
-      <ol class="kira-release-history">{game.releaseHistory.map((release, i) => <li id={"version-"+release.version.replace(/\./g,"-")}><div class="kira-release-number"><strong>{release.version}</strong>{i===0 && <span>Latest verified</span>}{release.date && <time datetime={release.date}>{formatDate(release.date)}</time>}</div><div><h3>{release.title}</h3><p>{release.summary}</p></div></li>)}</ol>
+      <ol class="kira-release-history">
+        {releases.map(release => (
+          <li id={release.anchor}>
+            <div class="kira-release-number">
+              <strong>{release.version}</strong>
+              {release.isLatest && <span>Latest verified</span>}
+              {release.date && <time datetime={release.date}>{release.displayDate}</time>}
+            </div>
+            <div><h3>{release.title}</h3><p>{release.summary}</p></div>
+          </li>
+        ))}
+      </ol>
       <p>For the latest availability, pricing and full release notes, check the <a href={game.appStoreUrl}>App Store listing</a>.</p>
     </section>
   </div>

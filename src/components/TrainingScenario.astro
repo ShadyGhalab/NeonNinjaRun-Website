@@ -1,0 +1,42 @@
+---
+interface Props {
+  anchor: string;
+  number: string;
+  category: string;
+  imageUrl: string;
+  imageLabel: string;
+  question: string;
+  choices: string[];
+  answer: number;
+  explanation: string;
+  radioName: string;
+  clipUrl: string;
+}
+const { anchor, number, category, imageUrl, imageLabel, question, choices, answer, explanation, radioName, clipUrl } = Astro.props;
+const correct = choices[answer];
+---
+<article class="kira-academy-card" id={anchor} data-academy-card>
+  <img src={imageUrl} alt={imageLabel} loading="lazy" decoding="async" />
+  <div class="kira-academy-copy">
+    <p class="eyebrow">Scenario {number} · {category}</p>
+    <h3 tabindex="-1" data-academy-question>{question}</h3>
+    <form data-academy-form data-answer={answer} hidden>
+      <fieldset>
+        <legend class="kira-academy-legend">Choose one response</legend>
+        {choices.map((choice,index) => (
+          <label class="kira-academy-option">
+            <input type="radio" name={radioName} value={index} required />
+            <span>{choice}</span>
+          </label>
+        ))}
+      </fieldset>
+      <button type="submit" class="button button--ghost">Check answer</button>
+      <p class="kira-academy-feedback" role="status" aria-live="polite" data-academy-feedback></p>
+    </form>
+    <details class="kira-academy-explanation">
+      <summary>Read the explanation</summary>
+      <p><strong>{correct}</strong> — {explanation}</p>
+    </details>
+    <a class="kira-academy-link" href={clipUrl}>Watch the matching development clip</a>
+  </div>
+</article>

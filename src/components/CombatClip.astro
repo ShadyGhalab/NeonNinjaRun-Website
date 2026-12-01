@@ -1,0 +1,27 @@
+---
+interface Props {
+  anchor: string;
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  videoUrl: string;
+  practiceUrl: string;
+}
+const { anchor, number, category, title, description, imageUrl, videoUrl, practiceUrl } = Astro.props;
+const label = title + " development clip";
+---
+<figure id={anchor} class="kira-field-card">
+  <video controls muted playsinline preload="none" aria-label={label} poster={imageUrl}>
+    <source src={videoUrl} type="video/mp4" />
+    Playback unavailable. Read the description below.
+  </video>
+  <figcaption>
+    <p class="eyebrow">{number} / {category}</p>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <a class="combat-capture" href={imageUrl}>Open still capture</a>
+    <a href={practiceUrl}>Try the matching question</a>
+  </figcaption>
+</figure>
