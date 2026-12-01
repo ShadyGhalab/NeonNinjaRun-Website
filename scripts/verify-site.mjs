@@ -12,7 +12,7 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/","/pickups/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/repository-preview/crystal-caverns-early.png",
@@ -23,6 +23,7 @@ const assets = [
   "enemy-filter.js",
   "hazard-filter.js",
   "boss-filter.js",
+  "pickup-filter.js",
   "combat-playback.js",
   "images/repository-preview/compact-retry.png",
   "images/repository-preview/nexus-prime-early.png",
@@ -146,6 +147,17 @@ for(const c of bosses.chapters){
 }
 check(read("src/pages/bosses.astro").includes("boss-filter.js"),"Boss directory progressive enhancement");
 check([home,layout,combatPage,campaignPage,training].every(content=>content.includes("bosses/")),"Boss guide discovery across five surfaces");
+const pickupCatalog=JSON.parse(read("src/data/pickups.json"));
+const pickupList=pickupCatalog.pickups;
+check(pickupList.length===17 && new Set(pickupList.map(p=>p.id)).size===17,"17 unique native pickups");
+check(["orb","common","rare","legendary"].every((r,i)=>pickupList.filter(p=>p.rarity===r).length===[2,6,6,3][i]),"Native pickup rarity groups");
+check(pickupCatalog.rarities.filter(r=>r.weight!==null).map(r=>r.weight).join(",")==="55,35,10","Native base power-up selector weights");
+check(pickupList.filter(p=>p.kind==="timed").length===12 && pickupList.filter(p=>p.kind==="hit").length===2 && pickupList.filter(p=>p.kind==="instant").length===3,"Timed, hit-limited and instant pickup counts");
+check(pickupList.every(p=>Number.isInteger(p.points)&&p.points>0&&p.effect&&p.sourcePath&&p.duration>=0&&(p.kind==="timed")===(p.duration>0)),"Pickup metadata");
+check(pickupCatalog.drills.length===6 && pickupCatalog.drills.every(d=>pickupList.some(p=>p.id===d.id)),"Six native pickup drills");
+for(const p of pickupList){const bytes=readFileSync(resolve(root,"public",p.image));const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");check(sha===p.sha,"Native pickup sprite Git hash "+p.id);assets.push(p.image);}
+check(read("src/pages/pickups.astro").includes("pickup-filter.js"),"Pickup directory progressive filtering");
+check([home,layout,combatPage,training,read("src/pages/guide.astro"),read("src/pages/progression.astro")].every(c=>c.includes("pickups/")),"Pickup discovery across six surfaces");
 check(routes.every(route => read("public/sitemap.xml").includes(game.site+route)), "Sitemap includes all public pages");
 check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots advertises sitemap");
 check(layout.includes("application/ld+json") && layout.includes("game.appStoreId"), "SEO structured data and Smart App Banner");
@@ -176,6 +188,10 @@ if (process.argv.includes("--dist")) {
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
   for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
   for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
+  const pickupHtml=read("dist/pickups/index.html");
+  for(const p of pickupList) check(pickupHtml.includes('id="pickup-'+p.id+'"'),"Pickup anchor "+p.id);
+  for(const d of pickupCatalog.drills) check(pickupHtml.includes('id="pickup-drill-'+d.id+'"'),"Pickup drill anchor "+d.id);
+  for(const id of ["pickup-rarity","pickup-directory","pickup-duration","pickup-score","pickup-practice"]) check(pickupHtml.includes('id="'+id+'"'),"Pickup guide section "+id);
   const bossHtml=read("dist/bosses/index.html");
   for(const c of bosses.chapters) check(bossHtml.includes('id="boss-'+c.chapter+'"'),"Boss anchor "+c.chapter);
   for(const s of bosses.signatures) check(bossHtml.includes('id="signature-'+s.id+'"'),"Signature anchor "+s.id);
