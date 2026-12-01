@@ -7,15 +7,15 @@ interface Props {
 
 const {
   title,
-  description = "Neon Ninja Run is a fast landscape arcade runner starring Kira, with neon chapters, parry combat, boss fights, premium cosmetics, Game Center achievements, and offline-friendly play.",
-  image = "images/neon-city.png"
+  description = "KIRA: Golden Shadow is a ninja action adventure for iPhone and iPad, with tactical combat, vivid story worlds, boss fights, unlockable cosmetics and Game Center.",
+  image = "images/kira-preview-poster.jpg"
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
 const siteUrl = "https://neonninjarun.com";
 const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
 const shareImageUrl = `${siteUrl}/${image}`;
-const appStoreUrl = "https://apps.apple.com/us/app/neon-ninja-run/id6766583123";
+const appStoreUrl = "https://apps.apple.com/us/app/kira-golden-shadow/id6766583123";
 ---
 
 <!doctype html>
@@ -24,21 +24,21 @@ const appStoreUrl = "https://apps.apple.com/us/app/neon-ninja-run/id6766583123";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#060711" />
+    <meta name="theme-color" content="#100e0b" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="apple-itunes-app" content="app-id=6766583123" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Neon Ninja Run" />
+    <meta property="og:site_name" content="KIRA: Golden Shadow" />
     <meta property="og:image" content={shareImageUrl} />
-    {image === "images/neon-city.png" && <><meta property="og:image:width" content="2868" /><meta property="og:image:height" content="1320" /><meta property="og:image:alt" content="Neon Ninja Run neon city artwork" /><meta name="twitter:image:alt" content="Neon Ninja Run neon city artwork" /></>}
+    {image === "images/neon-city.png" && <><meta property="og:image:width" content="2868" /><meta property="og:image:height" content="1320" /><meta property="og:image:alt" content="KIRA: Golden Shadow neon city artwork" /><meta name="twitter:image:alt" content="KIRA: Golden Shadow neon city artwork" /></>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImageUrl} />
-    <link rel="icon" type="image/png" href={`${base}images/app-icon.png`} />
+    <link rel="icon" type="image/png" href={`${base}images/kira-app-icon.png`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -48,13 +48,13 @@ const appStoreUrl = "https://apps.apple.com/us/app/neon-ninja-run/id6766583123";
     <a class="ui-skip-link" href="#site-content">Skip to content</a>
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="brand" href={`${base}`}>
-        <img src={`${base}images/app-icon.png`} alt="" width="36" height="36" />
-        <span>Neon Ninja Run</span>
+        <img src={`${base}images/kira-app-icon.png`} alt="" width="36" height="36" />
+        <span>KIRA: Golden Shadow</span>
       </a>
       <button type="button" class="website-menu-toggle" id="website-menu-toggle" aria-controls="website-primary-links" aria-expanded="false" hidden>Explore menu</button>
       <div class="nav-links" id="website-primary-links">
+        <a href={`${base}#combat`}>Combat</a>
         <a href={`${base}#mini-demo`}>Try it</a>
-        <a href={`${base}#download-paths-title`}>Ways to play</a>
         <a href={`${base}#chapters`}>Chapters</a>
         <a href={`${base}#modes`}>Modes</a>
         <a href={`${base}support/`}>Support</a>
@@ -68,8 +68,8 @@ const appStoreUrl = "https://apps.apple.com/us/app/neon-ninja-run/id6766583123";
 
     <footer class="site-footer">
       <div>
-        <strong>Neon Ninja Run</strong>
-        <p>Fast action arcade running in neon worlds.</p>
+        <strong>KIRA: Golden Shadow</strong>
+        <p>Ninja action adventure for iPhone and iPad. Formerly Neon Ninja Run.</p>
       </div>
       <div class="footer-links">
         <a href={`${base}support/`}>Support</a>
