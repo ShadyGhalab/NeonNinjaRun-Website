@@ -12,7 +12,7 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/","/pickups/","/run-planner/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/","/bosses/","/pickups/","/run-planner/","/events/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/repository-preview/crystal-caverns-early.png",
@@ -26,6 +26,8 @@ const assets = [
   "pickup-filter.js",
   "run-planner.js",
   "run-planner-math.mjs",
+  "events.js",
+  "events-math.mjs",
   "combat-playback.js",
   "images/repository-preview/compact-retry.png",
   "images/repository-preview/nexus-prime-early.png",
@@ -164,6 +166,10 @@ const planner=JSON.parse(read("src/data/run-planner.json"));
 check(planner.modifiers.length===12&&planner.upgrades.length===8,"Native run modifier and upgrade counts");
 check([home,layout,read("src/pages/modes.astro"),read("src/pages/progression.astro"),read("src/pages/pickups.astro")].every(c=>c.includes("run-planner/")),"Planner discovery across five surfaces");
 check(read("src/pages/run-planner.astro").includes("run-planner.js"),"Run planner progressive enhancement");
+const eventCatalog=JSON.parse(read("src/data/events.json"));
+check(eventCatalog.events.length===8&&eventCatalog.events.flatMap(e=>e.milestones).length===24&&eventCatalog.challenges.length===10&&eventCatalog.challenges.filter(c=>c.weekly).length===5,"Native event, milestone and challenge counts");
+check([home,layout,read("src/pages/modes.astro"),read("src/pages/progression.astro"),read("src/pages/run-planner.astro")].every(c=>c.includes("events/")),"Events discovery across five surfaces");
+check(read("src/pages/events.astro").includes("events.js"),"Event planner progressive enhancement");
 check(routes.every(route => read("public/sitemap.xml").includes(game.site+route)), "Sitemap includes all public pages");
 check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots advertises sitemap");
 check(layout.includes("application/ld+json") && layout.includes("game.appStoreId"), "SEO structured data and Smart App Banner");
@@ -194,6 +200,10 @@ if (process.argv.includes("--dist")) {
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
   for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
   for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
+  const eventHtml=read("dist/events/index.html");
+  for(const e of eventCatalog.events){check(eventHtml.includes('id="event-'+e.id+'"'),"Event anchor "+e.id);for(const m of e.milestones)check(eventHtml.includes('id="milestone-'+m.id+'"'),"Milestone anchor "+m.id);}
+  for(const c of eventCatalog.challenges)check(eventHtml.includes('id="challenge-'+c.id+'"'),"Challenge anchor "+c.id);
+  for(const id of ["event-calendar","event-directory","milestone-planner","challenge-types","challenge-calculator","reward-rules"])check(eventHtml.includes('id="'+id+'"'),"Events section "+id);
   const plannerHtml=read("dist/run-planner/index.html");
   for(const m of planner.modifiers) check(plannerHtml.includes('id="modifier-'+m.id+'"'),"Modifier anchor "+m.id);
   for(const u of planner.upgrades) check(plannerHtml.includes('id="upgrade-'+u.id+'"'),"Upgrade anchor "+u.id);

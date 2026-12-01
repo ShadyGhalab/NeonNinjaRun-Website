@@ -2,7 +2,7 @@ name: Publish KIRA — one-time requested release
 
 # Explicit one-time publish request. Only adding/changing this exact file on main can start it.
 # Ordinary source pushes and pull requests cannot trigger this workflow.
-# Explicit requested rounds 121–130: publish native run modifier and upgrade planner.
+# Explicit requested rounds 131–140: publish native weekly events and challenge planner.
 on:
   push:
     branches:
