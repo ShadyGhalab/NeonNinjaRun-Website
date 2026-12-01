@@ -11,9 +11,12 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/"];
 const assets = [
   "images/kira-app-icon.png",
+  "images/repository-preview/crystal-caverns-early.png",
+  "images/repository-preview/neon-city-early.png",
+  "training.js",
   "images/kira-preview-poster.jpg",
   "images/repository-preview/awakening-grove.png",
   "images/repository-preview/volcanic-depths.png",
@@ -51,7 +54,16 @@ const campaignPage = read("src/pages/campaign.astro");
 const combatPage = read("src/pages/combat.astro");
 check(campaignPage.includes("game.campaign.arcs.map") && campaignPage.includes("<details>"), "Campaign directory uses native metadata and hides spoilers");
 check(!/<video[^>]*\bautoplay\b/i.test(combatPage) && /<video[^>]*preload="none"/.test(combatPage), "Combat clips require deliberate playback");
-check(home.indexOf('id="kira-shot-viewer"') >= 0 && home.lastIndexOf('src={base + "mini-demo.js"}') > home.indexOf('id="kira-shot-viewer"'), "Gallery script is loaded after dialog markup");
+const viewer = read("src/components/CaptureViewer.astro");
+const media = read("src/pages/media.astro");
+const training = read("src/pages/training.astro");
+const captures = JSON.parse(read("src/data/captures.json"));
+const scenarios = JSON.parse(read("src/data/training.json"));
+check(viewer.includes('id="kira-shot-viewer"') && home.includes("<CaptureViewer") && home.lastIndexOf("mini-demo.js") > home.indexOf("<CaptureViewer") && media.includes("<CaptureViewer") && media.lastIndexOf("mini-demo.js") > media.indexOf("<CaptureViewer"),"Shared gallery dialog loads before script");
+check(captures.length === 8 && new Set(captures.map(c=>c.id)).size === captures.length && captures.every(c=>chapters.some(ch=>ch.id===c.id&&ch.name===c.name) && existsSync(resolve(root,"public/images",c.image))),"Eight native chapter previews match campaign metadata");
+check(captures.filter(c=>c.early).length===2,"Earlier artwork labeled separately");
+check(scenarios.length===clips.length && new Set(scenarios.map(s=>s.clip)).size===clips.length && scenarios.every(s=>clips.some(c=>c.file===s.clip)&&s.choices.length===3&&Number.isInteger(s.answer)&&s.answer>=0&&s.answer<s.choices.length&&s.explanation),"Six valid combat training scenarios");
+check(training.includes("data-academy-form") && training.includes("<details") && !read("public/training.js").includes("localStorage"),"Progressive, browser-only combat training");
 check(read("public/mini-demo.js").includes(".chapter-capture, .combat-capture"), "Combat and campaign gallery links are included");
 check(!/<video[^>]*\bautoplay\b/i.test(home) && /<video[^>]*preload="none"/.test(home), "Videos do not autoplay and defer loading");
 check(assets.every(asset => existsSync(resolve(root,"public",asset))), "All referenced native gallery files exist");
@@ -76,6 +88,8 @@ if (process.argv.includes("--dist")) {
   }
   for (const asset of assets) check(existsSync(resolve(root,"dist",asset)), "Published asset " + asset);
   for (let id=1; id<=game.campaign.totalChapters; id++) check(read("dist/campaign/index.html").includes('id="chapter-'+id+'"'), "Campaign chapter anchor " + id);
+  for (let i=1;i<=scenarios.length;i++) check(read("dist/training/index.html").includes('id="scenario-'+i+'"'),"Training scenario "+i);
+  check(read("dist/media/index.html").includes('id="kira-shot-viewer"'),"Built media viewer");
   for (const clip of clips) check(read("dist/combat/index.html").includes('id="lesson-'+clip.file+'"'), "Combat lesson anchor "+clip.file);
   for (const anchor of ["combat","chapters","mini-demo","clips","modes","full-game","progression","faq"]) check(read("dist/index.html").includes('id="'+anchor+'"'), "Homepage anchor #"+anchor);
 }

@@ -151,8 +151,8 @@ makePlayGuide(root);
  button.addEventListener('click',async()=>{
    if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
    try{
-     let text=(()=>'I scored '+score+'/5 parries in the Neon Ninja Run browser challenge ('+(get('practice').checked?'untimed practice':get('difficulty').value+' timed mode')+'). Can you match it? Browser exercise, not a native game score.')();
-     const url=new URL(window.location.href);url.search='';url.hash="#mini-demo";text+='\n'+url.href;
+     let text=(()=>'I scored '+score+'/5 parries in the KIRA: Golden Shadow browser challenge ('+(get('practice').checked?'untimed practice':get('difficulty').value+' timed mode')+'). Can you match it? Browser exercise, not a native game score.')();
+     const canonical=document.querySelector('link[rel="canonical"]')?.href||window.location.href;const url=new URL(canonical);url.search='';url.hash="#mini-demo";text+='\n'+url.href;
      if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
      try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
      catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}

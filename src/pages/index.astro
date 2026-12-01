@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaptureViewer from '../components/CaptureViewer.astro';
 import '../styles/mini-demo.css';
 import game from '../data/game.json';
 import faq from '../data/faq.json';
@@ -17,14 +18,7 @@ const highlights = [
   ["Compete your way", "Improve your runs and chase Game Center scores and achievements."]
 ];
 
-const chapters = [
-  { id: 1, name: "Awakening Grove", image: "repository-preview/awakening-grove.png", text: "The opening forest chapter introduces movement and timing." },
-  { id: 8, name: "Volcanic Depths", image: "repository-preview/volcanic-depths.png", text: "A molten world deep beneath the city." },
-  { id: 9, name: "Frozen Tundra", image: "repository-preview/frozen-tundra.png", text: "An icy landscape with its own dangers and challenges." },
-  { id: 14, name: "Sunset Beach", image: "repository-preview/sunset-beach.png", text: "A coastal world caught between daylight and twilight." },
-  { id: 16, name: "Sakura Gardens", image: "repository-preview/sakura-gardens.png", text: "A blossom-filled chapter with distinctive opponents." },
-  { id: 20, name: "Nexus Prime", image: "repository-preview/nexus-prime.png", text: "The closing world of Kira’s campaign." }
-];
+import chapters from '../data/captures.json';
 
 const modes = [
   ["Story", "Clear chapters, unlock lore, and push Kira deeper into the neon world."],
@@ -102,7 +96,7 @@ const progression = [
       <a href="#mini-demo" class="kira-start-card"><img src={base+"images/repository-preview/dodge-the-shot.png"} alt="" loading="lazy" decoding="async" /><div><span class="eyebrow">03 / Practice</span><strong>Try the reflex lab</strong><span>Explore untimed practice or a timed browser challenge.</span><span class="kira-start-arrow" aria-hidden="true">→</span></div></a>
     </div>
     <p class="kira-start-note">Illustrations are native development captures; the optional browser exercise is separate from the native game.</p>
-    <nav class="kira-start-links" aria-label="More game information"><a href="#full-game">Free vs. Full Game</a><a href={base+"guide/"}>Player guide</a><a href={base+"updates/"}>Release notes</a></nav>
+    <nav class="kira-start-links" aria-label="More game information"><a href="#full-game">Free vs. Full Game</a><a href={base+"guide/"}>Player guide</a><a href={base+"updates/"}>Release notes</a><a href={base+"media/"}>Media gallery</a><a href={base+"training/"}>Combat academy</a></nav>
   </section>
 
   <section class="section intro-band">
@@ -136,7 +130,7 @@ const progression = [
         </article>
       ))}
     </div>
-    <div class="kira-action-row"><a class="button button--ghost" href={base + "combat/"}>Explore all six combat lessons</a><a href="#mini-demo">Try the browser reflex lab</a></div>
+    <div class="kira-action-row"><a class="button button--ghost" href={base + "combat/"}>Explore all six combat lessons</a><a href="#mini-demo">Try the browser reflex lab</a><a href={base+"training/"}>Practice combat decisions</a></div>
   </section>
 
   <section class="section chapter-showcase" id="chapters">
@@ -155,13 +149,13 @@ const progression = [
       ))}
     </div>
     <div class="kira-action-row"><a class="button button--ghost" href={base + "campaign/"}>View the complete campaign directory</a></div>
-    <p class="chapter-intro kira-capture-note">Explore six native development captures from different parts of the campaign. Select any image to open the full-size gallery. Visuals may differ from the current release.</p>
+    <p class="chapter-intro kira-capture-note">Explore {chapters.length} native development captures from different parts of the campaign, including two earlier art-direction samples. Select any image to open the full-size gallery. Visuals may differ from the current release.</p>
     <div class="chapter-grid">
       {chapters.map((chapter, index) => (
         <article class={`chapter-card chapter-card--${index + 1}`}>
-          <a class="chapter-capture" href={`${base}images/${chapter.image}`} aria-label={`Open ${chapter.name} screenshot`}><img src={`${base}images/${chapter.image}`} alt={`${chapter.name} gameplay screenshot`} loading="lazy" decoding="async" /></a>
+          <a class="chapter-capture" href={`${base}images/${chapter.image}`} aria-label={`Open ${chapter.name} screenshot`}><img src={`${base}images/${chapter.image}`} alt={`${chapter.name} ${chapter.early ? "earlier native art-direction sample" : "native development capture"}`} loading="lazy" decoding="async" /></a>
           <div>
-            <p>Chapter {String(chapter.id).padStart(2, "0")} / Development capture</p>
+            <p>Chapter {String(chapter.id).padStart(2, "0")} / {chapter.early ? "Earlier art-direction sample" : "Development capture"}</p>
             <h3>{chapter.name}</h3>
             <span>{chapter.text}</span>
           </div>
@@ -280,6 +274,6 @@ const progression = [
       </a>
     </div>
   </section>
-<dialog class="kira-shot-viewer" id="kira-shot-viewer" aria-labelledby="kira-shot-title"><div class="kira-shot-header"><h2 id="kira-shot-title">Gameplay capture</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="kira-shot-stage"><img data-shot-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async" /></div><p data-shot-caption></p><div class="kira-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original href={`${base}images/${chapters[0].image}`}>Open original image</a></div></dialog>
+<CaptureViewer firstImage={base+"images/"+chapters[0].image} />
   <script is:inline src={base + "mini-demo.js"}></script>
 </BaseLayout>

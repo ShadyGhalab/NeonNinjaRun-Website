@@ -7,7 +7,7 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/stamp-release.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "astro": "astro",
-    "check": "node --check public/mini-demo.js && node scripts/verify-site.mjs",
+    "check": "node --check public/mini-demo.js && node --check public/training.js && node scripts/verify-site.mjs",
     "check:build": "npm run check && npm run build && node scripts/verify-site.mjs --dist",
     "verify:public": "node scripts/verify-public-release.mjs"
   },
