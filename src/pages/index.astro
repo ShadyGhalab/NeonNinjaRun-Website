@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/mini-demo.css';
 import game from '../data/game.json';
 import faq from '../data/faq.json';
+import allClips from '../data/combat.json';
 
 const base = import.meta.env.BASE_URL;
 const appStoreUrl = game.appStoreUrl;
@@ -46,11 +47,7 @@ const combatCaptures = [
   { title: "Parry and counter", image: "parry-counter.png", description: "React at the right moment to turn defense into offense." },
   { title: "Find the boss rhythm", image: "boss-rhythm.png", description: "Learn the encounter’s pattern and strike when an opening appears." }
 ];
-const clips = [
-  { title: "Dodge a ranged attack", file: "dodge-the-shot", image: "dodge-the-shot.png", text: "Watch the warning and move clear of the incoming shot." },
-  { title: "Turn defense into a counter", file: "parry-counter", image: "parry-counter.png", text: "Read the attack timing and respond during the opening." },
-  { title: "Learn the boss rhythm", file: "boss-rhythm", image: "boss-rhythm.png", text: "Recognize the boss’s attack pattern before committing to a strike." }
-];
+const clips = [allClips[0], allClips[3], allClips[5]];
 const progression = [
   ["Chapter mastery", "Replay completed chapters to improve your score, combo, perfect parries and completed objectives. Full chapter clears count toward mastery; checkpoint victories advance the story."],
   ["Skills and abilities", "Earn Orbs and Gems as you play, develop skills, and make your build your own."],
@@ -87,15 +84,23 @@ const progression = [
       <figcaption>Native development preview · Actual gameplay and visuals may vary by version.</figcaption>
     </figure>
     <div class="hero-stats" aria-label="Game highlights">
-      <span>{game.campaign.totalChapters} story chapters</span><span>{game.campaign.arcs.length} story arcs</span><span>Skill-based combat</span><span>iPhone &amp; iPad</span>
+      <span>{game.campaign.totalChapters} story chapters</span><span>{game.campaign.arcs.length} story arcs</span><span>{game.campaign.freeChapters} chapters free</span><span>iPhone &amp; iPad</span>
     </div>
   </section>
 
   <section class="kira-release-band" aria-label="Recent release">
     <img src={base + "images/kira-app-icon.png"} alt="" width="64" height="64" decoding="async" />
-    <div><p class="eyebrow">Latest release · Version {game.release.version}</p><p><strong>{game.release.title}</strong> {game.release.summary}</p></div>
+    <div><p class="eyebrow">Latest release · Version {game.release.version} · <time datetime={game.release.date}>Nov 20, 2026</time></p><p><strong>{game.release.title}</strong> {game.release.summary}</p></div>
     <a class="button button--ghost" href={base + "updates/"}>What's new</a>
   </section>
+
+  <nav class="kira-jumpnav" aria-label="Explore the game">
+    <a href="#combat"><strong>Combat</strong><span>Read the fight</span></a>
+    <a href={base + "campaign/"}><strong>Campaign</strong><span>All 20 chapters</span></a>
+    <a href="#mini-demo"><strong>Reflex lab</strong><span>Try parry timing</span></a>
+    <a href="#full-game"><strong>Full Game</strong><span>Free vs. unlocked</span></a>
+    <a href={base + "guide/"}><strong>Player guide</strong><span>Controls and settings</span></a>
+  </nav>
 
   <section class="section intro-band">
     <div class="section-heading section-heading--split">
@@ -128,7 +133,7 @@ const progression = [
         </article>
       ))}
     </div>
-    <a class="button button--ghost kira-practice-link" href="#mini-demo">Practice parrying in the browser</a>
+    <div class="kira-action-row"><a class="button button--ghost" href={base + "combat/"}>Explore all six combat lessons</a><a href="#mini-demo">Try the browser reflex lab</a></div>
   </section>
 
   <section class="section chapter-showcase" id="chapters">
@@ -146,6 +151,7 @@ const progression = [
         </article>
       ))}
     </div>
+    <div class="kira-action-row"><a class="button button--ghost" href={base + "campaign/"}>View the complete campaign directory</a></div>
     <p class="chapter-intro kira-capture-note">Explore six native development captures from different parts of the campaign. Select any image to open the full-size gallery. Visuals may differ from the current release.</p>
     <div class="chapter-grid">
       {chapters.map((chapter, index) => (
@@ -175,7 +181,7 @@ const progression = [
   </section>
 
   <section class="section combat-motion kira-clips" id="clips" aria-labelledby="combat-motion-title">
-    <div><p class="eyebrow">Native combat clips</p><h2 id="combat-motion-title">See the timing in motion.</h2><p>Three short development recordings illustrate different enemy encounters. The written summaries explain the action without requiring video playback.</p><p class="parry-disclaimer">Optional, muted-by-default development previews, not the current App Store trailer. No video autoplays.</p></div>
+    <div><p class="eyebrow">Native combat clips</p><h2 id="combat-motion-title">See the timing in motion.</h2><p>Three selected development recordings illustrate different enemy encounters. The written summaries explain the action without requiring video playback.</p><p class="parry-disclaimer">Optional, muted-by-default development previews, not the current App Store trailer. No video autoplays.</p></div>
     <div class="kira-clip-grid">
       {clips.map(clip => (
         <figure class="kira-clip">
@@ -186,6 +192,7 @@ const progression = [
     </div>
   </section>
 
+  <div class="kira-action-row kira-action-row--spaced"><a class="button button--ghost" href={base + "combat/#clips"}>Watch all six native combat clips</a></div>
   <section class="section mode-section" id="modes">
     <div class="section-heading section-heading--split">
       <div>
@@ -205,6 +212,11 @@ const progression = [
   </section>
 
   <section class="section premium-section" id="full-game">
+    <div class="section-heading"><p class="eyebrow">Choose how to play</p><h2>Start free. Unlock when ready.</h2></div>
+    <div class="kira-offer-grid">
+      <article><p class="eyebrow">Free download</p><h3>First two chapters</h3><p>Begin in Awakening Grove and Crystal Caverns. Learn movement, timing and chapter progression before deciding whether to unlock the rest.</p><a class="button button--ghost" href={game.appStoreUrl}>Try for free</a></article>
+      <article class="kira-offer-full"><p class="eyebrow">One-time Full Game unlock</p><h3>The complete adventure</h3><p>Access all 20 chapters and additional modes and cosmetics as you progress, without ads. Check the in-app Store for your regional price.</p><a class="button" href={game.appStoreUrl}>View the App Store listing</a></article>
+    </div>
     <div class="premium-panel">
       <div>
         <p class="eyebrow">Premium value</p>
@@ -232,8 +244,8 @@ const progression = [
   </section>
 
   <section class="section kira-facts" id="game-facts" aria-labelledby="facts-title">
-    <div class="section-heading section-heading--split"><div><p class="eyebrow">Game information</p><h2 id="facts-title">Built for iPhone and iPad.</h2></div><p>Get the facts before you download. The live App Store listing is the authority for device requirements and regional availability.</p></div>
-    <dl class="kira-fact-grid"><div><dt>iPhone</dt><dd>{game.requirements.iphone}</dd></div><div><dt>iPad</dt><dd>{game.requirements.ipad}</dd></div><div><dt>Game languages</dt><dd>{game.requirements.languages} supported</dd></div><div><dt>App Store age rating</dt><dd>{game.requirements.ageRating}</dd></div></dl>
+    <div class="section-heading section-heading--split"><div><p class="eyebrow">Game information</p><h2 id="facts-title">Built for iPhone and iPad.</h2></div><p>US App Store listing checked December 1, 2026. Download size, requirements and availability can vary by version and storefront.</p></div>
+    <dl class="kira-fact-grid"><div><dt>iPhone</dt><dd>{game.requirements.iphone}</dd></div><div><dt>iPad</dt><dd>{game.requirements.ipad}</dd></div><div><dt>Game languages</dt><dd>{game.requirements.languages} supported</dd></div><div><dt>App Store age rating</dt><dd>{game.requirements.ageRating}</dd></div><div><dt>Category</dt><dd>{game.requirements.category}</dd></div><div><dt>Listed download size</dt><dd>{game.requirements.size}</dd></div></dl>
     <div class="kira-guide-panel"><div><h3>Play with settings that suit you.</h3><p>Explore the native visual, motion and control options, including high contrast, adjustable font size, reduced motion and larger buttons. These are native settings, not a claim of full screen-reader support.</p></div><a class="button button--ghost" href={base + "guide/#accessibility"}>Controls &amp; accessibility guide</a></div>
   </section>
 

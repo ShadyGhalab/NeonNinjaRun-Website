@@ -89,6 +89,7 @@ const appStoreUrl = game.appStoreUrl;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(gameSchema).replace(/</g, "\\u003c")} />}
+    {!isHome && <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage","@id":canonicalUrl+"#webpage",url:canonicalUrl,name:title,description,inLanguage:"en",isPartOf:{"@type":"WebSite","@id":siteUrl+"/#website",url:siteUrl+"/",name:game.name}}).replace(/</g, "\\u003c")} />}
     <title>{title}</title>
   </head>
   <body>
@@ -100,11 +101,11 @@ const appStoreUrl = game.appStoreUrl;
       </a>
       <button type="button" class="website-menu-toggle" id="website-menu-toggle" aria-controls="website-primary-links" aria-expanded="false" hidden>Explore menu</button>
       <div class="nav-links" id="website-primary-links">
-        <a href={`${base}#combat`}>Combat</a>
+        <a href={`${base}combat/`} aria-current={Astro.url.pathname === "/combat/" ? "page" : undefined}>Combat</a>
         <a href={`${base}#mini-demo`}>Try it</a>
-        <a href={`${base}#chapters`}>Chapters</a>
-        <a href={`${base}guide/`}>Player guide</a>
-        <a href={`${base}support/`}>Support</a>
+        <a href={`${base}campaign/`} aria-current={Astro.url.pathname === "/campaign/" ? "page" : undefined}>Campaign</a>
+        <a href={`${base}guide/`} aria-current={Astro.url.pathname === "/guide/" ? "page" : undefined}>Player guide</a>
+        <a href={`${base}support/`} aria-current={Astro.url.pathname === "/support/" ? "page" : undefined}>Support</a>
       </div>
       <a class="nav-cta" href={appStoreUrl} target="_blank" rel="noopener">App Store</a>
     </nav>
@@ -121,6 +122,8 @@ const appStoreUrl = game.appStoreUrl;
       <div class="footer-links">
         <a href={`${base}support/`}>Support</a>
         <a href={`${base}guide/`}>Player guide</a>
+        <a href={`${base}campaign/`}>Campaign</a>
+        <a href={`${base}combat/`}>Combat</a>
         <a href={`${base}updates/`}>Updates</a>
         <a href={`${base}privacy/`}>Privacy</a>
         <a href={`${base}terms/`}>Terms</a>
