@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import catalog from "../data/events.json";
+import "../styles/enemies.css";
+import "../styles/events.css";
+const base = import.meta.env.BASE_URL;
+const total = e => e.milestones.reduce((a,m)=>a+m.reward,0);
+const format = n => new Intl.NumberFormat("en-US").format(n);
+const weekly = catalog.challenges.filter(c=>c.weekly);
+const dailyOnly = catalog.challenges.filter(c=>!c.weekly);
+const challengeExample = (c,d,period) => ({target:c.baseTarget*d*(period==="weekly"?5:1),reward:Math.trunc((c.baseReward+d*25)*(period==="weekly"?3:1)*[0,1,1.5,2][d])});
+---
+<BaseLayout title="KIRA: Golden Shadow — Weekly Events and Daily Challenge Planner" description="Explore eight native weekly events and 24 milestones, estimate ISO-week rotation, plan event progress and calculate randomized daily and weekly challenge rewards.">
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Live-game reference · Offline planning</p><h1>Make every run count.</h1><p>Choose an objective, understand the reward and prepare for the next challenge. Explore native event milestones, rotating bonuses and daily or weekly challenge targets.</p>
+    <div class="kira-links"><a class="button" href="#event-calendar">Explore the event rotation</a><a class="button button--ghost" href="#challenge-calculator">Calculate challenge rewards</a><a href={base+"run-planner/"}>Plan upgrades</a></div>
+    <div class="event-stats"><div><strong>8</strong><span>weekly event types</span></div><div><strong>24</strong><span>event milestones</span></div><div><strong>10</strong><span>challenge types</span></div></div>
+    <p class="kira-enemy-note">Independent reference tools based on the inspected native source. The website does not connect to your account, know your active challenges or grant orbs. Check the installed game for actual availability, dates and progress.</p>
+  </section>
+  <div class="kira-guide-body kira-enemy-body">
+    <nav class="kira-guide-nav" aria-label="Events and challenges sections"><a href="#event-calendar">Rotation</a><a href="#event-directory">Event directory</a><a href="#milestone-planner">Milestone planner</a><a href="#challenge-types">Challenge types</a><a href="#challenge-calculator">Reward calculator</a><a href="#reward-rules">Reward rules</a></nav>
+    <section class="kira-guide-section" id="event-calendar">
+      <p class="eyebrow">01 / Weekly rotation</p><h2>Look ahead to the next event.</h2><p>The native manager uses local ISO weeks, starting on Monday. It selects the event at index (ISO week number modulo 8) in its event list. The estimator uses the date you enter; a saved native event or a different device time zone may disagree, especially near a rollover.</p>
+      <div class="event-tool" data-calendar-tool hidden>
+        <label for="event-date">Choose a local calendar date</label><div class="event-input-row"><input type="date" id="event-date" min="1900-01-01" max="2099-12-31" /><button type="button" class="button button--ghost" data-date-today>Use browser date</button><button type="button" class="button button--ghost" data-date-next>Next ISO week</button></div>
+        <div class="event-highlight" role="status" aria-live="polite" aria-atomic="true"><p class="eyebrow" data-week-label>Estimated rotation</p><h3 data-week-event>Choose a date</h3><p data-week-range></p><p data-week-next></p></div>
+        <div class="kira-links"><button type="button" class="button" data-plan-week>Plan this event</button><a data-week-details href="#event-directory">Read event details</a></div>
+      </div>
+      <div class="event-rotation">{catalog.events.map((e,i)=><a href={"#event-"+e.id}><span>Remainder {i}</span><strong>{e.name}</strong></a>)}</div>
+    </section>
+    <section class="kira-guide-section" id="event-directory">
+      <p class="eyebrow">02 / Event reference</p><h2>Eight native events. Three goals each.</h2><p>Bonus values are specific to their event rules; they are not all score multipliers. Milestone rewards below are base orb amounts, separate from ongoing gameplay bonuses.</p>
+      <div class="kira-enemy-grid">{catalog.events.map(e=><article class="kira-enemy-role event-card" id={"event-"+e.id}><div class="kira-enemy-tags"><span>{e.progressMode==="best"?"Best result":"Cumulative"}</span><span>{format(total(e))} milestone orbs</span></div><h3>{e.name}</h3><p>{e.description}</p><p class="event-bonus">{e.bonusLabel}</p><p>{e.rule}</p><div class="event-milestones">{e.milestones.map(m=><div id={"milestone-"+m.id} class="event-milestone"><h4>{m.name}</h4><p>{m.description}</p><strong>{format(m.reward)} orbs</strong></div>)}</div><div class="kira-enemy-actions"><button type="button" class="button button--ghost" data-plan-event={e.id} hidden>Plan event</button><a href={base+e.link}>Related guide</a><a href={"#event-"+e.id}>Event link</a></div></article>)}</div>
+    </section>
+    <section class="kira-guide-section" id="milestone-planner">
+      <p class="eyebrow">03 / Manual progress</p><h2>Find your next milestone.</h2><p>Enter an event's recorded progress yourself. For best-result events, use the highest result rather than the sum of your runs. Estimated milestone orbs represent the threshold rewards unlocked by that value, not your actual balance or rewards still owed.</p>
+      <div class="event-tool" data-progress-tool hidden><div class="event-input-row"><label for="event-selection">Event<select id="event-selection">{catalog.events.map(e=><option value={e.id}>{e.name}</option>)}</select></label><label for="event-progress">Recorded progress<input id="event-progress" type="number" min="0" max="1000000000" step="1" value="0" inputmode="numeric" /></label></div><p data-progress-unit></p>
+        <div class="event-stats"><div><strong data-progress-count>0/3</strong><span>thresholds reached</span></div><div><strong data-progress-earned>0</strong><span>threshold reward orbs</span></div><div><strong data-progress-total>0</strong><span>total possible milestone orbs</span></div></div>
+        <div data-progress-rows class="event-progress-rows"></div><p role="status" aria-live="polite" aria-atomic="true" data-progress-status></p><button class="button button--ghost" type="button" data-progress-reset>Reset entered progress</button>
+      </div>
+      <p class="kira-enemy-note">Progress inputs stay in this page only. No account, storage, analytics or game changes are required.</p>
+    </section>
+    <section class="kira-guide-section" id="challenge-types">
+      <p class="eyebrow">04 / Randomized challenges</p><h2>Daily tasks and longer weekly goals.</h2><p>The native challenge manager maintains three active daily slots (Easy, Medium and Hard) and two active weekly slots (Medium and Hard). Daily challenges draw from ten types; weekly challenges draw from five. The selections are random, not predictable from the weekly-event rotation.</p>
+      <div class="event-table-wrap"><table class="event-table"><caption>Native challenge types and Easy daily base targets</caption><thead><tr><th scope="col">Type</th><th scope="col">Target</th><th scope="col">Progress rule</th><th scope="col">Pool</th></tr></thead><tbody>{[...weekly,...dailyOnly].map(c=><tr id={"challenge-"+c.id}><th scope="row">{c.name}</th><td>{format(c.baseTarget)} {c.unit}</td><td>{c.rule}</td><td>{c.weekly?"Daily & weekly":"Daily only"}</td></tr>)}</tbody></table></div>
+    </section>
+    <section class="kira-guide-section" id="challenge-calculator">
+      <p class="eyebrow">05 / Reward planning</p><h2>Calculate a possible challenge.</h2><p>Choose a type, period and difficulty to reproduce the native target and standard orb-reward formula. This tool does not generate an actual in-game challenge.</p>
+      <div class="event-tool" data-challenge-tool hidden><div class="event-input-row"><label for="challenge-period">Period<select id="challenge-period"><option value="daily">Daily</option><option value="weekly">Weekly</option></select></label><label for="challenge-difficulty">Difficulty<select id="challenge-difficulty">{catalog.difficulties.map(d=><option value={d.id}>{d.name}</option>)}</select></label><label for="challenge-type">Challenge type<select id="challenge-type">{catalog.challenges.map(c=><option value={c.id}>{c.name}</option>)}</select></label></div>
+        <div class="event-stats"><div><strong data-challenge-target>—</strong><span data-challenge-unit>Target</span></div><div><strong data-challenge-reward>—</strong><span>standard reward orbs</span></div></div><p data-challenge-explanation role="status" aria-live="polite" aria-atomic="true"></p><a href={base+"run-planner/#upgrade-planner"}>Plan how to spend your orbs</a>
+      </div>
+      <div class="event-table-wrap"><table class="event-table"><caption>Example: Distance challenge, native standard reward</caption><thead><tr><th scope="col">Period</th><th scope="col">Difficulty</th><th scope="col">Distance</th><th scope="col">Orbs</th></tr></thead><tbody>{["daily","weekly"].flatMap(period=>catalog.difficulties.filter(d=>period==="daily"||d.id!==1).map(d=>{const example=challengeExample(catalog.challenges.find(c=>c.id==="distance"),d.id,period);return <tr><td>{period}</td><td>{d.name}</td><td>{format(example.target)}m</td><td>{format(example.reward)}</td></tr>}))}</tbody></table></div>
+    </section>
+    <section class="kira-guide-section" id="reward-rules">
+      <p class="eyebrow">06 / Know the difference</p><h2>Three separate reward systems.</h2>
+      <div class="kira-enemy-role-grid"><article class="kira-enemy-role"><h3>Weekly event milestones</h3><p>The native manager grants milestone rewards when their threshold is reached. Event rotation follows local ISO weeks.</p></article><article class="kira-enemy-role"><h3>Random daily and weekly challenges</h3><p>Daily expiration is at next local midnight; weekly expiration is seven days from the generation day's local midnight. Completed, unclaimed rewards are retained across expiration. Claim earned rewards in the native game.</p></article><article class="kira-enemy-role"><h3>Run modifiers and upgrades</h3><p>Run rewards and score multipliers are separate from the challenge reward formula. Spend orbs on permanent upgrades in the game.</p><a href={base+"run-planner/"}>Run planner</a></article></div>
+      <div class="kira-links"><a class="button button--ghost" href={base+"modes/"}>Compare modes</a><a href={base+"training/"}>Combat academy</a><a href={base+"pickups/"}>Collectible guide</a></div>
+    </section>
+  </div>
+  <script type="application/json" id="event-reference-data" set:html={JSON.stringify(catalog).replace(/</g,"\\u003c")} />
+  <script type="module" is:inline src={base+"events.js"}></script>
+</BaseLayout>

@@ -1,0 +1,403 @@
+{
+  "source": "WeeklyEventManager.swift; ChallengeManager.swift",
+  "events": [
+    {
+      "id": "double_orbs",
+      "name": "Double Orbs Weekend",
+      "description": "All orb rewards are doubled! Stock up on upgrades.",
+      "bonus": 2,
+      "bonusLabel": "2× orb reward multiplier",
+      "unit": "Orbs collected",
+      "progressMode": "cumulative",
+      "rule": "Add the orbs collected in eligible recorded sessions.",
+      "link": "pickups/",
+      "milestones": [
+        {
+          "id": "orbs_1000",
+          "name": "Orb Collector",
+          "description": "Collect 1,000 orbs",
+          "requirement": 1000,
+          "reward": 500
+        },
+        {
+          "id": "orbs_5000",
+          "name": "Orb Hunter",
+          "description": "Collect 5,000 orbs",
+          "requirement": 5000,
+          "reward": 1500
+        },
+        {
+          "id": "orbs_15000",
+          "name": "Orb Master",
+          "description": "Collect 15,000 orbs",
+          "requirement": 15000,
+          "reward": 5000
+        }
+      ]
+    },
+    {
+      "id": "speed_run",
+      "name": "Speed Demon Week",
+      "description": "Complete runs as fast as possible for bonus rewards. Speed bonus multiplier active!",
+      "bonus": 1.5,
+      "bonusLabel": "1.5× configured event bonus",
+      "unit": "Qualifying runs",
+      "progressMode": "cumulative",
+      "rule": "The manager counts a run when duration is under 300 seconds and distance is at least 500m. The configured bonus is not a universal score multiplier.",
+      "link": "modes/",
+      "milestones": [
+        {
+          "id": "speed_1",
+          "name": "Fast Feet",
+          "description": "Complete a run in under 5 minutes",
+          "requirement": 1,
+          "reward": 750
+        },
+        {
+          "id": "speed_3",
+          "name": "Quick Draw",
+          "description": "Complete 3 speed runs",
+          "requirement": 3,
+          "reward": 2000
+        },
+        {
+          "id": "speed_10",
+          "name": "Lightning Runner",
+          "description": "Complete 10 speed runs",
+          "requirement": 10,
+          "reward": 5000
+        }
+      ]
+    },
+    {
+      "id": "combo_bonanza",
+      "name": "Combo Bonanza",
+      "description": "Combo multipliers are increased by 50%. Chain those attacks!",
+      "bonus": 1.5,
+      "bonusLabel": "1.5× combo multiplier",
+      "unit": "Highest combo",
+      "progressMode": "best",
+      "rule": "Only a new best combo advances progress; totals across runs are not added.",
+      "link": "training/",
+      "milestones": [
+        {
+          "id": "combo_50",
+          "name": "Combo Starter",
+          "description": "Reach a 50 combo",
+          "requirement": 50,
+          "reward": 500
+        },
+        {
+          "id": "combo_100",
+          "name": "Combo Expert",
+          "description": "Reach a 100 combo",
+          "requirement": 100,
+          "reward": 1500
+        },
+        {
+          "id": "combo_200",
+          "name": "Combo Master",
+          "description": "Reach a 200 combo",
+          "requirement": 200,
+          "reward": 5000
+        }
+      ]
+    },
+    {
+      "id": "survival_endurance",
+      "name": "Endurance Challenge",
+      "description": "Survival mode waves give double XP. How long can you last?",
+      "bonus": 2,
+      "bonusLabel": "2× survival XP multiplier",
+      "unit": "Highest wave",
+      "progressMode": "best",
+      "rule": "Only a new best survival wave advances event progress.",
+      "link": "modes/",
+      "milestones": [
+        {
+          "id": "wave_10",
+          "name": "Survivor",
+          "description": "Reach wave 10",
+          "requirement": 10,
+          "reward": 750
+        },
+        {
+          "id": "wave_25",
+          "name": "Endurer",
+          "description": "Reach wave 25",
+          "requirement": 25,
+          "reward": 2000
+        },
+        {
+          "id": "wave_50",
+          "name": "Unstoppable",
+          "description": "Reach wave 50",
+          "requirement": 50,
+          "reward": 5000
+        }
+      ]
+    },
+    {
+      "id": "boss_rush",
+      "name": "Boss Rush Week",
+      "description": "Bosses appear more frequently with increased rewards.",
+      "bonus": 1.75,
+      "bonusLabel": "1.5× boss spawn-rate factor; 1.75× boss rewards",
+      "unit": "Bosses defeated",
+      "progressMode": "cumulative",
+      "rule": "Eligible boss defeats accumulate.",
+      "link": "bosses/",
+      "milestones": [
+        {
+          "id": "boss_5",
+          "name": "Boss Hunter",
+          "description": "Defeat 5 bosses",
+          "requirement": 5,
+          "reward": 1000
+        },
+        {
+          "id": "boss_15",
+          "name": "Boss Slayer",
+          "description": "Defeat 15 bosses",
+          "requirement": 15,
+          "reward": 2500
+        },
+        {
+          "id": "boss_30",
+          "name": "Boss Nemesis",
+          "description": "Defeat 30 bosses",
+          "requirement": 30,
+          "reward": 6000
+        }
+      ]
+    },
+    {
+      "id": "no_damage",
+      "name": "Perfect Run",
+      "description": "Complete runs without taking damage for massive bonuses!",
+      "bonus": 3,
+      "bonusLabel": "3× configured no-damage multiplier",
+      "unit": "Qualifying clean runs",
+      "progressMode": "cumulative",
+      "rule": "A qualifying run must have no damage and cover at least 500m.",
+      "link": "combat/#recovery",
+      "milestones": [
+        {
+          "id": "perfect_1",
+          "name": "Untouched",
+          "description": "Complete a no-damage run",
+          "requirement": 1,
+          "reward": 1500
+        },
+        {
+          "id": "perfect_3",
+          "name": "Invincible",
+          "description": "Complete 3 no-damage runs",
+          "requirement": 3,
+          "reward": 4000
+        },
+        {
+          "id": "perfect_5",
+          "name": "Godlike",
+          "description": "Complete 5 no-damage runs",
+          "requirement": 5,
+          "reward": 8000
+        }
+      ]
+    },
+    {
+      "id": "collectible_hunt",
+      "name": "Treasure Hunter",
+      "description": "Rare collectibles spawn more often. Collect them all!",
+      "bonus": 1.5,
+      "bonusLabel": "2× collectible spawn-rate factor in manager",
+      "unit": "Rare or legendary pickups",
+      "progressMode": "cumulative",
+      "rule": "Rare and legendary pickups are recorded; the manager's generic bonus value is 1.5×, distinct from its spawn-rate factor.",
+      "link": "pickups/?rarity=rare#pickup-directory",
+      "milestones": [
+        {
+          "id": "collect_25",
+          "name": "Seeker",
+          "description": "Collect 25 rare items",
+          "requirement": 25,
+          "reward": 600
+        },
+        {
+          "id": "collect_75",
+          "name": "Finder",
+          "description": "Collect 75 rare items",
+          "requirement": 75,
+          "reward": 1800
+        },
+        {
+          "id": "collect_150",
+          "name": "Archivist",
+          "description": "Collect 150 rare items",
+          "requirement": 150,
+          "reward": 5000
+        }
+      ]
+    },
+    {
+      "id": "time_dilation",
+      "name": "Time Lord",
+      "description": "Time dilation lasts 50% longer. Master the flow of time.",
+      "bonus": 1.5,
+      "bonusLabel": "1.5× time dilation duration multiplier",
+      "unit": "Time dilation seconds",
+      "progressMode": "cumulative",
+      "rule": "Recorded whole seconds of time dilation use accumulate.",
+      "link": "pickups/#pickup-time-freeze",
+      "milestones": [
+        {
+          "id": "time_30",
+          "name": "Time Bender",
+          "description": "Use 30 seconds of time dilation",
+          "requirement": 30,
+          "reward": 500
+        },
+        {
+          "id": "time_120",
+          "name": "Time Manipulator",
+          "description": "Use 2 minutes of time dilation",
+          "requirement": 120,
+          "reward": 1500
+        },
+        {
+          "id": "time_300",
+          "name": "Time Lord",
+          "description": "Use 5 minutes of time dilation",
+          "requirement": 300,
+          "reward": 4000
+        }
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "id": "distance",
+      "name": "Distance",
+      "unit": "meters",
+      "progressMode": "cumulative",
+      "rule": "Recorded distance adds across eligible sessions.",
+      "baseTarget": 500,
+      "baseReward": 50,
+      "weekly": true
+    },
+    {
+      "id": "killEnemies",
+      "name": "Enemy defeats",
+      "unit": "enemies",
+      "progressMode": "cumulative",
+      "rule": "Enemy defeats add across eligible sessions.",
+      "baseTarget": 10,
+      "baseReward": 75,
+      "weekly": true
+    },
+    {
+      "id": "collectOrbs",
+      "name": "Orb collection",
+      "unit": "orbs",
+      "progressMode": "cumulative",
+      "rule": "Orbs collected add across eligible sessions.",
+      "baseTarget": 50,
+      "baseReward": 40,
+      "weekly": true
+    },
+    {
+      "id": "achieveCombo",
+      "name": "Combo",
+      "unit": "combo count",
+      "progressMode": "best",
+      "rule": "Tracks highest combo, not a sum.",
+      "baseTarget": 15,
+      "baseReward": 100,
+      "weekly": false
+    },
+    {
+      "id": "perfectKills",
+      "name": "Perfect kills",
+      "unit": "perfect kills",
+      "progressMode": "cumulative",
+      "rule": "Perfect kills add across eligible sessions.",
+      "baseTarget": 5,
+      "baseReward": 125,
+      "weekly": true
+    },
+    {
+      "id": "useAbility",
+      "name": "Ability use",
+      "unit": "uses",
+      "progressMode": "cumulative",
+      "rule": "Recorded ability uses add across eligible sessions.",
+      "baseTarget": 10,
+      "baseReward": 60,
+      "weekly": false
+    },
+    {
+      "id": "surviveTime",
+      "name": "Survival time",
+      "unit": "seconds",
+      "progressMode": "cumulative",
+      "rule": "Recorded whole survival seconds add across eligible sessions.",
+      "baseTarget": 60,
+      "baseReward": 80,
+      "weekly": false
+    },
+    {
+      "id": "defeatBoss",
+      "name": "Boss defeats",
+      "unit": "bosses",
+      "progressMode": "cumulative",
+      "rule": "Recorded boss defeats add across eligible sessions.",
+      "baseTarget": 1,
+      "baseReward": 200,
+      "weekly": true
+    },
+    {
+      "id": "noHit",
+      "name": "No-hit distance",
+      "unit": "meters",
+      "progressMode": "best",
+      "rule": "Only damage-free sessions contribute, using best distance.",
+      "baseTarget": 500,
+      "baseReward": 250,
+      "weekly": false
+    },
+    {
+      "id": "speedRun",
+      "name": "Speed run",
+      "unit": "meters",
+      "progressMode": "best",
+      "rule": "The session update accepts duration at most 60 seconds and records best distance.",
+      "baseTarget": 300,
+      "baseReward": 150,
+      "weekly": false
+    }
+  ],
+  "difficulties": [
+    {
+      "id": 1,
+      "name": "Easy",
+      "rewardMultiplier": 1
+    },
+    {
+      "id": 2,
+      "name": "Medium",
+      "rewardMultiplier": 1.5
+    },
+    {
+      "id": 3,
+      "name": "Hard",
+      "rewardMultiplier": 2
+    }
+  ],
+  "rules": {
+    "weeklyTargetFactor": 5,
+    "weeklyRewardFactor": 3,
+    "difficultyRewardBonus": 25,
+    "dailySlots": 3,
+    "weeklySlots": 2
+  }
+}

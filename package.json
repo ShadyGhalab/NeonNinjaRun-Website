@@ -7,7 +7,7 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/stamp-release.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "astro": "astro",
-    "check": "node --check public/mini-demo.js && node --check public/training.js && node --check public/gallery-filter.js && node --check public/skin-filter.js && node --check public/enemy-filter.js && node --check public/combat-playback.js && node scripts/verify-site.mjs",
+    "check": "node --check public/mini-demo.js && node --check public/training.js && node --check public/gallery-filter.js && node --check public/skin-filter.js && node --check public/enemy-filter.js && node --check public/hazard-filter.js && node --check public/boss-filter.js && node --check public/pickup-filter.js && node --check public/combat-playback.js && node --check public/run-planner.js && node scripts/test-run-planner.mjs && node --check public/events.js && node scripts/test-events.mjs && node scripts/verify-site.mjs",
     "check:build": "npm run check && npm run check:templates && npm run build && node scripts/verify-site.mjs --dist",
     "verify:public": "node scripts/verify-public-release.mjs",
     "check:templates": "node scripts/check-astro-templates.mjs"

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import catalog from "../data/pickups.json";
+import "../styles/enemies.css";
+import "../styles/pickups.css";
+const base = import.meta.env.BASE_URL;
+const label = (id, items) => items.find(i=>i.id===id)?.label ?? id;
+const durationLabel = p => p.kind==="hit" ? (p.id==="mega-shield"?"Up to 3 hits":"Until 1 eligible hit") : p.kind==="instant" ? "Instant" : p.duration+" s base";
+const points = catalog.pickups.filter(p=>p.kind==="timed").sort((a,b)=>b.duration-a.duration);
+const drills = catalog.drills.map(d=>({...d,pickup:catalog.pickups.find(p=>p.id===d.id)}));
+---
+<BaseLayout title="KIRA: Golden Shadow — Collectibles, Orbs and Power-Up Guide" description="Recognize 17 native pickups, compare base durations, learn spirit energy, protection and score multipliers, and practice at your own pace.">
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Spirit sustenance · Native artwork</p>
+    <h1>Collect the light. Master the power.</h1>
+    <p>Every fragment helps Kira survive the Void. Discover the original pickup designs, when they help and how their effects change your run.</p>
+    <div class="kira-links"><a class="button" href="#pickup-directory">Explore all 17 pickups</a><a class="button button--ghost" href="#pickup-score">Learn score multipliers</a><a href="#pickup-practice">Practice recognition</a></div>
+    <div class="pickup-stats"><span><strong>17</strong> collectible types</span><span><strong>15</strong> power-ups</span><span><strong>4</strong> rarity groups</span></div>
+    <p class="kira-enemy-note">Reference from the inspected native game source, not a promise of availability in every released mode. Point values and durations are base values; skills, upgrades, events and gameplay rules can modify them. Artwork is the original four-frame sprite sheet, not a gameplay screenshot.</p>
+  </section>
+  <div class="kira-guide-body kira-enemy-body">
+    <nav class="kira-guide-nav" aria-label="Pickup guide sections"><a href="#pickup-rarity">Rarity</a><a href="#pickup-directory">Directory</a><a href="#pickup-duration">Durations</a><a href="#pickup-score">Scoring</a><a href="#pickup-practice">Practice</a></nav>
+    <section class="kira-guide-section" id="pickup-rarity">
+      <p class="eyebrow">01 / Power sources</p><h2>Four collectible groups.</h2><p>The native random power-up selector uses a 55 / 35 / 10 split across common, rare and legendary groups. Basic orbs are selected separately. These are selection weights, not the probability of finding a pickup during a particular run: story routes, events, active effects and spawn conditions change what appears.</p>
+      <div class="pickup-group-grid">{catalog.rarities.map(g=><article class="kira-enemy-role"><p class="eyebrow">{catalog.pickups.filter(p=>p.rarity===g.id).length} types</p><h3>{g.label}</h3><p class="pickup-weight">{g.weight===null?"Separate orb pool":g.weight+"% base selector weight"}</p><a href={base+"pickups/?rarity="+g.id+"#pickup-directory"}>Browse group</a></article>)}</div>
+    </section>
+    <section class="kira-guide-section" id="pickup-directory">
+      <p class="eyebrow">02 / Native collection</p><h2>Collectible and power-up directory.</h2><p>Recognize the art, compare the effect and use the guide to choose what to prioritize. Each art link opens the complete native sprite sheet.</p>
+      <div class="kira-gallery-filter kira-enemy-filter" data-pickup-filter hidden>
+        <div><label for="pickup-query">Search pickups</label><input id="pickup-query" type="search" placeholder="e.g. shield, score or energy" autocomplete="off" /></div>
+        <div><label for="pickup-rarity-filter">Rarity</label><select id="pickup-rarity-filter"><option value="">All groups</option>{catalog.rarities.map(g=><option value={g.id}>{g.label}</option>)}</select></div>
+        <div><label for="pickup-role-filter">Effect</label><select id="pickup-role-filter"><option value="">All effects</option>{catalog.roles.map(r=><option value={r.id}>{r.label}</option>)}</select></div>
+        <div><label for="pickup-kind-filter">Duration type</label><select id="pickup-kind-filter"><option value="">All durations</option><option value="timed">Timed</option><option value="hit">Hit-limited</option><option value="instant">Instant</option></select></div>
+        <button type="button" class="button button--ghost" data-pickup-reset>Clear filters</button><p role="status" aria-live="polite" aria-atomic="true" data-pickup-count>17 pickups shown.</p>
+      </div>
+      <p data-pickup-empty hidden>No matching pickups. Change the search or filters to try again.</p>
+      <div class="kira-enemy-grid">
+        {catalog.pickups.map(p=><article id={"pickup-"+p.id} class="kira-enemy-card pickup-card" data-pickup-card data-rarity={p.rarity} data-role={p.role} data-kind={p.kind} data-search={[p.name,p.effect,label(p.rarity,catalog.rarities),label(p.role,catalog.roles),durationLabel(p)].join(" ")}>
+          <a class="pickup-art" href={base+p.image} aria-label={"Open "+p.name+" original sprite sheet"}><img src={base+p.image} alt={p.name+" native four-frame pickup artwork"} loading="lazy" decoding="async" /></a>
+          <div class="kira-enemy-copy"><div class="kira-enemy-tags"><span>{label(p.rarity,catalog.rarities)}</span><span>{label(p.role,catalog.roles)}</span></div><h3>{p.name}</h3><dl class="pickup-metrics"><div><dt>Base points</dt><dd>{p.points}</dd></div><div><dt>Effect duration</dt><dd>{durationLabel(p)}</dd></div></dl><div class="kira-enemy-tip"><strong>Effect</strong><p>{p.effect}</p></div><div class="kira-enemy-actions"><a href={"#pickup-"+p.id}>Link to pickup</a></div></div>
+        </article>)}
+      </div>
+    </section>
+    <section class="kira-guide-section" id="pickup-duration">
+      <p class="eyebrow">03 / Timing</p><h2>How long do powers last?</h2><p>Compare the base timed durations below. Shield and Mega Shield use eligible hit limits rather than a timer; orbs and Spirit Surge are immediate. Native skills and upgrades multiply timed durations, and Time Freeze can also be modified by weekly events.</p>
+      <div class="pickup-duration-list">{points.map(p=><div class="pickup-duration-row"><a href={"#pickup-"+p.id}>{p.name}</a><div class="pickup-bar" aria-hidden="true"><span style={"width:"+(p.duration/30*100)+"%"}></span></div><strong>{p.duration} s</strong></div>)}</div>
+      <div class="kira-links"><a href={base+"progression/#skill-tree"}>Explore the skill tree</a><a href={base+"run-planner/"}>Run and upgrade planner</a><a href={base+"combat/#recovery"}>Learn damage recovery</a></div>
+    </section>
+    <section class="kira-guide-section" id="pickup-score">
+      <p class="eyebrow">04 / Score decisions</p><h2>Know what stacks.</h2><p>During pickup scoring, active Double Points multiplies points by 2 and Score Blitz by 5; together they multiply by 10. Orb Doubler adds another factor of 2 for Spirit and Score Orbs only. The native spirit-choice orb multiplier and other scoring rules are separate.</p>
+      <div class="pickup-table-wrap"><table class="pickup-table"><caption>Illustrative pickup score before other game modifiers</caption><thead><tr><th scope="col">Active effects</th><th scope="col">Score Orb (100 base)</th><th scope="col">Spirit Orb (10 base)</th></tr></thead><tbody><tr><th scope="row">None</th><td>100</td><td>10</td></tr><tr><th scope="row">Double Points</th><td>200</td><td>20</td></tr><tr><th scope="row">Score Blitz</th><td>500</td><td>50</td></tr><tr><th scope="row">Both</th><td>1,000</td><td>100</td></tr><tr><th scope="row">Both + Orb Doubler</th><td>2,000</td><td>200</td></tr></tbody></table></div>
+      <div class="kira-guide-panel"><div><h3>What happens to duplicate power-ups?</h3><p>If an eligible power-up is already active, its duplicate converts to immediate points (at least 120 base, or half its base point value rounded down if higher), plus 8 spirit energy capped at maximum. Active point multipliers still apply. The duplicate does not simply restart the timer.</p></div></div>
+    </section>
+    <section class="kira-guide-section" id="pickup-practice">
+      <p class="eyebrow">05 / Untimed training</p><h2>Recognize the symbol. Recall the benefit.</h2><p>Study the original artwork, think of the answer and reveal the explanation. These questions are website reference exercises, not a simulation of native game progress.</p>
+      <div class="kira-enemy-role-grid">{drills.map(d=><article class="kira-enemy-role pickup-drill" id={"pickup-drill-"+d.id}><div class="pickup-drill-art"><img src={base+d.pickup.image} alt={d.pickup.name+" pickup artwork"} loading="lazy" decoding="async" /></div><h3>{d.pickup.name}</h3><p>{d.question}</p><details><summary>Reveal answer</summary><p>{d.pickup.effect}</p></details><div class="kira-enemy-actions"><a href={"#pickup-"+d.id}>View directory entry</a></div></article>)}</div>
+      <div class="kira-links"><a class="button button--ghost" href={base+"training/"}>Continue to combat academy</a><a href={base+"hazards/"}>Hazard atlas</a><a href={base+"bosses/"}>Boss strategy guide</a></div>
+    </section>
+  </div>
+  <script is:inline src={base+"pickup-filter.js"}></script>
+</BaseLayout>
