@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import catalog from "../data/bosses.json";
+import game from "../data/game.json";
+import "../styles/enemies.css";
+import "../styles/bosses.css";
+const base = import.meta.env.BASE_URL;
+const attacks = [
+  {id:"wave",name:"Wave",description:"Read the incoming wave and time your movement; a jump is often the answer."},
+  {id:"volley",name:"Volley",description:"Read the projectiles, then dodge or parry when the specific attack permits."},
+  {id:"columns",name:"Columns",description:"Leave the marked danger zone before the strike lands."},
+  {id:"dash",name:"Dash",description:"Read the committed rush and look for the recovery opening."}
+];
+const signatureFor = id => catalog.signatures.find(s=>s.id===id);
+const attackLabel = id => attacks.find(a=>a.id===id)?.name ?? id;
+const identityCount = catalog.chapters.filter(c=>c.identity).length;
+const arcName = id => game.campaign.arcs[id-1].name;
+---
+<BaseLayout title="KIRA: Golden Shadow — Boss Guide and Champion Strategies" description="Study 19 named chapter bosses, 14 native champion identities, seven signature mechanics and four mini-bosses. Practice recognizing cues before a run.">
+  <section class="legal-hero kira-guide-hero">
+    <p class="eyebrow">Champion dossier · Native combat reference</p>
+    <h1>Read the champion. Find the opening.</h1>
+    <p>Prepare for the named story encounters, from the Cyber Dragon to Nexus Omega. Explore the cues, attack families and signature mechanics defined in the native game.</p>
+    <div class="kira-links"><a class="button" href="#boss-directory">Explore chapter bosses</a><a class="button button--ghost" href="#boss-signatures">Study seven signatures</a><a href={base+"combat/#recovery"}>Checkpoint recovery</a></div>
+    <div class="boss-stats"><span><strong>{catalog.chapters.length}</strong> chapter bosses</span><span><strong>{identityCount}</strong> champion identities</span><span><strong>{catalog.minis.length}</strong> mini-boss archetypes</span></div>
+    <p class="kira-enemy-note">Story spoilers ahead. This is a reference to inspected native source, not a guarantee of encounter order, release availability or exact timings. Champion portraits depict their underlying native creature artwork, not separate boss screenshots.</p>
+  </section>
+  <div class="kira-guide-body kira-enemy-body">
+    <nav class="kira-guide-nav" aria-label="Boss guide sections"><a href="#boss-attacks">Attack families</a><a href="#boss-directory">Chapter directory</a><a href="#boss-signatures">Signature practice</a><a href="#mini-bosses">Mini-bosses</a></nav>
+    <section class="kira-guide-section" id="boss-attacks"><p class="eyebrow">01 / Recognize patterns</p><h2>Four champion attack families.</h2><p>The chapter identity model defines these four families. Watch each actual warning rather than assuming an identical attack across worlds.</p>
+      <div class="boss-attack-grid">{attacks.map(a=><article class="kira-enemy-role"><p class="eyebrow">{catalog.chapters.filter(c=>c.identity?.attacks.includes(a.id)).length} chapter identities</p><h3>{a.name}</h3><p>{a.description}</p><a href={base+"bosses/?attack="+a.id+"#boss-directory"}>Find related encounters</a></article>)}</div>
+    </section>
+    <section class="kira-guide-section" id="boss-directory"><p class="eyebrow">02 / Story encounters</p><h2>Chapter boss directory.</h2><p>Chapter 1 has no named boss in the chapter model. Chapters 2–20 each have one. Five use original boss designs without a later-chapter champion identity; those entries show the archetype tactic instead.</p>
+      <div class="kira-gallery-filter kira-enemy-filter" data-boss-filter hidden>
+        <div><label for="boss-query">Search bosses</label><input id="boss-query" type="search" placeholder="e.g. ice, parry or tide" autocomplete="off" /></div>
+        <div><label for="boss-arc">Campaign arc</label><select id="boss-arc"><option value="">All arcs</option>{game.campaign.arcs.map((a,i)=><option value={i+1}>{a.name}</option>)}</select></div>
+        <div><label for="boss-signature">Signature</label><select id="boss-signature"><option value="">All signatures</option><option value="original">Original boss design</option>{catalog.signatures.map(s=><option value={s.id}>{s.name}</option>)}</select></div>
+        <div><label for="boss-attack">Attack family</label><select id="boss-attack"><option value="">All attack families</option>{attacks.map(a=><option value={a.id}>{a.name}</option>)}</select></div>
+        <button type="button" class="button button--ghost" data-boss-reset>Clear filters</button><p role="status" aria-live="polite" aria-atomic="true" data-boss-count>{catalog.chapters.length} bosses shown.</p>
+      </div>
+      <p data-boss-empty hidden>No matching bosses. Try a different arc, signature, attack family or search term.</p>
+      <div class="kira-enemy-grid">
+        {catalog.chapters.map(c=>{
+          const identity=c.identity;
+          const signature=identity?signatureFor(identity.signature):null;
+          return <article id={"boss-"+c.chapter} class="kira-enemy-card boss-card" data-boss-card data-arc={String(c.arc)} data-signature={identity?.signature||"original"} data-attacks={identity?.attacks.join(" ")||""} data-search={[c.name,c.world,c.tactic,arcName(c.arc),"chapter "+c.chapter,identity?.creatureName,identity?.cue,signature?.name,signature?.hint,...(identity?.attacks||[])].filter(Boolean).join(" ")}>
+            {identity?<div class="kira-enemy-art boss-art"><img src={base+identity.image} alt={identity.creatureName+" — native creature artwork used for the champion identity"} loading="lazy" decoding="async" /></div>:<div class="boss-original-art"><span>Chapter {c.chapter}</span><strong>{c.name}</strong><small>Original boss design</small></div>}
+            <div class="kira-enemy-copy"><p class="eyebrow">Chapter {c.chapter} · {c.world}</p><h3>{c.name}</h3><div class="kira-enemy-tags"><span>{identity?"Champion identity":"Original design"}</span>{identity&&<span>Cue: {identity.cue}</span>}</div>
+              {identity&&<><p class="kira-enemy-chapters">Creature: {identity.creatureName}</p><div class="kira-enemy-tags">{identity.attacks.map(a=><span>{attackLabel(a)}</span>)}</div></>}
+              <div class="kira-enemy-tip"><strong>{identity?"Native encounter tactic":"Native archetype tactic"}</strong><p>{c.tactic}</p>{!identity&&<p>Damage cue: {c.damageCue}</p>}</div>
+              {signature&&<div class="boss-signature-tip"><strong>{signature.name}</strong><p>{signature.hint}</p><a href={"#signature-"+signature.id}>Practice this signature</a></div>}
+              <div class="kira-enemy-actions"><a href={base+"campaign/#chapter-"+c.chapter}>View chapter</a><a href={base+"hazards/?chapter="+c.chapter+"#hazard-directory"}>Chapter hazards</a>{identity&&<a href={base+"enemies/#enemy-"+identity.enemy}>Creature field guide</a>}<a href={"#boss-"+c.chapter}>Link to boss</a></div>
+            </div>
+          </article>;
+        })}
+      </div>
+    </section>
+    <section class="kira-guide-section" id="boss-signatures"><p class="eyebrow">03 / Untimed signature drills</p><h2>Remember how to interrupt the champion.</h2><p>Recall the response, then reveal the native hint. These exercises do not simulate the native combat engine or change game progress.</p>
+      <div class="kira-enemy-role-grid">{catalog.signatures.map(s=><article id={"signature-"+s.id} class="kira-enemy-role boss-drill"><h3>{s.name}</h3><p>Which action interrupts or counters this signature?</p><details><summary>Reveal native hint</summary><p>{s.hint}</p></details><div class="kira-enemy-actions"><a href={base+"bosses/?signature="+s.id+"#boss-directory"}>Find matching chapters</a></div></article>)}</div>
+    </section>
+    <section class="kira-guide-section" id="mini-bosses"><p class="eyebrow">04 / Endless encounters</p><h2>Four mini-boss archetypes.</h2><p>The native BossType model defines these four mini-bosses. Study the tactic and damage cue without relying on fixed spawn distances or health values.</p>
+      <div class="boss-attack-grid">{catalog.minis.map(m=><article id={"mini-"+m.id} class="kira-enemy-role"><h3>{m.name}</h3><p class="eyebrow">Damage cue · {m.damageCue}</p><p>{m.tactic}</p></article>)}</div>
+      <div class="kira-guide-panel"><div><h3>Practice before you return to the fight.</h3><p>Review the recovery rules, watch native combat clips or practice untimed decisions.</p></div><a class="button button--ghost" href={base+"combat/#recovery"}>Boss recovery guide</a></div>
+      <div class="kira-links"><a href={base+"training/"}>Combat academy</a><a href={base+"enemies/"}>Enemy field guide</a><a href={base+"hazards/"}>Hazard atlas</a><a href={base+"modes/"}>Play modes</a></div>
+    </section>
+  </div>
+  <script is:inline src={base+"boss-filter.js"}></script>
+</BaseLayout>

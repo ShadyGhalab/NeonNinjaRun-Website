@@ -2,7 +2,7 @@ name: Publish KIRA — one-time requested release
 
 # Explicit one-time publish request. Only adding/changing this exact file on main can start it.
 # Ordinary source pushes and pull requests cannot trigger this workflow.
-# Explicit requested rounds 91–100: publish native hazard atlas and chapter practice.
+# Explicit requested rounds 101–110: publish native boss strategy guide and signature drills.
 on:
   push:
     branches:

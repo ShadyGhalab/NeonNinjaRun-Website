@@ -1,0 +1,430 @@
+{
+  "source": {
+    "chapterIdentity": "beb3f5afbfcebb27e7e2dad52780b247bbd90c06",
+    "bossType": "dbf4872f8a594a456972d13bfa5a06e5a8ccbcc1"
+  },
+  "signatures": [
+    {
+      "id": "overload",
+      "name": "Overload",
+      "hint": "Shoot the power node to interrupt the champion."
+    },
+    {
+      "id": "crystal-fall",
+      "name": "Crystal Fall",
+      "hint": "Jump and shoot the crystal to break the frost guard."
+    },
+    {
+      "id": "storm-conductor",
+      "name": "Storm Conductor",
+      "hint": "Arm the rod. Let the champion enter the lightning mark."
+    },
+    {
+      "id": "counter-duel",
+      "name": "Counter Duel",
+      "hint": "Parry the committed rush, then strike the exposed core."
+    },
+    {
+      "id": "tidal-breach",
+      "name": "Tidal Breach",
+      "hint": "Leave the tide mark. Jump the surge. Strike after the breach."
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage",
+      "hint": "Shoot through the projections. The gold core marks the real champion."
+    },
+    {
+      "id": "ritual",
+      "name": "Ritual",
+      "hint": "Break both anchors to interrupt the ritual."
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 2,
+      "arc": 1,
+      "name": "Cyber Dragon",
+      "world": "Crystal Caverns",
+      "archetype": "cyber-dragon",
+      "identity": null,
+      "tactic": "JUMP FIRE - DODGE DIVES",
+      "damageCue": "HIT"
+    },
+    {
+      "chapter": 3,
+      "arc": 1,
+      "name": "Void Sentinel",
+      "world": "Corrupted Canopy",
+      "archetype": "void-sentinel",
+      "identity": null,
+      "tactic": "JUMP SLAMS - PARRY SHOTS",
+      "damageCue": "HEAVY"
+    },
+    {
+      "chapter": 4,
+      "arc": 1,
+      "name": "Matrix Warden",
+      "world": "Spirit Rapids",
+      "archetype": "matrix-warden",
+      "identity": null,
+      "tactic": "DODGE LANES - BEAM CORE",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 5,
+      "arc": 1,
+      "name": "The Void",
+      "world": "The Source",
+      "archetype": "the-void",
+      "identity": null,
+      "tactic": "WATCH GAPS - STRIKE CORE",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 6,
+      "arc": 2,
+      "name": "Neon Tyrant",
+      "world": "Neon City",
+      "archetype": "void-sentinel",
+      "identity": {
+        "enemy": "berserker",
+        "attacks": [
+          "wave",
+          "volley"
+        ],
+        "cue": "SECURITY",
+        "tactic": "Jump shockwaves. Parry shots. Counter after the attack.",
+        "signature": "overload",
+        "image": "images/enemies/berserker.png",
+        "sha": "c85c173f6dd83c29680eb6ec8d1e902b88936d1f",
+        "creatureName": "Berserker"
+      },
+      "tactic": "Jump shockwaves. Parry shots. Counter after the attack.",
+      "damageCue": "HEAVY"
+    },
+    {
+      "chapter": 7,
+      "arc": 2,
+      "name": "Error 404",
+      "world": "Digital Wasteland",
+      "archetype": "matrix-warden",
+      "identity": {
+        "enemy": "glitch-ghost",
+        "attacks": [
+          "dash",
+          "columns"
+        ],
+        "cue": "GLITCH",
+        "tactic": "Dodge the marked path. Strike when the phase shift ends.",
+        "signature": "mirage",
+        "image": "images/enemies/glitch-ghost.png",
+        "sha": "1a70aa88379272e68768bf90214ff7b7db74143a",
+        "creatureName": "Glitch Ghost"
+      },
+      "tactic": "Dodge the marked path. Strike when the phase shift ends.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 8,
+      "arc": 2,
+      "name": "Magma Core",
+      "world": "Volcanic Depths",
+      "archetype": "void-sentinel",
+      "identity": {
+        "enemy": "fire-elemental",
+        "attacks": [
+          "wave",
+          "volley"
+        ],
+        "cue": "MAGMA",
+        "tactic": "Jump the lava wave. Dodge firebolts. Strike the core.",
+        "signature": "overload",
+        "image": "images/enemies/fire-elemental.png",
+        "sha": "b5a13e614a4dd84cb020a907d9575ab428a05954",
+        "creatureName": "Fire Elemental"
+      },
+      "tactic": "Jump the lava wave. Dodge firebolts. Strike the core.",
+      "damageCue": "HEAVY"
+    },
+    {
+      "chapter": 9,
+      "arc": 2,
+      "name": "Frost Monarch",
+      "world": "Frozen Tundra",
+      "archetype": "cyber-dragon",
+      "identity": {
+        "enemy": "ice-golem",
+        "attacks": [
+          "wave",
+          "columns"
+        ],
+        "cue": "FROST",
+        "tactic": "Jump frost waves. Leave the marked ice columns.",
+        "signature": "crystal-fall",
+        "image": "images/enemies/ice-golem.png",
+        "sha": "f3ab8c5643ae2dbf77bc23f4cae3afba241af64c",
+        "creatureName": "Ice Golem"
+      },
+      "tactic": "Jump frost waves. Leave the marked ice columns.",
+      "damageCue": "HIT"
+    },
+    {
+      "chapter": 10,
+      "arc": 2,
+      "name": "Shadow Master",
+      "world": "Bamboo Sanctuary",
+      "archetype": "the-void",
+      "identity": {
+        "enemy": "shadow-monk",
+        "attacks": [
+          "dash",
+          "wave"
+        ],
+        "cue": "PALM",
+        "tactic": "Jump the palm rush. Counter during recovery.",
+        "signature": "counter-duel",
+        "image": "images/enemies/shadow-monk.png",
+        "sha": "ef03ab085355d885949e5e8f97eb10a75f40554c",
+        "creatureName": "Shadow Monk"
+      },
+      "tactic": "Jump the palm rush. Counter during recovery.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 11,
+      "arc": 3,
+      "name": "Digital Deity",
+      "world": "Techno Temple",
+      "archetype": "matrix-warden",
+      "identity": {
+        "enemy": "holo-guardian",
+        "attacks": [
+          "columns",
+          "volley"
+        ],
+        "cue": "HOLOGRAM",
+        "tactic": "Leave the marked columns. Strike the solid guardian.",
+        "signature": "mirage",
+        "image": "images/enemies/holo-guardian.png",
+        "sha": "61b9e70855377b1dd7bb4a5f1e70f18dac222c24",
+        "creatureName": "Holo Guardian"
+      },
+      "tactic": "Leave the marked columns. Strike the solid guardian.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 12,
+      "arc": 3,
+      "name": "Void Leviathan",
+      "world": "Shadow Realm",
+      "archetype": "the-void",
+      "identity": {
+        "enemy": "cosmic-horror",
+        "attacks": [
+          "columns",
+          "volley"
+        ],
+        "cue": "TENDRIL",
+        "tactic": "Leave the marked tendrils. Dodge the void bolts.",
+        "signature": "ritual",
+        "image": "images/enemies/cosmic-horror.png",
+        "sha": "dc957a447a09c2cf00c4c5d6f9ee316d8c34111c",
+        "creatureName": "Cosmic Horror"
+      },
+      "tactic": "Leave the marked tendrils. Dodge the void bolts.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 13,
+      "arc": 3,
+      "name": "Bio-Titan",
+      "world": "Bio-Lab",
+      "archetype": "void-sentinel",
+      "identity": {
+        "enemy": "mutant-beast",
+        "attacks": [
+          "dash",
+          "volley"
+        ],
+        "cue": "ACID",
+        "tactic": "Jump the charge. Dodge acid. Strike during recovery.",
+        "signature": "overload",
+        "image": "images/enemies/mutant-beast.png",
+        "sha": "410ed305cc5c70bb72340f07646c36189dfb6e67",
+        "creatureName": "Mutant Beast"
+      },
+      "tactic": "Jump the charge. Dodge acid. Strike during recovery.",
+      "damageCue": "HEAVY"
+    },
+    {
+      "chapter": 14,
+      "arc": 3,
+      "name": "Tide Serpent",
+      "world": "Sunset Beach",
+      "archetype": "cyber-dragon",
+      "identity": {
+        "enemy": "sea-serpent",
+        "attacks": [
+          "wave",
+          "volley"
+        ],
+        "cue": "TIDE",
+        "tactic": "Jump the tide. Dodge water bolts. Strike after the surge.",
+        "signature": "tidal-breach",
+        "image": "images/enemies/sea-serpent.png",
+        "sha": "e76322225a3daf9086e698c8aaa4183ba74d7d2d",
+        "creatureName": "Sea Serpent"
+      },
+      "tactic": "Jump the tide. Dodge water bolts. Strike after the surge.",
+      "damageCue": "HIT"
+    },
+    {
+      "chapter": 15,
+      "arc": 3,
+      "name": "Storm King",
+      "world": "Storm Nexus",
+      "archetype": "matrix-warden",
+      "identity": {
+        "enemy": "thunder-spirit",
+        "attacks": [
+          "columns",
+          "volley"
+        ],
+        "cue": "LIGHTNING",
+        "tactic": "Leave the lightning marks. Dodge the storm bolts.",
+        "signature": "storm-conductor",
+        "image": "images/enemies/thunder-spirit.png",
+        "sha": "bee754a1d9ae3f2efbb1b661590f6d3ba3579bdb",
+        "creatureName": "Thunder Spirit"
+      },
+      "tactic": "Leave the lightning marks. Dodge the storm bolts.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 16,
+      "arc": 4,
+      "name": "Blossom Phantom",
+      "world": "Sakura Gardens",
+      "archetype": "the-void",
+      "identity": {
+        "enemy": "blossom-samurai",
+        "attacks": [
+          "dash",
+          "wave"
+        ],
+        "cue": "BLADE",
+        "tactic": "Jump the blade rush. Counter after the slash.",
+        "signature": "counter-duel",
+        "image": "images/web-demo/blossom-samurai.png",
+        "sha": "06d9aed0cfff45d7b38eceebf7ec5cab4ed28206",
+        "creatureName": "Blossom Samurai"
+      },
+      "tactic": "Jump the blade rush. Counter after the slash.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 17,
+      "arc": 4,
+      "name": "Sand Wraith",
+      "world": "Ancient Ruins",
+      "archetype": "the-void",
+      "identity": {
+        "enemy": "sand-mummy",
+        "attacks": [
+          "wave",
+          "columns"
+        ],
+        "cue": "SAND",
+        "tactic": "Jump the sand wave. Leave the sand marks.",
+        "signature": "ritual",
+        "image": "images/enemies/sand-mummy.png",
+        "sha": "e09ed936aff4c2dc3e21ac857f254bc92c1b9657",
+        "creatureName": "Sand Mummy"
+      },
+      "tactic": "Jump the sand wave. Leave the sand marks.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 18,
+      "arc": 4,
+      "name": "Quantum Entity",
+      "world": "Quantum Core",
+      "archetype": "matrix-warden",
+      "identity": {
+        "enemy": "quantum-clone",
+        "attacks": [
+          "columns",
+          "volley"
+        ],
+        "cue": "QUANTUM",
+        "tactic": "Leave the phase marks. Strike the solid core.",
+        "signature": "mirage",
+        "image": "images/enemies/quantum-clone.png",
+        "sha": "6fea18fb524db2cdf8977ae650596d5f3e7a0a4d",
+        "creatureName": "Quantum Clone"
+      },
+      "tactic": "Leave the phase marks. Strike the solid core.",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 19,
+      "arc": 4,
+      "name": "Void Emperor",
+      "world": "Void Abyss",
+      "archetype": "the-void",
+      "identity": null,
+      "tactic": "WATCH GAPS - STRIKE CORE",
+      "damageCue": "BEAM"
+    },
+    {
+      "chapter": 20,
+      "arc": 4,
+      "name": "Nexus Omega",
+      "world": "Nexus Prime",
+      "archetype": "the-void",
+      "identity": {
+        "enemy": "nexus-guardian",
+        "attacks": [
+          "wave",
+          "volley",
+          "columns"
+        ],
+        "cue": "NEXUS",
+        "tactic": "Jump waves. Dodge bolts and marks. Counter at the core.",
+        "signature": "ritual",
+        "image": "images/enemies/nexus-guardian.png",
+        "sha": "915bc459894d04cd8283b8e0ab3d6b15e5fa05e1",
+        "creatureName": "Nexus Guardian"
+      },
+      "tactic": "Jump waves. Dodge bolts and marks. Counter at the core.",
+      "damageCue": "BEAM"
+    }
+  ],
+  "minis": [
+    {
+      "id": "elite-drone",
+      "name": "Elite Drone",
+      "tactic": "PARRY SHOTS - HIT AFTER DIVE",
+      "damageCue": "HIT"
+    },
+    {
+      "id": "siege-breaker",
+      "name": "Siege Breaker",
+      "tactic": "JUMP SLAM - HEAVY HIT",
+      "damageCue": "HEAVY"
+    },
+    {
+      "id": "phantom-blade",
+      "name": "Phantom Blade",
+      "tactic": "DODGE FLASH - COUNTER",
+      "damageCue": "HIT"
+    },
+    {
+      "id": "overcharged-core",
+      "name": "Overcharged Core",
+      "tactic": "DODGE BURSTS - HIT CORE",
+      "damageCue": "HIT"
+    }
+  ]
+}
