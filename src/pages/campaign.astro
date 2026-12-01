@@ -28,7 +28,7 @@ const arcs = game.campaign.arcs.map((arc,index) => ({
 <BaseLayout title="KIRA: Golden Shadow Campaign — 20 Chapters and Bosses" description="Explore all 20 KIRA: Golden Shadow story chapters across four arcs, the first two free chapters, development gameplay screenshots, and optional boss previews.">
   <section class="legal-hero kira-guide-hero">
     <p class="eyebrow">Campaign directory</p><h1>Twenty chapters. Four worlds of discovery.</h1><p>From Awakening Grove to Nexus Prime, follow Kira's story through four arcs. The first two chapters are free; later chapters require Full Game or eligible previous access, and progression through play.</p>
-    <div class="kira-links"><a class="button" href={game.appStoreUrl}>Start with two free chapters</a><a class="button button--ghost" href={base + "guide/"}>Learn the controls</a><a href={base+"media/#worlds"}>View all world captures</a><a href={base+"enemies/#chapter-rosters"}>Enemy rosters</a></div>
+    <div class="kira-links"><a class="button" href={game.appStoreUrl}>Start with two free chapters</a><a class="button button--ghost" href={base + "guide/"}>Learn the controls</a><a href={base+"media/#worlds"}>View all world captures</a><a href={base+"enemies/#chapter-rosters"}>Enemy rosters</a><a href={base+"hazards/#chapter-pools"}>Hazard pools</a></div>
   </section>
   <div class="kira-guide-body kira-directory">
     <nav class="kira-guide-nav" aria-label="Campaign arcs">{game.campaign.arcs.map((arc,i) => <a href={`#arc-${i+1}`}>Arc {i+1}: {arc.name}</a>)}</nav>
@@ -75,7 +75,7 @@ const arcs = game.campaign.arcs.map((arc,index) => ({
                 <h3>{chapter.name}</h3>
                 <p>{chapter.description}</p>
                 {chapter.capture && <a class="kira-world-gallery-link" href={base + "media/#capture-chapter-" + chapter.id}>Open in gallery</a>}
-                <a class="kira-world-gallery-link" href={chapter.enemyUrl}>Explore this chapter’s enemy roster</a>
+                <a class="kira-world-gallery-link" href={chapter.enemyUrl}>Explore this chapter’s enemy roster</a><a class="kira-world-gallery-link" href={base+"hazards/?chapter="+chapter.id+"#hazard-directory"}>Explore this chapter’s hazards</a>
                 <details>
                   <summary>Chapter details (spoilers)</summary>
                   <dl><dt>Chapter mechanic</dt><dd>{chapter.mechanic}</dd><dt>Boss listed in chapter model</dt><dd>{chapter.boss || "No named boss"}</dd></dl>

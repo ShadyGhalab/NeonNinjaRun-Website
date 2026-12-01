@@ -12,7 +12,7 @@ const faq = JSON.parse(read("src/data/faq.json"));
 const home = read("src/pages/index.astro");
 const layout = read("src/layouts/BaseLayout.astro");
 const chapters = game.campaign.arcs.flatMap(arc => arc.chapters);
-const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/"];
+const routes = ["/","/guide/","/updates/","/support/","/privacy/","/terms/","/campaign/","/combat/","/parry-timing-guide/","/de/parry-timing-guide/","/media/","/training/","/modes/","/cosmetics/","/progression/","/enemies/","/hazards/"];
 const assets = [
   "images/kira-app-icon.png",
   "images/repository-preview/crystal-caverns-early.png",
@@ -21,6 +21,7 @@ const assets = [
   "gallery-filter.js",
   "skin-filter.js",
   "enemy-filter.js",
+  "hazard-filter.js",
   "combat-playback.js",
   "images/repository-preview/compact-retry.png",
   "images/repository-preview/nexus-prime-early.png",
@@ -117,6 +118,19 @@ for(const enemy of bestiary.enemies){
 check(read("src/pages/enemies.astro").includes("enemy-filter.js") && read("src/components/EnemyCard.astro").includes("data-enemy-card"), "Enemy directory and progressive filters");
 check([home,layout,combatPage,campaignPage,training].every(content=>content.includes("enemies/")), "Enemy field guide discovery across five surfaces");
 check(assets.every(asset => existsSync(resolve(root,"public",asset))), "All referenced native gallery files exist");
+const atlas = JSON.parse(read("src/data/hazards.json"));
+const hazardIds = new Set(atlas.hazards.map(h=>h.id));
+check(atlas.hazards.length===48 && hazardIds.size===48 && atlas.pools.length===20,"48 native obstacle definitions and 20 pools");
+check(atlas.pools.every((p,i)=>p.chapter===i+1 && new Set(p.ids).size===p.ids.length && p.ids.every(id=>hazardIds.has(id))),"Valid native hazard pools");
+for (const h of atlas.hazards) {
+  check(["common","uncommon","rare"].includes(h.rarity) && ["jump","slide","lane"].includes(h.action) && h.hint && h.sourcePath,"Hazard metadata "+h.id);
+  check(JSON.stringify(h.chapters)===JSON.stringify(atlas.pools.filter(p=>h.conditional || p.ids.includes(h.id)).map(p=>p.chapter)),"Hazard chapters "+h.id);
+  const bytes = readFileSync(resolve(root,"public",h.image));
+  const sha = createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  check(sha===h.sha,"Native hazard sprite Git hash "+h.id);
+  assets.push(h.image);
+}
+check(read("src/pages/hazards.astro").includes("hazard-filter.js"),"Hazard atlas progressive filtering");
 check(routes.every(route => read("public/sitemap.xml").includes(game.site+route)), "Sitemap includes all public pages");
 check(read("public/robots.txt").includes(game.site+"/sitemap.xml"), "Robots advertises sitemap");
 check(layout.includes("application/ld+json") && layout.includes("game.appStoreId"), "SEO structured data and Smart App Banner");
@@ -147,6 +161,9 @@ if (process.argv.includes("--dist")) {
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
   for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
   for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
+  const hazardHtml=read("dist/hazards/index.html");
+  for(const hazard of atlas.hazards) check(hazardHtml.includes('id="hazard-'+hazard.id+'"'),"Hazard anchor "+hazard.id);
+  for(let id=1;id<=20;id++) check(hazardHtml.includes('id="pool-'+id+'"'),"Pool anchor "+id);
   const enemyHtml=read("dist/enemies/index.html");
   for(const enemy of bestiary.enemies) check(enemyHtml.includes('id="enemy-'+enemy.id+'"'),"Enemy anchor "+enemy.id);
   for(let id=1;id<=20;id++) check(enemyHtml.includes('id="roster-'+id+'"'),"Roster anchor "+id);
