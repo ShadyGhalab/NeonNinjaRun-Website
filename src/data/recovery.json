@@ -28,5 +28,11 @@
     "title": "Return to the boss",
     "image": "retry-boss.png",
     "text": "A native boss retry preview. Checkpoint victories can advance the story; full chapter clears record mastery results."
+  },
+  {
+    "id": "compact-retry",
+    "title": "Compact retry presentation",
+    "image": "compact-retry.png",
+    "text": "A further native development capture of the boss retry interface. The actual layout can vary by device and version."
   }
 ]

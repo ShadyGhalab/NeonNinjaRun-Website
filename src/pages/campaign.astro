@@ -1,9 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import game from '../data/game.json';
-const base = import.meta.env.BASE_URL;
 import captures from "../data/captures.json";
-const previewFor = (id: number) => captures.find(capture => capture.id === id);
+import CaptureViewer from "../components/CaptureViewer.astro";
+import "../styles/mini-demo.css";
+const base = import.meta.env.BASE_URL;
+const arcs = game.campaign.arcs.map((arc,index) => ({
+  ...arc,
+  number: index + 1,
+  anchor: "arc-" + (index + 1),
+  chapters: arc.chapters.map(chapter => {
+    const free = chapter.id <= game.campaign.freeChapters;
+    const capture = captures.find(item => item.id === chapter.id);
+    return {
+      ...chapter, free, capture,
+      anchor: "chapter-" + chapter.id,
+      number: String(chapter.id).padStart(2,"0"),
+      roadmapClass: free ? "kira-roadmap-node kira-roadmap-free" : "kira-roadmap-node",
+      roadmapLabel: "Chapter " + chapter.id + ": " + chapter.name + (free ? ", free chapter" : ""),
+      searchText: chapter.name + " " + arc.name,
+      freeValue: String(free)
+    };
+  })
+}));
 ---
 <BaseLayout title="KIRA: Golden Shadow Campaign — 20 Chapters and Bosses" description="Explore all 20 KIRA: Golden Shadow story chapters across four arcs, the first two free chapters, development gameplay screenshots, and optional boss previews.">
   <section class="legal-hero kira-guide-hero">
@@ -12,24 +31,54 @@ const previewFor = (id: number) => captures.find(capture => capture.id === id);
   </section>
   <div class="kira-guide-body kira-directory">
     <nav class="kira-guide-nav" aria-label="Campaign arcs">{game.campaign.arcs.map((arc,i) => <a href={`#arc-${i+1}`}>Arc {i+1}: {arc.name}</a>)}</nav>
-    <nav class="kira-roadmap" aria-label="Campaign chapter roadmap">{game.campaign.arcs.map((arc,i)=><div class="kira-roadmap-arc"><a class="kira-roadmap-label" href={"#arc-"+(i+1)}>Arc {i+1} · {arc.name}</a><div class="kira-roadmap-nodes">{arc.chapters.map(chapter=><a href={"#chapter-"+chapter.id} class:list={["kira-roadmap-node",{"kira-roadmap-free":chapter.id<=game.campaign.freeChapters}]} aria-label={"Chapter "+chapter.id+": "+chapter.name+(chapter.id<=game.campaign.freeChapters?", free chapter":"")}><span>{String(chapter.id).padStart(2,"0")}</span>{chapter.id<=game.campaign.freeChapters&&<small>Free</small>}</a>)}</div></div>)}</nav>
+    <nav class="kira-roadmap" aria-label="Campaign chapter roadmap">
+      {arcs.map(arc => (
+        <div class="kira-roadmap-arc">
+          <a class="kira-roadmap-label" href={"#" + arc.anchor}>Arc {arc.number} · {arc.name}</a>
+          <div class="kira-roadmap-nodes">
+            {arc.chapters.map(chapter => (
+              <a href={"#" + chapter.anchor} class={chapter.roadmapClass} aria-label={chapter.roadmapLabel}>
+                <span>{chapter.number}</span>
+                {chapter.free && <small>Free</small>}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </nav>
     <div class="kira-directory-filter" data-campaign-filter hidden>
       <div><label for="campaign-search">Find a chapter by name or number</label><input id="campaign-search" type="search" placeholder="e.g. Frozen or 9" autocomplete="off" /></div>
       <label class="kira-filter-option"><input id="campaign-free" type="checkbox" /> Free chapters only</label>
+      <label class="kira-filter-option"><input id="campaign-captures" type="checkbox" /> With screenshots</label>
       <button type="button" class="button button--ghost" data-campaign-reset>Clear filters</button>
       <p role="status" aria-live="polite" aria-atomic="true" data-campaign-count>{game.campaign.totalChapters} chapters shown.</p>
     </div>
     <p data-campaign-empty hidden>No matching chapters. Try a different name or clear the filters.</p>
     <p class="kira-directory-note">Names and descriptions are drawn from the native chapter model. Boss names and planned chapter mechanics are hidden behind optional disclosure to avoid spoilers; specific mechanics may change with the installed version.</p>
-    {game.campaign.arcs.map((arc,index) => (
-      <section id={`arc-${index+1}`} class="kira-guide-section" data-campaign-arc>
-        <p class="eyebrow">Arc {String(index+1).padStart(2,"0")} · {arc.chapters[0].id}–{arc.chapters[arc.chapters.length-1].id}</p><h2>{arc.name}</h2><p>{arc.description}</p>
+    {arcs.map(arc => (
+      <section id={arc.anchor} class="kira-guide-section" data-campaign-arc>
+        <p class="eyebrow">Arc {String(arc.number).padStart(2,"0")} · {arc.chapters[0].id}–{arc.chapters[arc.chapters.length - 1].id}</p>
+        <h2>{arc.name}</h2>
+        <p>{arc.description}</p>
         <div class="kira-directory-grid">
           {arc.chapters.map(chapter => (
-            <article id={`chapter-${chapter.id}`} class="kira-directory-card" data-campaign-chapter data-search={chapter.name+" "+arc.name} data-chapter-number={chapter.id} data-free={String(chapter.id <= game.campaign.freeChapters)}>
-              {previewFor(chapter.id) && <a class="kira-directory-image" href={base+"images/"+previewFor(chapter.id)?.image} aria-label={`Open ${chapter.name} development capture`}><img src={base+"images/"+previewFor(chapter.id)?.image} alt={`${chapter.name} native development capture`} loading="lazy" decoding="async" /></a>}
-              <div>{previewFor(chapter.id)?.early && <p class="kira-preview-note">Earlier native art-direction sample</p>}<p class="eyebrow">Chapter {String(chapter.id).padStart(2,"0")}{chapter.id <= game.campaign.freeChapters ? " · Free" : ""}</p><h3>{chapter.name}</h3><p>{chapter.description}</p>{previewFor(chapter.id) && <a class="kira-world-gallery-link" href={base+"media/#capture-chapter-"+chapter.id}>Open in gallery</a>}
-              <details><summary>Chapter details (spoilers)</summary><dl><dt>Chapter mechanic</dt><dd>{chapter.mechanic}</dd><dt>Boss listed in chapter model</dt><dd>{chapter.boss || "No named boss"}</dd></dl></details></div>
+            <article id={chapter.anchor} class="kira-directory-card" data-campaign-chapter data-search={chapter.searchText} data-chapter-number={chapter.id} data-free={chapter.freeValue} data-has-capture={String(Boolean(chapter.capture))}>
+              {chapter.capture && (
+                <a class="kira-directory-image chapter-capture" href={base + "images/" + chapter.capture.image}>
+                  <img src={base + "images/" + chapter.capture.image} alt={chapter.name + " native development capture"} loading="lazy" decoding="async" />
+                </a>
+              )}
+              <div>
+                {chapter.capture?.early && <p class="kira-preview-note">Earlier native art-direction sample</p>}
+                <p class="eyebrow">Chapter {chapter.number}{chapter.free && <span> · Free</span>}</p>
+                <h3>{chapter.name}</h3>
+                <p>{chapter.description}</p>
+                {chapter.capture && <a class="kira-world-gallery-link" href={base + "media/#capture-chapter-" + chapter.id}>Open in gallery</a>}
+                <details>
+                  <summary>Chapter details (spoilers)</summary>
+                  <dl><dt>Chapter mechanic</dt><dd>{chapter.mechanic}</dd><dt>Boss listed in chapter model</dt><dd>{chapter.boss || "No named boss"}</dd></dl>
+                </details>
+              </div>
             </article>
           ))}
         </div>
@@ -37,24 +86,27 @@ const previewFor = (id: number) => captures.find(capture => capture.id === id);
     ))}
     <div class="kira-guide-panel"><div><h3>Every chapter is a new challenge.</h3><p>Learn how boss warnings, parry timing and chapter checkpoints work before returning to the campaign.</p></div><a class="button button--ghost" href={base+"combat/"}>Explore combat</a></div>
   </div>
+  <CaptureViewer firstImage={base + "images/" + captures[0].image} />
+  <script is:inline src={base + "mini-demo.js"}></script>
   <script>
     const filter = document.querySelector<HTMLElement>("[data-campaign-filter]");
     const search = document.querySelector<HTMLInputElement>("#campaign-search");
     const free = document.querySelector<HTMLInputElement>("#campaign-free");
+    const withCapture = document.querySelector<HTMLInputElement>("#campaign-captures");
     const reset = document.querySelector<HTMLButtonElement>("[data-campaign-reset]");
     const count = document.querySelector<HTMLElement>("[data-campaign-count]");
     const empty = document.querySelector<HTMLElement>("[data-campaign-empty]");
     const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-campaign-chapter]"));
     const arcs = Array.from(document.querySelectorAll<HTMLElement>("[data-campaign-arc]"));
     const arcLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".kira-directory .kira-guide-nav a"));
-    if (filter && search && free && reset && count && empty && cards.length) {
+    if (filter && search && free && withCapture && reset && count && empty && cards.length) {
       function apply() {
         const query = search!.value.trim().toLowerCase();
         const isNumber = /^\d+$/.test(query);
         let visible = 0;
         for (const card of cards) {
           const match = !query || (isNumber ? Number(card.dataset.chapterNumber) === Number(query) : (card.dataset.search || "").toLowerCase().includes(query));
-          card.hidden = !match || (free!.checked && card.dataset.free !== "true");
+          card.hidden = !match || (free!.checked && card.dataset.free !== "true") || (withCapture!.checked && card.dataset.hasCapture !== "true");
           if (!card.hidden) visible++;
         }
         for (const arc of arcs) arc.hidden = !arc.querySelector("[data-campaign-chapter]:not([hidden])");
@@ -62,13 +114,15 @@ const previewFor = (id: number) => captures.find(capture => capture.id === id);
         count!.textContent = visible + " of " + cards.length + " chapters shown.";
         empty!.hidden = visible !== 0;
       }
-      function clear() { search!.value = ""; free!.checked = false; apply(); }
+      function clear() { search!.value = ""; free!.checked = false; withCapture!.checked = false; apply(); }
       function revealAnchor() {
         const target = document.getElementById(location.hash.slice(1));
         if (target?.closest("[data-campaign-arc][hidden], [data-campaign-chapter][hidden]")) { clear(); target.scrollIntoView({block:"start"}); }
       }
       search.addEventListener("input",apply);
       free.addEventListener("change",apply);
+      withCapture.addEventListener("change",apply);
+      for (const link of document.querySelectorAll<HTMLAnchorElement>(".kira-roadmap a")) link.addEventListener("click", () => { const target = document.getElementById(link.hash.slice(1)); if (target?.closest("[data-campaign-arc][hidden], [data-campaign-chapter][hidden]")) clear(); });
       reset.addEventListener("click",()=>{clear();search.focus();});
       window.addEventListener("hashchange",revealAnchor);
       filter.hidden = false;

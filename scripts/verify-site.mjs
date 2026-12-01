@@ -17,6 +17,9 @@ const assets = [
   "images/repository-preview/crystal-caverns-early.png",
   "images/repository-preview/neon-city-early.png",
   "training.js",
+  "gallery-filter.js",
+  "images/repository-preview/compact-retry.png",
+  "images/repository-preview/nexus-prime-early.png",
   "images/repository-preview/compact-checkpoint.png",
   "images/repository-preview/retry-boss.png",
   "images/kira-preview-poster.jpg",
@@ -67,10 +70,15 @@ check(captures.filter(c=>c.early).length===2,"Earlier artwork labeled separately
 check(scenarios.length===clips.length && new Set(scenarios.map(s=>s.clip)).size===clips.length && scenarios.every(s=>clips.some(c=>c.file===s.clip)&&s.choices.length===3&&Number.isInteger(s.answer)&&s.answer>=0&&s.answer<s.choices.length&&s.explanation),"Six valid combat training scenarios");
 const recovery = JSON.parse(read("src/data/recovery.json"));
 const modes = JSON.parse(read("src/data/modes.json"));
-check(recovery.length===5 && new Set(recovery.map(c=>c.id)).size===5 && recovery.every(c=>existsSync(resolve(root,"public/images/repository-preview",c.image))),"Five unique recovery captures exist");
+check(recovery.length===6 && new Set(recovery.map(c=>c.id)).size===6 && recovery.every(c=>existsSync(resolve(root,"public/images/repository-preview",c.image))),"Six unique recovery captures exist");
 check(modes.length===6 && new Set(modes.map(m=>m.id)).size===6 && modes.every(m=>m.goal&&m.tip&&m.link&&m.linkTitle),"Six play modes have valid practice paths");
 check(campaignPage.includes("kira-roadmap") && read("src/pages/guide.astro").includes("data-faq-search"),"Chapter roadmap and searchable FAQ");
-check(training.includes("data-academy-next"),"Academy next scenario navigation");
+check(training.includes("data-academy-next") && training.includes("data-academy-progress"),"Academy next scenario navigation and progress");
+const archive = JSON.parse(read("src/data/art-archive.json"));
+check(archive.length===1 && archive.every(item=>chapters.some(c=>c.id===item.chapterId)&&existsSync(resolve(root,"public/images/repository-preview",item.image))),"Native art archive assets");
+check(campaignPage.includes("chapter.roadmapClass") && !campaignPage.includes("class:list") && campaignPage.includes("campaign-captures"),"Simplified roadmap and capture filter");
+check(media.includes("data-gallery-filter") && media.includes("gallery-filter.js"),"Gallery search and collection filter");
+check(campaignPage.includes("<CaptureViewer") && combatPage.includes("<CaptureViewer"),"Shared viewer across campaign and combat");
 check(training.includes("data-academy-form") && training.includes("<details") && !read("public/training.js").includes("localStorage"),"Progressive, browser-only combat training");
 check(read("public/mini-demo.js").includes(".chapter-capture, .combat-capture"), "Combat and campaign gallery links are included");
 check(!/<video[^>]*\bautoplay\b/i.test(home) && /<video[^>]*preload="none"/.test(home), "Videos do not autoplay and defer loading");
@@ -103,6 +111,8 @@ if (process.argv.includes("--dist")) {
     check(read("dist/combat/index.html").includes('id="recovery-'+item.id+'"'),"Combat recovery anchor "+item.id);
   }
   for(const item of captures) check(read("dist/media/index.html").includes('id="capture-chapter-'+item.id+'"'),"Media chapter anchor "+item.id);
+  for(const item of archive) check(read("dist/media/index.html").includes('id="capture-'+item.id+'"'),"Art archive anchor "+item.id);
+  for(const file of ["dist/campaign/index.html","dist/combat/index.html","dist/media/index.html"]) check(read(file).includes('id="kira-shot-viewer"'),"Shared screenshot viewer "+file);
   for(const mode of modes) check(read("dist/modes/index.html").includes('id="mode-'+mode.id+'"'),"Play mode anchor "+mode.id);
   const linkTargets = [...modes.map(m=>m.link), "media/#worlds","training/#academy","guide/#guide-faq","combat/#recovery","#full-game"];
   for(const target of linkTargets) {
