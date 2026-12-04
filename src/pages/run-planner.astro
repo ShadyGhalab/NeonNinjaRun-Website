@@ -10,7 +10,7 @@ const number = n => new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).for
 const levels = u => Array.from({length:u.maxLevel+1},(_,i)=>i);
 const modifierName = id => catalog.modifiers.find(m=>m.id===id)?.name ?? id;
 ---
-<BaseLayout title="KIRA: Golden Shadow — Run Modifier Planner and Orb Upgrade Calculator" description="Plan 12 native run modifiers, compare reward and score multipliers, check unlock conflicts, and calculate the orb costs of eight permanent upgrades.">
+<BaseLayout title="KIRA: Golden Shadow — Run Modifier and Orb Upgrade Planner" description="Plan 12 native run modifiers, compare reward and score multipliers, check unlock conflicts, and calculate the orb costs of eight permanent upgrades.">
   <section class="legal-hero kira-guide-hero">
     <p class="eyebrow">Run planning · Native game reference</p>
     <h1>Choose your trials. Build your advantage.</h1>
